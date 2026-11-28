@@ -1152,7 +1152,7 @@ label.chk{min-height:36px}
 .sheet-grab{display:none}
 @media (max-width:760px){
   .app{grid-template-rows:minmax(0,1fr) auto!important;height:100%;height:100dvh}
-  .panel{height:var(--sheet-h,42dvh);max-height:88dvh;overflow-y:auto;overscroll-behavior:contain;padding-top:0!important;position:relative;box-shadow:0 -3px 12px rgba(0,0,0,.18);border-radius:14px 14px 0 0;z-index:500}
+  .panel{box-sizing:border-box;height:var(--sheet-h,38dvh);max-height:88dvh;overflow-y:auto;overscroll-behavior:contain;padding-top:0!important;position:relative;box-shadow:0 -3px 12px rgba(0,0,0,.18);border-radius:14px 14px 0 0;z-index:500}
   .app[data-sheet="min"] .panel{overflow:hidden}
   .sheet-grab{display:flex;position:sticky;top:0;z-index:5;order:-10;flex-direction:column;align-items:stretch;gap:2px;margin:0 -16px;padding:6px 16px 8px;background:var(--panel);border:0;border-bottom:1px solid var(--line);color:var(--fg);font:inherit;text-align:left;cursor:grab;touch-action:none;border-radius:14px 14px 0 0}
   .sheet-grab::before{content:"";align-self:center;width:40px;height:5px;border-radius:3px;background:var(--line);margin-bottom:4px}
@@ -4234,12 +4234,12 @@ window.uxToast=function(t,ms){const host=document.querySelector(".mapwrap")||doc
 
 // ----- tiroir à trois positions (téléphone) -----
 const app=document.querySelector(".app"),panel=document.querySelector(".panel");
-const SH={min:84,mid:.4,max:.88};
+const SH={min:84,mid:.38,max:.88};
 function sheetPx(k){const H=window.innerHeight;return k==="min"?SH.min:Math.round(H*SH[k])}
 let sheetK="mid";
 window.uxSheet=function(k,keep){if(!app||!panel)return;if(!k)return sheetK;sheetK=k;app.dataset.sheet=k;panel.style.setProperty("--sheet-h",sheetPx(k)+"px");
   if(k==="min")panel.scrollTop=0;try{localStorage.setItem("champi-sheet",k==="max"?"mid":k)}catch(e){}
-  setTimeout(()=>{try{map.invalidateSize({pan:false})}catch(e){}},60)};
+  setTimeout(()=>{try{map.invalidateSize({animate:false})}catch(e){}},60)};
 const grab=document.createElement("button");grab.type="button";grab.className="sheet-grab";grab.setAttribute("aria-label","Agrandir ou réduire le panneau");
 grab.innerHTML='<span class="sg-row"><span class="sg-t" id="sg-t"></span><span class="sg-b" id="sg-b">agrandir</span></span>';
 if(panel)panel.prepend(grab);
@@ -4347,7 +4347,7 @@ window.uxSetup=function(){
   ["o-hunt","o-hard","o-res","o-vapko","o-sorties","o-coins","o-trail","o-relief"].forEach(id=>{const e=$(id);if(e)e.addEventListener("change",()=>setTimeout(refreshLab,50))});
   ["geo-btn","comm-btn","best-btn"].forEach(id=>{const e=$(id);if(e)e.addEventListener("click",()=>setTimeout(refreshLab,250))});
   // la carte suit la taille de son cadre (tiroir)
-  if(window.ResizeObserver){const m=document.getElementById("map");let t=0;new ResizeObserver(()=>{clearTimeout(t);t=setTimeout(()=>{try{map.invalidateSize({pan:false})}catch(e){}},80)}).observe(m)}
+  if(window.ResizeObserver){const m=document.getElementById("map");let t=0;new ResizeObserver(()=>{clearTimeout(t);t=setTimeout(()=>{try{map.invalidateSize({animate:false})}catch(e){}},80)}).observe(m)}
   // un seul « info + » pour les deux textes d'aide sous « Quand chercher »
   {const a=$("stats-info"),q=$("mode-help"),ba=a&&a.previousElementSibling,bq=q&&q.previousElementSibling;
     if(ba&&bq&&ba!==bq&&ba.classList.contains("inf-i")&&bq.classList.contains("inf-i")){bq.remove();
@@ -4359,7 +4359,7 @@ window.uxSetup=function(){
 function itinMode(on){const d=$("sec-itin");if(!d)return;document.body.classList.toggle("itin-mode",on);const ib=$("itin-btn");if(ib)ib.setAttribute("aria-pressed",String(on));
   if(on){d.open=true;if(typeof openMenu==="function")openMenu(false);try{closeSheet()}catch(e){}if(narrow()){uxSheet("mid");syncGrab();panel.scrollTop=0}else d.scrollIntoView({behavior:"smooth",block:"start"})}
   else{d.open=false;if(narrow()){uxSheet("mid");syncGrab();panel.scrollTop=0}}
-  setTimeout(()=>{try{map.invalidateSize({pan:false})}catch(e){}},120)}
+  setTimeout(()=>{try{map.invalidateSize({animate:false})}catch(e){}},120)}
 window.itinMode=itinMode;
 {const d=$("sec-itin");if(d){const bar=document.createElement("div");bar.className="it-steps";bar.setAttribute("role","group");bar.setAttribute("aria-label","Étapes de l'itinéraire");
   bar.innerHTML='<button type="button" data-st="0" class="on">1 · Où</button><button type="button" data-st="1">2 · Comment</button><button type="button" data-st="2">3 · Calculer</button><button type="button" class="it-quit" aria-label="Quitter l\'itinéraire">✕</button>';
