@@ -1078,7 +1078,7 @@ function show(S){
    <div class="it-row">Difficulté : <b>${d}</b> <span class="it-sub">${esc(S.reason)}</span></div>
    ${S.met?`<div class="it-row">En forêt : <b>${Math.round(S.met.forest*100)} %</b> du tracé · tronçons parcourus deux fois : <b>${Math.round(S.met.rep*100)} %</b></div>`:""}
    ${S.legs&&S.legs.length>1?`<div class="it-row">Étapes :<ol class="it-legs">${S.legs.map(l=>`<li>${l.from} → ${l.to} : <b>${dur(l.sec)}</b> · ${km(l.len)} · ${DIFF[l.lvl]}</li>`).join("")}</ol></div>`:""}</details>
-   ${w.map(x=>`<div class="it-warn">${x}</div>`).join("")}
+   ${w.length?`<details class="it-more it-warns"><summary>⚠ ${w.length} avertissement${w.length>1?"s":""} : ${w.map(x=>{const m=/<b>(.*?)<\/b>/.exec(x);return m?m[1].replace(/ :.*$/,""):"à lire"}).join(" · ")}</summary>${w.map(x=>`<div class="it-warn">${x}</div>`).join("")}</details>`:""}
    <div class="it-btns"><button type="button" class="btn" id="it-gpx">Exporter en GPX</button><a class="btn" id="it-geo" target="_blank" rel="noopener">Ouvrir map.geo.admin.ch</a></div>
    <p class="it-note">Ouvrez le fichier GPX avec l'<b>app swisstopo</b> (feuille de partage › swisstopo). Évitez SchweizMobil : il refuse souvent les tracés tout-terrain.</p>
    <div class="it-btns"><input type="text" id="it-sname" class="coin-sel" maxlength="40" placeholder="Nom du parcours" aria-label="Nom du parcours" value="${xe(svName(S))}"><button type="button" class="btn" id="it-save">💾 Enregistrer</button></div>
