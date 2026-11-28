@@ -3,8 +3,9 @@
 <meta name="theme-color" content="#2f5d3a"><link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>Champignons – Canton de Vaud</title>
 <style>html,body{margin:0;padding:0}</style></head><body>
-<title>Champignons Riviera-Chablais</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;650;750&family=Inter:wght@400;500;600&display=swap">
@@ -927,9 +928,9 @@ details.more[open]>summary{margin-bottom:4px}
 @media (max-width:440px){.view-btns{gap:3px}.view-btns .btn{padding:3px 5px;font-size:10.5px}}
 
 /* chasse et contrôles officiels */
-.hunt-sw{display:inline-block;width:22px;height:12px;border:1px solid #d60000;background:repeating-linear-gradient(-45deg,#d60000 0 1.2px,transparent 1.2px 8px)}
+.hunt-sw{display:inline-block;width:22px;height:12px;border:1px solid #111;background:repeating-linear-gradient(-45deg,#111 0 1.4px,transparent 1.4px 8px)}
 .hard-sw{display:inline-block;width:22px;height:12px;border:1px solid #9a9a9a;background:repeating-linear-gradient(45deg,#9a9a9a 0 1.2px,transparent 1.2px 7px)}
-.hunt-sw.i{border-color:#f08200;background:repeating-linear-gradient(-45deg,#f08200 0 1.2px,transparent 1.2px 8px)}
+.hunt-sw.i{border:1px dashed #111;background:repeating-linear-gradient(-45deg,#111 0 1.2px,transparent 1.2px 8px);-webkit-mask:repeating-linear-gradient(45deg,#000 0 3px,transparent 3px 5px);mask:repeating-linear-gradient(45deg,#000 0 3px,transparent 3px 5px)}
 .hunt-box{border-left:3px solid #d60000;padding:4px 8px;margin:6px 0;font-size:12px;background:color-mix(in srgb,#d60000 8%,transparent)}
 .vapko-pin{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#1b7f3b;color:#fff;font:700 13px/1 var(--font-body);border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.4);cursor:pointer}
 .vapko-pin.off{background:#888}
@@ -1060,6 +1061,139 @@ details.more[open]>summary{margin-bottom:4px}
 :root[data-theme="dark"] .hunt-i{color:#ff8a80}
 .hunt-modal{position:fixed;top:56px;right:12px;z-index:1300;width:min(380px,calc(100vw - 24px));max-height:calc(100vh - 70px);overflow:auto;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;box-shadow:0 6px 24px rgba(0,0,0,.3);font-size:13px}
 .hunt-modal[hidden]{display:none}
+/* ---------- ergonomie iPhone (28.11.2026) : cibles tactiles, « info + », tiroir, légende flottante, itinéraire plein écran ---------- */
+:root{--muted:#4f5b51}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--muted:#aab6ab}}
+:root[data-theme="dark"]{--muted:#aab6ab}
+.small,.it-intro,.it-note,.tier-info,.sortie-box,.hunt-box,.menu-pop{font-size:13px}
+.view-btns .btn small,.hunt-badge small{font-size:12px}
+/* fond de carte plus clair : le score et les hachures ressortent mieux */
+.base-ortho .leaflet-tile-pane{filter:brightness(1.16) contrast(.88) saturate(.82)}
+.base-carte .leaflet-tile-pane{filter:brightness(1.05) contrast(.92) saturate(.75)}
+/* « info + » remplace les « i » */
+.info-plus{display:inline-flex!important;align-items:center;justify-content:center;width:auto!important;height:auto!important;min-height:24px;min-width:0;padding:1px 8px!important;
+  border:1px solid currentColor!important;border-radius:12px!important;background:none;color:inherit;font:600 11.5px/1.2 var(--font-body)!important;font-style:normal!important;
+  white-space:nowrap;opacity:.85;cursor:pointer;position:relative;vertical-align:middle;margin:2px 0;box-sizing:border-box}
+.info-plus:hover,.info-plus:focus{opacity:1}
+.menu-pop .info-plus,.panel .info-plus{align-self:flex-start;justify-self:start}
+.info-plus::before{content:"";position:absolute;inset:-8px -4px}
+.info-plus[aria-expanded="true"]{background:var(--accent-soft)}
+.hunt-i.info-plus{background:var(--panel);color:#a30000;border-color:#d60000!important;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.tiers .tchk{flex-wrap:wrap;padding:7px;min-height:44px;row-gap:3px}
+.tiers .ti.info-plus{position:static;margin-left:auto;font-size:11px!important;padding:0 6px!important;min-height:20px}
+.sp .sp-i.info-plus{position:absolute;top:auto;bottom:6px;right:6px;font-size:11px!important;padding:0 6px!important;min-height:20px}
+@media (min-width:761px){.sp .sp-i.info-plus{position:static;grid-column:1/-1;justify-self:end;margin-top:2px}}
+.sp{padding-right:10px}
+.inf-i.info-plus{color:var(--muted)}
+.hunt-1 .info-plus{margin-left:6px}
+.hunt-1>div{margin-top:4px}
+.warn-list{margin:6px 0 0;padding-left:18px}.warn-list li{margin:6px 0;line-height:1.4}.warn-list .info-plus{margin-left:6px;font-size:11px!important;min-height:20px;padding:0 6px!important}
+.wl-d{margin-top:4px;font-size:12.5px}
+/* cibles tactiles : boutons de la carte en ronds de 40 px */
+.view-btns{gap:6px;bottom:calc(22px + env(safe-area-inset-bottom,0px)*0)}
+.view-btns .btn.vb{width:40px;height:40px;padding:0;border-radius:50%;font-size:18px;line-height:1;display:grid;place-items:center;box-shadow:0 1px 5px rgba(0,0,0,.4)}
+@media (max-width:440px){.view-btns{gap:6px}.view-btns .btn.vb{width:40px;height:40px;font-size:18px;padding:0}}
+.zl-row{margin-bottom:8px;gap:6px}
+.zl-row .leaflet-bar a,.zl-row .loc-ctl a.loc-btn{width:38px;height:38px;line-height:38px;font-size:20px}
+.zl-row .loc-ctl a.loc-btn svg{width:19px;height:19px}
+.zl-row .loc-info,.zl-row .loc-panel{bottom:44px}
+input[type=checkbox]{width:20px;height:20px}
+.tiers .tchk input{width:18px;height:18px}
+label.chk{min-height:36px}
+.base-pop{position:absolute;bottom:52px;left:0;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:10px;box-shadow:0 4px 16px rgba(0,0,0,.35);padding:4px;display:flex;flex-direction:column;gap:2px;z-index:900}
+.base-pop button{border:0;background:none;color:inherit;font:500 14px/1.2 var(--font-body);text-align:left;padding:10px 12px;border-radius:8px;cursor:pointer;white-space:nowrap;min-height:44px}
+.base-pop button[aria-checked="true"]{background:var(--accent-soft);font-weight:700}
+.base-pop button[aria-checked="true"]::after{content:" ✓"}
+/* petit message qui s'efface seul */
+.ux-toast{position:absolute;left:50%;bottom:128px;transform:translateX(-50%);z-index:1200;background:rgba(25,30,25,.88);color:#fff;font:500 13.5px/1.3 var(--font-body);padding:8px 14px;border-radius:18px;max-width:min(330px,calc(100% - 24px));text-align:center;pointer-events:none;opacity:0;transition:opacity .2s}
+.ux-toast.on{opacity:1}
+/* carte vide : message */
+.ux-empty{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:700;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,.35);padding:10px 14px;font-size:13.5px;max-width:min(300px,calc(100% - 40px));text-align:center}
+.ux-empty button{margin-top:8px}
+/* étiquette de l'espèce affichée + légende flottante */
+.map-lab{display:flex;align-items:center;gap:6px;max-width:min(240px,calc(100vw - 190px));background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:16px;padding:4px 6px 4px 10px;font:600 12.5px/1.25 var(--font-body);box-shadow:0 1px 4px rgba(0,0,0,.3);cursor:pointer;text-align:left;min-height:32px}
+.map-lab .ml-t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.map-lab .ml-l{flex:none;font-weight:600;font-size:11px;border:1px solid currentColor;border-radius:10px;padding:1px 6px;opacity:.85}
+.map-leg{margin-top:6px;width:min(300px,calc(100vw - 24px));max-height:min(56vh,420px);overflow:auto;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:10px;box-shadow:0 4px 18px rgba(0,0,0,.35);padding:8px 10px;font-size:12.5px}
+.map-leg .legend{font-size:12.5px}
+.map-leg h4{margin:8px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.map-leg .ml-row{display:flex;align-items:center;gap:8px;margin:4px 0}
+.map-leg .ml-row>:first-child{flex:none}
+.map-leg .ml-x{float:right;border:0;background:none;color:inherit;font-size:20px;line-height:1;cursor:pointer;padding:0 2px}
+.res-sw{display:inline-block;width:22px;height:12px;border:1.6px dashed #19b58e;background:rgba(25,181,142,.14)}
+.best-sw{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#ffd000;color:#111;font:800 12px/1 system-ui;border:2px solid #111}
+/* meilleurs lieux : pastilles pleines et numérotées */
+.best-pin{width:36px;height:36px}
+.best-pin .ring{border-width:3px}
+.best-pin .star,.best-pin.nb .star{inset:5px;border-radius:50%;background:#ffd000;color:#111;font:800 15px/1 system-ui;text-shadow:none;box-shadow:0 0 0 2px #111,0 1px 4px rgba(0,0,0,.5)}
+/* carrousel des espèces : espèce choisie bien visible, fondu sur le bord qui défile */
+.sp[aria-pressed="true"]{background:var(--accent);color:var(--panel);border-color:var(--accent)}
+.sp[aria-pressed="true"] .now,.sp[aria-pressed="true"] .weak{color:inherit;opacity:.9}
+@media (max-width:760px){
+  .species.fade-r{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent)}
+  .species.fade-l{-webkit-mask-image:linear-gradient(90deg,transparent,#000 36px);mask-image:linear-gradient(90deg,transparent,#000 36px)}
+  .species.fade-l.fade-r{-webkit-mask-image:linear-gradient(90deg,transparent,#000 36px,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,transparent,#000 36px,#000 calc(100% - 36px),transparent)}
+  .species .sp{max-width:190px;min-height:62px;align-content:start}
+  .species .sp .fr{white-space:normal}
+  .species .sp .weak{display:block;margin:2px 0 0}
+  .hunt-badge small{display:none}
+}
+/* fiche : barres simples */
+.look-top{margin:6px 0;padding:6px 8px;border-radius:8px;background:var(--warn-bg);color:var(--warn-fg);font-size:13px}
+.sbars{display:flex;flex-direction:column;gap:5px;margin:8px 0 4px}
+.sbar{display:grid;grid-template-columns:60px 1fr auto;align-items:center;gap:8px;font-size:13px}
+.sbar i{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.sbar i b{display:block;height:100%;background:var(--accent);border-radius:4px}
+.sbar em{font-style:normal;color:var(--muted);font-size:12.5px;min-width:64px;text-align:right}
+.menu-adv{margin-top:12px;border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+.menu-adv>summary{cursor:pointer;font-weight:600;min-height:28px;display:flex;align-items:center}
+.menu-adv[open]>summary{margin-bottom:6px}
+/* tiroir à trois positions (téléphone) */
+.sheet-grab{display:none}
+@media (max-width:760px){
+  .app{grid-template-rows:minmax(0,1fr) auto!important;height:100%;height:100dvh}
+  .panel{box-sizing:border-box;height:var(--sheet-h,38dvh);max-height:88dvh;overflow-y:auto;overscroll-behavior:contain;padding-top:0!important;position:relative;box-shadow:0 -3px 12px rgba(0,0,0,.18);border-radius:14px 14px 0 0;z-index:500}
+  .app[data-sheet="min"] .panel{overflow:hidden}
+  .sheet-grab{display:flex;position:sticky;top:0;z-index:5;order:-10;flex-direction:column;align-items:stretch;gap:2px;margin:0 -16px;padding:6px 16px 8px;background:var(--panel);border:0;border-bottom:1px solid var(--line);color:var(--fg);font:inherit;text-align:left;cursor:grab;touch-action:none;border-radius:14px 14px 0 0}
+  .sheet-grab::before{content:"";align-self:center;width:40px;height:5px;border-radius:3px;background:var(--line);margin-bottom:4px}
+  .sheet-grab .sg-row{display:flex;align-items:center;gap:8px;min-height:28px}
+  .sheet-grab .sg-t{flex:1;min-width:0;font-weight:600;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .sheet-grab .sg-b{flex:none;font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:12px;padding:3px 9px}
+  .panel{gap:14px}
+  /* itinéraire plein écran : seul l'itinéraire reste dans le tiroir */
+  body.itin-mode .panel>*:not(#sec-itin):not(.sheet-grab):not(#sheet){display:none!important}
+  body.itin-mode #sec-itin{margin:0;border:0}
+  body.itin-mode #sec-itin>summary{display:none}
+  body.itin-mode .view-btns,body.itin-mode .map-lab-ctl,body.itin-mode .leg-btn,body.itin-mode .leg-float{display:none!important}
+}
+.it-steps{display:none}
+body.itin-mode .it-steps{display:flex;gap:6px;align-items:center;position:sticky;top:44px;z-index:4;background:var(--panel);padding:6px 0;margin-bottom:4px;border-bottom:1px solid var(--line)}
+@media (min-width:761px){body.itin-mode .it-steps{top:0}}
+.it-steps button{flex:1;min-height:36px;border:1px solid var(--line);border-radius:18px;background:none;color:inherit;font:600 13px/1.2 var(--font-body);cursor:pointer;padding:4px 6px}
+.it-steps button.on{background:var(--accent);color:var(--panel);border-color:var(--accent)}
+.it-steps .it-quit{flex:none;width:36px;border-radius:50%;font-size:16px}
+
+/* réorganisation des contrôles de la carte (28.11.2026, 2e passe) */
+.zl-br{position:absolute;right:10px;bottom:calc(22px + env(safe-area-inset-bottom,0px)*0);z-index:800;display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.zl-br .leaflet-bar{display:flex;flex-direction:column;float:none;clear:none;margin:0;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.zl-br .leaflet-bar a{width:30px;height:30px;line-height:30px;font-size:17px;border-bottom:1px solid #ccc;border-right:0;display:grid;place-items:center;border-radius:0}
+.zl-br .leaflet-bar a:last-child{border-bottom:0}
+.zl-br .loc-ctl{float:none;clear:none;margin:0;position:relative}
+.zl-br .loc-ctl a.loc-btn{width:30px;height:30px;line-height:30px;border-radius:4px}
+.zl-br .loc-ctl a.loc-btn svg{width:16px;height:16px}
+.zl-br .loc-info,.zl-br .loc-panel{left:auto;right:36px;top:auto;bottom:0}
+.leg-btn{position:absolute;left:10px;bottom:calc(30px + env(safe-area-inset-bottom,0px)*0);z-index:800;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--fg);box-shadow:0 1px 5px rgba(0,0,0,.4);display:grid;place-items:center;cursor:pointer;padding:0}
+.leg-btn svg{width:22px;height:22px}
+.leg-btn[aria-expanded="true"]{background:#ffd000;border-color:#b38f00}
+.map-leg.leg-float{position:absolute;left:10px;bottom:80px;z-index:1000;margin:0;max-height:calc(100% - 96px);width:min(300px,calc(100% - 60px))}
+@media (max-width:360px){.view-btns{gap:4px}.view-btns .btn.vb{width:36px;height:36px;font-size:16px}}
+.map-lab-ctl .map-lab{max-width:min(180px,calc(100vw - 120px));min-height:24px;padding:2px 8px;font-size:11px;border-radius:12px}
+.map-lab .ml-l{display:none}
+.hunt-wrap .hunt-badge{max-width:150px;font-size:10.5px;line-height:1.2;padding:2px 6px}
+.hunt-wrap .hunt-badge small{display:none}
+.hunt-wrap .hunt-i.info-plus{font-size:10.5px!important;min-height:20px;padding:0 6px!important}
+.leaflet-top.leaflet-right .leaflet-control{margin-top:6px}
+.leaflet-control-scale{margin-left:56px!important}
 </style>
 
 <div class="app">
@@ -1067,7 +1201,14 @@ details.more[open]>summary{margin-bottom:4px}
     <div id="sec-head">
       <p class="sub">Zones de forêt favorables : Riviera-Chablais, Région lausannoise et Gros-de-Vaud</p>
     </div>
-    <details class="warn" id="sec-warn"><summary>À lire avant de cueillir</summary><p>Ce score indique des conditions favorables, calculées à partir de données publiques. Il ne garantit ni la présence de champignons ni leur identification. Ne consommez rien sans le contrôle d'un contrôleur officiel (VAPKO).</p><p><b>Règles de cueillette</b> (Vaud et Fribourg, vérifiées le 15 novembre 2026) : 2 kg par personne et par jour, de 7 h à 20 h, tous les jours du mois (Vaud a levé l'interdiction du 1er au 7 en janvier 2025). Cueillette interdite dans les réserves naturelles, les marais protégés et la zone centrale du Parc naturel du Jorat, où il est aussi interdit de quitter les chemins. Aucune des 80 espèces de la carte n'est sur la liste rouge suisse (2007) : la Russule aurore, le Lactaire à lait rouge sang, « potentiellement menacés », et le Bolet orangé, dont les formes des chênes sont menacées, ne sont pas proposés. Les 45 espèces d'origine ne sont de plus ni protégées ni limitées (annexe 2 du règlement vaudois) ; cette annexe n'a pas encore été revérifiée pour les 35 espèces ajoutées le 21 novembre 2026. Le Lactaire de l'épicéa est proposé, mais le guide VAPKO le déconseille (comme le Lactaire couleur saumon, qui n'est pas proposé) : faites-le contrôler. Certaines communes ont leurs propres règles : renseignez-vous sur place.</p><p>Avec l'option « Cueillette responsable », ces forêts ne sont pas colorées, et un bandeau « Cueillette interdite en ce moment » s'affiche entre 20 h et 7 h, sans masquer la carte. Un <span class="rg-bang">!</span> dans la fiche d'une forêt signale un milieu fragile (réserve forestière, zone alluviale, site de batraciens) : la cueillette y est permise, mais le piétinement abîme le sol et le mycélium, donc mieux vaut l'éviter.</p><p><b>Urgence ou doute après un repas de champignons</b> : Tox Info Suisse, <a href="tel:145">145</a> (24 h sur 24) ; en cas de malaise grave, le <a href="tel:144">144</a>. Gardez les restes du repas et les épluchures. N'identifiez jamais un champignon avec une application photo : faites contrôler toute la récolte par un contrôleur officiel (symbole <span class="vapko-pin" style="display:inline-grid;width:15px;height:15px;font-size:10px">✓</span> sur la carte, ou <a href="https://www.vapko.ch/index.php/fr/lieux-et-places-de-controle" target="_blank" rel="noopener">liste de la VAPKO</a>).</p><p><b>Chasse</b> : de septembre à janvier surtout, les forêts colorées peuvent être chassées. Les jours de battue ou de chasse en équipe prévus au calendrier cantonal, ces forêts sont <span class="hunt-sw" aria-hidden="true"></span> hachurées en rouge (Vaud et Fribourg, pas encore le Valais et Neuchâtel ; districts francs et réserves d'oiseaux d'eau exclus). Les dates sont celles du canton : les battues réelles sont annoncées sur place par des panneaux. Les jours de chasse individuelle seulement (affût, bécasse, renard, sanglier hors battue), elles sont <span class="hunt-sw i" aria-hidden="true"></span> hachurées en orange. Horaires : de 1 h avant le lever à 1 h après le coucher du soleil. Portez des habits voyants, restez sur les chemins et respectez les panneaux « chasse en cours ».</p><p><b>Tiques</b> : toute la région est à risque. Habits longs et clairs, répulsif, et contrôle du corps au retour.</p></details>
+    <details class="warn" id="sec-warn"><summary>À lire avant de cueillir</summary><ul class="warn-list">
+<li><b>Faites tout contrôler</b> par un contrôleur officiel (VAPKO) avant de manger. La carte ne garantit ni la présence ni l'identification.<button type="button" class="ti info-plus" data-tog aria-expanded="false" aria-label="Plus de détails">info +</button><div class="wl-d" hidden>Ce score indique des conditions favorables, calculées à partir de données publiques. N'identifiez jamais un champignon avec une application photo : faites contrôler toute la récolte (symbole <span class="vapko-pin" style="display:inline-grid;width:15px;height:15px;font-size:10px">✓</span> sur la carte, ou <a href="https://www.vapko.ch/index.php/fr/lieux-et-places-de-controle" target="_blank" rel="noopener">liste de la VAPKO</a>). Le Lactaire de l'épicéa est proposé, mais le guide VAPKO le déconseille (comme le Lactaire couleur saumon, qui n'est pas proposé) : faites-le contrôler.</div></li>
+<li><b>2 kg</b> par personne et par jour, <b>de 7 h à 20 h</b> (Vaud et Fribourg).<button type="button" class="ti info-plus" data-tog aria-expanded="false" aria-label="Plus de détails">info +</button><div class="wl-d" hidden>Règles vérifiées le 15 novembre 2026, tous les jours du mois (Vaud a levé l'interdiction du 1er au 7 en janvier 2025). Aucune des 80 espèces de la carte n'est sur la liste rouge suisse (2007) : la Russule aurore, le Lactaire à lait rouge sang, « potentiellement menacés », et le Bolet orangé, dont les formes des chênes sont menacées, ne sont pas proposés. Les 45 espèces d'origine ne sont de plus ni protégées ni limitées (annexe 2 du règlement vaudois) ; cette annexe n'a pas encore été revérifiée pour les 35 espèces ajoutées le 21 novembre 2026. Certaines communes ont leurs propres règles : renseignez-vous sur place. Entre 20 h et 7 h, un bandeau « Cueillette interdite en ce moment » s'affiche, sans masquer la carte.</div></li>
+<li><b>Interdit</b> dans les réserves naturelles, les marais protégés et la zone centrale du Jorat.<button type="button" class="ti info-plus" data-tog aria-expanded="false" aria-label="Plus de détails">info +</button><div class="wl-d" hidden>Dans la zone centrale du Parc naturel du Jorat, il est aussi interdit de quitter les chemins. Avec l'option « Cueillette responsable », ces forêts ne sont pas colorées. Un <span class="rg-bang">!</span> dans la fiche d'une forêt signale un milieu fragile (réserve forestière, zone alluviale, site de batraciens) : la cueillette y est permise, mais le piétinement abîme le sol et le mycélium, donc mieux vaut l'éviter.</div></li>
+<li><b>Chasse</b> : forêts <span class="hunt-sw" aria-hidden="true"></span> hachurées en noir les jours de chasse. Habits voyants, restez sur les chemins.<button type="button" class="ti info-plus" data-tog aria-expanded="false" aria-label="Plus de détails">info +</button><div class="wl-d" hidden>De septembre à janvier surtout. Traits pleins : battue ou chasse en équipe prévue au calendrier cantonal ; <span class="hunt-sw i" aria-hidden="true"></span> tirets : chasse individuelle seulement (affût, bécasse, renard, sanglier hors battue). Vaud et Fribourg, pas encore le Valais et Neuchâtel ; districts francs et réserves d'oiseaux d'eau exclus. Les battues réelles sont annoncées sur place par des panneaux. Horaires : de 1 h avant le lever à 1 h après le coucher du soleil. Respectez les panneaux « chasse en cours ».</div></li>
+<li><b>Tiques</b> : habits longs et clairs, répulsif, contrôle du corps au retour.</li>
+<li><b>Urgence</b> après un repas de champignons : Tox Info Suisse <a href="tel:145">145</a>, malaise grave <a href="tel:144">144</a>.<button type="button" class="ti info-plus" data-tog aria-expanded="false" aria-label="Plus de détails">info +</button><div class="wl-d" hidden>Tox Info Suisse répond 24 h sur 24. Gardez les restes du repas et les épluchures.</div></li>
+</ul></details>
 
 
 
@@ -1187,7 +1328,7 @@ details.more[open]>summary{margin-bottom:4px}
         <p class="it-note" id="it-declline">⚠ Propositions issues de données, sans garantie : vous restez seul responsable de votre passage. <a href="#" class="it-decl-lnk">Décharge de responsabilité</a> <span id="it-declstat"></span></p>
         <label class="it-lab">Type : <select id="it-mode" class="coin-sel"><option value="ab">Itinéraire de A à B</option><option value="loop">Balade en boucle</option></select></label>
         <div class="it-btns"><button class="btn" type="button" id="it-a">Départ (A)</button><button class="btn" type="button" id="it-b">Arrivée (B)</button><button class="btn" type="button" id="it-loc">A = ma position</button><button class="btn" type="button" id="it-swap" title="Inverser">⇅</button></div>
-        <div class="it-btns"><button class="btn" type="button" id="it-w">＋ Point de passage</button><button class="btn" type="button" id="it-star" title="Ajoute les meilleurs lieux de la vue (nombre réglé dans le menu Affichage et couches) à la liste des points de passage">＋ ⭐ Meilleurs lieux</button></div>
+        <div class="it-btns"><button class="btn" type="button" id="it-w">＋ Point de passage</button><button class="btn" type="button" id="it-star" title="Ajoute les meilleurs lieux de la vue (nombre réglé dans le menu Réglages du calcul › Avancé) à la liste des points de passage">＋ ⭐ Meilleurs lieux</button></div>
         <label class="chk"><input type="checkbox" id="it-draw"> <span>Dessiner parcours (chaque appui sur la carte ajoute un point)</span></label>
         <p class="it-note it-tip" hidden>Hors du mode dessin, la carte n'ajoute rien par erreur : faites un <b>appui long</b> (ou clic droit) pour poser un point de passage.</p>
         <div id="it-wbox" hidden><p class="it-note it-tip" hidden>Points par lesquels le parcours doit passer, dans l'ordre (A → 1 → 2 … → B, ou retour en A pour une boucle). Glissez un marqueur pour le déplacer.</p><div id="it-wlist"></div><label class="chk"><input type="checkbox" id="it-wopt"> <span>Réordonner pour raccourcir le trajet</span></label></div>
@@ -1221,41 +1362,16 @@ details.more[open]>summary{margin-bottom:4px}
     <div class="menu-pop" id="menu-pop" hidden role="dialog" aria-label="Menu">
       <div class="menu-head"><button class="mh-btn" id="menu-prev" type="button" aria-label="Page précédente">‹</button><select id="menu-toc" class="coin-sel" aria-label="Table des matières du menu"></select><button class="mh-btn" id="menu-next" type="button" aria-label="Page suivante">›</button><button class="ti-x" id="menu-x" type="button" aria-label="Fermer">×</button></div>
       <div class="menu-page" data-t="Champignons affichés" id="menu-sp"><h3>Champignons affichés</h3><p class="small" style="margin:4px 0 6px">Décochez les espèces que vous ne cherchez pas : elles disparaissent de la liste et de la forte concentration, et les seuils de concentration diminuent en proportion.</p><div id="sp-filter"></div></div>
-      <div class="menu-page" data-t="Affichage et couches"><h3>Affichage, saison, fond de carte, couches</h3>
-      <div class="seg" role="group" aria-label="Affichage" style="margin-top:10px">
-        <button id="v-auto" aria-pressed="true">Auto</button>
-        <button id="v-zone" aria-pressed="false">Par zone</button>
-        <button id="v-cell" aria-pressed="false">Maillage fin</button>
-      </div>
-      <p class="small" id="view-help"></p>
-      <label class="chk"><input type="checkbox" id="o-excl"> Afficher aussi les forêts exclues</label>
-      <p class="small">Forêts proches des localités (moins de 100 m) et des routes principales (moins de 20 m), réserves et marais protégés.</p>
-      <label class="it-lab" style="display:block;margin:8px 0 2px">Nombre de meilleurs lieux affichés avec « ★ Meilleur lieu » : <select id="o-bestn" class="coin-sel"><option value="1">1 (par défaut)</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></label>
-      <p class="small">Les lieux suivent les mêmes filtres que la carte (chasse, zones difficiles, niveau affiché) et sont espacés selon le zoom (environ 12 % du petit côté de la carte visible, 100 m au minimum) : serrés quand on regarde un secteur, éloignés quand on regarde toute une région. Numérotés du meilleur au moins bon.</p>
-      <label class="chk"><input type="checkbox" id="o-resp" checked> <span><b>Cueillette responsable</b></span></label>
-      <p class="small" id="resp-help" hidden></p>
-      <div class="sub-h">Espèces et relevés</div>
-      <div class="row" style="gap:8px;flex-wrap:nowrap"><span style="flex:1">Seulement les champignons de saison</span><div class="seg" id="season-seg" role="group" aria-label="Seulement les champignons de saison" style="flex:none"><button data-sea="on" title="Toujours">Oui</button><button data-sea="off" title="Jamais">Non</button><button data-sea="auto" title="Oui en « Conditions du moment », non en « Aptitude du lieu »">Auto</button></div><input type="checkbox" id="o-season" hidden></div>
-      <p class="small" id="season-help" style="margin:2px 0 10px"></p>
-      <div style="margin-bottom:10px" class="lite-hide">
-        <div class="row" style="justify-content:space-between"><label for="yr">Relevés SwissFungi pris en compte</label><span class="date" id="yr-lab"></span></div>
-        <input type="range" id="yr" min="0" max="2" step="1" value="1" aria-describedby="yr-lab">
-        <div class="row small" style="justify-content:space-between"><span>1-2 ans</span><span>moins de 5 ans</span><span>tous</span></div>
-      </div>
-      <div class="sub-h">Fond et couches</div>
+      <div class="menu-page" data-t="Carte et couches" id="menu-carte"><h3>Carte et couches</h3>
+      <div class="sub-h">Fond de carte</div>
       <div class="seg" role="group" aria-label="Fond de carte" style="margin-bottom:10px">
         <button id="b-carte" aria-pressed="false">Carte nationale</button>
         <button id="b-ortho" aria-pressed="true">Photo aérienne</button>
       </div>
       <div style="display:flex;flex-direction:column;gap:6px">
         <label class="chk"><input type="checkbox" id="o-score" checked> Score</label>
-        <label class="chk"><input type="checkbox" id="o-blocks" checked> Score en carrés (taille selon le zoom)</label>
-        <label class="chk">Transparence <input type="range" id="o-alpha" min="20" max="130" value="130" style="max-width:140px" aria-label="Opacité du score"></label>
-        <p class="small" style="margin:-4px 0 0">Le score s'éclaircit aussi automatiquement en zoomant, pour voir la forêt dessous.</p>
-        <label class="chk lite-hide"><input type="checkbox" id="o-sq"> Mailles SwissFungi 5 km</label>
-        <p class="small" style="margin:-4px 0 0">Tirets vert clair ; maille légèrement teintée et plus visible si l'espèce y est signalée.</p>
         <label class="chk"><input type="checkbox" id="o-res" checked> Réserves et marais protégés</label>
-        <p class="small" style="margin:-4px 0 0">Observations précises ; par espèce, seulement l'espèce choisie.</p>
+        <p class="small" style="margin:-4px 0 0">Contour turquoise en tirets : cueillette interdite (réserves naturelles, marais protégés, zone centrale du Jorat).</p>
       </div>
       <div class="sub-h" style="margin-top:12px">Géographie</div>
       <div style="display:flex;flex-direction:column;gap:6px">
@@ -1278,11 +1394,43 @@ details.more[open]>summary{margin-bottom:4px}
         <label class="chk"><input type="checkbox" id="o-hunt" checked> <span class="hunt-sw" aria-hidden="true"></span> <span>Chasse</span></label>
         <input type="checkbox" id="o-hunti" checked hidden>
         <label class="chk"><input type="checkbox" id="o-hard" checked> <span class="hard-sw" aria-hidden="true"></span> <span>Zones difficiles d'accès</span></label>
-        <p class="small" style="margin:-4px 0 0">Hachures gris clair sur les forêts à pente d'au moins 30° et dans les marais d'importance nationale. Visibles quand la géographie est activée.</p>
+        <p class="small" style="margin:-4px 0 0">Hachures gris clair (dans l'autre sens que celles de la chasse) sur les forêts à pente d'au moins 30° (relief swissALTI3D à 25 m) et dans les hauts-marais et bas-marais d'importance nationale. Visibles quand la géographie est activée. Au-dessus de 30°, les observations de champignons sont environ sept fois moins nombreuses. Pas encore pris en compte : les îles et rives sans pont, et la densité du sous-bois (aucune donnée libre).</p>
         <label class="chk"><input type="checkbox" id="o-vapko" checked> <span class="vapko-pin" aria-hidden="true" style="width:15px;height:15px;font-size:10px">✓</span> <span>Contrôles officiels des champignons</span></label>
         </div>
       </div>
-</div>
+
+      <details class="menu-adv"><summary>Avancé</summary><div style="display:flex;flex-direction:column;gap:6px">
+        <label class="chk"><input type="checkbox" id="o-blocks" checked> Score en carrés (taille selon le zoom)</label>
+        <label class="chk">Transparence <input type="range" id="o-alpha" min="20" max="130" value="130" style="max-width:140px" aria-label="Opacité du score"></label>
+        <p class="small" style="margin:-4px 0 0">Le score s'éclaircit aussi automatiquement en zoomant, pour voir la forêt dessous.</p>
+        <label class="chk lite-hide"><input type="checkbox" id="o-sq"> Mailles SwissFungi 5 km</label>
+        <p class="small" style="margin:-4px 0 0">Tirets vert clair ; maille légèrement teintée et plus visible si l'espèce y est signalée.</p>
+      </div></details>
+      </div>
+      <div class="menu-page" data-t="Réglages du calcul" id="menu-calc"><h3>Réglages du calcul</h3>
+      <label class="chk"><input type="checkbox" id="o-resp" checked> <span><b>Cueillette responsable</b></span></label>
+      <p class="small" id="resp-help" hidden></p>
+      <div class="sub-h">Espèces de saison</div>
+      <div class="row" style="gap:8px;flex-wrap:nowrap"><span style="flex:1">Seulement les champignons de saison</span><div class="seg" id="season-seg" role="group" aria-label="Seulement les champignons de saison" style="flex:none"><button data-sea="on" title="Toujours">Oui</button><button data-sea="off" title="Jamais">Non</button><button data-sea="auto" title="Oui en « Conditions du moment », non en « Aptitude du lieu »">Auto</button></div><input type="checkbox" id="o-season" hidden></div>
+      <p class="small" id="season-help" style="margin:2px 0 10px"></p>
+      <details class="menu-adv"><summary>Avancé</summary>
+      <div class="seg" role="group" aria-label="Affichage" style="margin-top:10px">
+        <button id="v-auto" aria-pressed="true">Auto</button>
+        <button id="v-zone" aria-pressed="false">Par zone</button>
+        <button id="v-cell" aria-pressed="false">Maillage fin</button>
+      </div>
+      <p class="small" id="view-help"></p>
+      <label class="chk"><input type="checkbox" id="o-excl"> Afficher aussi les forêts exclues</label>
+      <p class="small">Forêts proches des localités (moins de 100 m) et des routes principales (moins de 20 m), réserves et marais protégés.</p>
+      <label class="it-lab" style="display:block;margin:8px 0 2px">Nombre de meilleurs lieux affichés avec « ★ Meilleur lieu » : <select id="o-bestn" class="coin-sel"><option value="1">1 (par défaut)</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></label>
+      <p class="small">Les lieux suivent les mêmes filtres que la carte (chasse, zones difficiles, niveau affiché) et sont espacés selon le zoom (environ 12 % du petit côté de la carte visible, 100 m au minimum) : serrés quand on regarde un secteur, éloignés quand on regarde toute une région. Numérotés du meilleur au moins bon.</p>
+      <div style="margin-bottom:10px" class="lite-hide">
+        <div class="row" style="justify-content:space-between"><label for="yr">Relevés SwissFungi pris en compte</label><span class="date" id="yr-lab"></span></div>
+        <input type="range" id="yr" min="0" max="2" step="1" value="1" aria-describedby="yr-lab">
+        <div class="row small" style="justify-content:space-between"><span>1-2 ans</span><span>moins de 5 ans</span><span>tous</span></div>
+      </div>
+      </details>
+      </div>
       <div class="menu-page" data-t="Communauté"><h3>Communauté</h3>
         <label class="chk"><input type="checkbox" id="o-coins" checked> <span class="coin-icon" aria-hidden="true" style="width:15px;height:15px;display:inline-block;vertical-align:middle"></span> <span>Mes coins (pastilles rouge, orange, verte)</span></label>
         <label class="chk"><input type="checkbox" id="o-sorties" checked> <span>Rendez-vous des sorties 🍄</span></label>
@@ -1328,7 +1476,7 @@ details.more[open]>summary{margin-bottom:4px}
         <li>Gel : somme des degrés sous 0 °C des nuits des 7 derniers jours, divisée par 3 (une nuit à −3 °C compte comme une nuit de gel, une nuit à −6 °C comme deux).</li>
       </ul>
       <p><b>Zones de forêt</b> : la forêt est découpée par les routes et chemins (swissTLM3D) et par paliers d'altitude de 150 m ; les grandes zones sont recoupées en carrés d'environ 600 m. Une zone prend la valeur de ses 20 % meilleures cellules, pour ne pas noyer un bon coin dans une grande zone moyenne.</p>
-      <p><b>Meilleur lieu</b> : parmi les zones de forêt visibles, l'étoile désigne celle qui combine la meilleure classe, la meilleure note et la plus grande surface. Le score lui-même n'en tient pas compte, mais le choix de l'étoile pondère par la taille du massif forestier continu : poids 0,2 pour un bosquet de 0,5 ha ou moins, poids plein dès 20 ha. Un massif de 5 ha pèse 0,7. Une zone qui n'a que quelques cellules dans la meilleure classe est aussi moins favorisée (poids plein dès 3 ha dans cette classe). Une petite forêt, même très bien classée, permet rarement une vraie récolte. L'étoile suit les mêmes filtres que la carte : elle ignore les forêts que la carte n'affiche pas (en concentration, sous le niveau « moyen »), celles hachurées en rouge pour la chasse et celles hachurées en gris (zones difficiles d'accès) tant que ces cases sont cochées. Le menu « Affichage et couches » permet d'afficher jusqu'à 5 lieux à la fois (numérotés, espacés selon le zoom, par défaut 1).</p>
+      <p><b>Meilleur lieu</b> : parmi les zones de forêt visibles, l'étoile désigne celle qui combine la meilleure classe, la meilleure note et la plus grande surface. Le score lui-même n'en tient pas compte, mais le choix de l'étoile pondère par la taille du massif forestier continu : poids 0,2 pour un bosquet de 0,5 ha ou moins, poids plein dès 20 ha. Un massif de 5 ha pèse 0,7. Une zone qui n'a que quelques cellules dans la meilleure classe est aussi moins favorisée (poids plein dès 3 ha dans cette classe). Une petite forêt, même très bien classée, permet rarement une vraie récolte. L'étoile suit les mêmes filtres que la carte : elle ignore les forêts que la carte n'affiche pas (en concentration, sous le niveau « moyen »), celles hachurées en noir (traits pleins) pour la chasse et celles hachurées en gris (zones difficiles d'accès) tant que ces cases sont cochées. Le menu « Réglages du calcul » (Avancé) permet d'afficher jusqu'à 5 lieux à la fois (numérotés, espacés selon le zoom, par défaut 1).</p>
       <p><b>Géographie</b> (bouton ⛰ ou option) : Lignes de niveau (case « Lignes de niveau », utilisable seule) : tracées à partir du relief swissALTI3D ramené à 25 m, tous les 20 m (plus marquées tous les 100 m) dès le zoom 14, tous les 50 m au zoom 13 ; blanches sur la photo, brunes sur la carte nationale. En brun foncé, les pentes d'au moins 45° sur 25 m (falaises, barres rocheuses) ; en brun clair, les pentes de 38 à 45° (très raides, prudence). En bleu, les cours d'eau à ciel ouvert (swissTLM3D 2026), les rivières dès le zoom 11, les ruisseaux dès le zoom 13, plus fins ; les tronçons canalisés sous terre ne sont pas tracés. En vert, les routes dès le zoom 12, comme sur la carte nationale : double trait pour les routes de 1re et 2e classe, trait simple pour la 3e classe, puis les chemins de 4e classe dès le zoom 14 et de 5e classe dès le zoom 15 ; tous les traits s'épaississent avec le zoom. Les sentiers balisés restent en jaune. Le bouton affiche aussi les arrêts de transports publics (dès le zoom 13) et les parkings (dès le zoom 14). Dans Plus d'options, section Géographie, une case par couche permet de masquer séparément les cours d'eau, les routes, les arrêts, les parkings ou les sentiers. Une petite barre de quelques mètres peut ne pas apparaître : la carte nationale reste la référence.</p>
       <p><b>Exclusions</b> : 100 m autour des localités (zones bâties ARE 2025 d'au moins 2 ha environ, fermes et chalets isolés non comptés), 20 m autour de l'axe des routes de classe 1 et 2 (autoroute, routes de 4 m et plus), réserves Pro Natura et marais d'importance nationale. Les routes de 3 m et les chemins ne sont pas exclus.</p>
       <p><b>Prévisions</b> : prévisions locales MétéoSuisse (points de stations et de codes postaux), interpolées et corrigées de l'altitude. Elles sont figées au moment de la publication de la carte.</p>
@@ -1351,9 +1499,9 @@ details.more[open]>summary{margin-bottom:4px}
 </div>
     </div>
     <div class="hunt-modal" id="hunt-modal" hidden role="dialog" aria-label="Chasse"><div class="menu-head"><b>Chasse</b><button class="ti-x" id="hunt-x" type="button" aria-label="Fermer">×</button></div>
-      <p class="small" style="margin:6px 0 0"><b>Zones difficiles d'accès</b> (case dans Géographie, cochée par défaut ; visibles seulement quand la géographie est activée, comme le bouton ⛰) : hachures gris clair, dans l'autre sens que celles de la chasse, sur les forêts dont la pente atteint 30° ou plus (calculée sur le relief swissALTI3D à 25 m) et sur celles situées dans un haut-marais ou bas-marais d'importance nationale. Au-dessus de 30°, les observations de champignons sont environ sept fois moins nombreuses, en partie parce que ces pentes sont peu fréquentées. Ne sont pas encore prises en compte : les îles et les rives sans pont, et la densité du sous-bois (aucune donnée libre n'existe pour cette dernière).</p>
+      
       <p class="small" id="hunt-day" style="margin:6px 0"></p>
-      <p class="small" style="margin:6px 0 0"><b>Où sont les hachures ?</b> Sur les massifs forestiers entiers (forêts contiguës ; une bande boisée de moins de 50 m de large coupe le massif) d'au moins 10 hectares dont au moins 10 hectares sont à plus de 1 km des villages et de 2 km des villes. Ailleurs, la chasse reste possible mais n'est pas signalée.</p>
+      <details class="more"><summary>Détail : où sont les hachures ?</summary><p class="small" style="margin:6px 0 0"> Sur les massifs forestiers entiers (forêts contiguës ; une bande boisée de moins de 50 m de large coupe le massif) d'au moins 10 hectares dont au moins 10 hectares sont à plus de 1 km des villages et de 2 km des villes. Ailleurs, la chasse reste possible mais n'est pas signalée.</p></details>
     </div>
     <div class="loading" id="loading">Chargement des données…</div>
     <div class="sheet" id="sheet" hidden role="dialog" aria-label="Fiche du lieu"><div class="sheet-head"><button class="grip" id="sheet-grip" aria-label="Agrandir ou réduire la fiche"><span id="sheet-grip-lab">agrandir</span></button><button class="x" id="sheet-x" aria-label="Fermer la fiche">✕</button></div><div class="sheet-body" id="sheet-body"></div></div>
@@ -1676,7 +1824,7 @@ function nightBanner(){
   const night=(state.mode!=="now"||meteo.dates[state.d]===localToday())&&(()=>{const h=new Date().getHours();return h<RULES.hours[0]||h>=RULES.hours[1]})();
   if(!nightCtl){nightCtl=L.control({position:"topright"});nightCtl.onAdd=()=>{const w=L.DomUtil.create("div","hunt-wrap");w.innerHTML='<div class="hunt-badge night-badge"></div>';L.DomEvent.disableClickPropagation(w);return w};nightCtl.addTo(map)}
   const w=nightCtl.getContainer();w.hidden=!night;
-  if(night)w.querySelector(".night-badge").innerHTML=`⚠ Cueillette interdite en ce moment<small>De ${RULES.hours[1]} h à ${RULES.hours[0]} h (Vaud et Fribourg)</small>`}
+  if(night)w.querySelector(".night-badge").innerHTML=`⚠ Cueillette interdite<small>De ${RULES.hours[1]} h à ${RULES.hours[0]} h (Vaud et Fribourg)</small>`}
 // milieux à ménager touchés par une zone de forêt (index dans meta.rg)
 let ZRG=null;
 function rgOfZone(z){if(!ZRG){ZRG=new Map();const n=G.fx.length;for(let i=0;i<n;i++){const r=G.rg[i];if(!r||!G.zone[i])continue;let s=ZRG.get(G.zone[i]);if(!s){s=new Set();ZRG.set(G.zone[i],s)}s.add(r)}}
@@ -1930,15 +2078,15 @@ function renderInner(){
     if(!inSeason(sp)&&SPECIES.some(x=>inTier(x)&&inSeason(x))){const best=SPECIES.filter(inTier).sort((a,b)=>seasonVal(b)-seasonVal(a))[0];state.sp=state.lastSp=best.id}}
   const multi=state.sp==="multi";
   const img=imgData,px=img.data,n=meta.rows*meta.cols;px.fill(0);
-  stats=[0,0,0,0,0];
+  stats=[0,0,0,0,0];let colored=0;
   const blk=blockReason(multi?null:state.sp);
   if(blk){currentClass=new Uint8Array(n).fill(255);multiCls=null;$("stats-info").textContent="";$("stats").textContent="Carte vide : "+blk+(state.resp?" (option « Cueillette responsable » activée ; décochez-la pour voir les zones quand même.)":"");
-    updateLegend();ctx.putImageData(img,0,0);if(typeof blockLayer!=="undefined"&&blockLayer)blockLayer.redraw();renderObs();renderSquares();renderCoins();renderSpeciesList();updateUrbanBus();updateBest();huntUpdate();hardUpdate();return}
+    if(window.uxEmpty)uxEmpty(0,blk);updateLegend();ctx.putImageData(img,0,0);if(typeof blockLayer!=="undefined"&&blockLayer)blockLayer.redraw();renderObs();renderSquares();renderCoins();renderSpeciesList();updateUrbanBus();updateBest();huntUpdate();hardUpdate();return}
   if(!multi){
     const sp=SPECIES.find(s=>s.id===state.sp);const r=classesFor(sp);zoneNow=r.zone;multiCls=null;
     const C=currentClass=r.C;
     for(let i=0;i<n;i++){const k=C[i];if(k===255)continue;stats[k]++;
-      const c=(state.mode==='now'?NOW_COLORS:COLORS)[k];if(c){const o=i*4;px[o]=c[0];px[o+1]=c[1];px[o+2]=c[2];px[o+3]=Math.min(255,c[3]*ALPHA_BOOST)}}
+      const c=(state.mode==='now'?NOW_COLORS:COLORS)[k];if(c){colored++;const o=i*4;px[o]=c[0];px[o+1]=c[1];px[o+2]=c[2];px[o+3]=Math.min(255,c[3]*ALPHA_BOOST)}}
     const tot=stats.reduce((a,b)=>a+b,0)||1;
     $("stats").textContent="";$("stats-info").textContent=`Forêts de la région chargée : ${Math.round(100*stats[4]/tot)} % en très élevé, ${Math.round(100*(stats[3]+stats[4])/tot)} % en élevé ou très élevé, ${Math.round(100*stats[2]/tot)} % en moyen (sur tout le canton : 4 %, 15 % et 25 %, seuils identiques dans chaque région).`;
   }else{
@@ -1968,11 +2116,11 @@ function renderInner(){
     multiCls=multiCache.per;const cnt=multiCache.cnt;
     currentClass=cnt;let tot=0,h3=0,h5=0;
     for(let i=0;i<n;i++){const c=cnt[i];if(c===255)continue;tot++;if(c>=3)h3++;if(c>=4)h5++;
-      if(c>=(state.mode==='now'?1:2)){const col=(state.mode==='now'?NOW_COLORS:MULTI_COLORS)[c],o=i*4;px[o]=col[0];px[o+1]=col[1];px[o+2]=col[2];px[o+3]=Math.min(255,col[3]*ALPHA_BOOST)}}
+      if(c>=(state.mode==='now'?1:2)){colored++;const col=(state.mode==='now'?NOW_COLORS:MULTI_COLORS)[c],o=i*4;px[o]=col[0];px[o+1]=col[1];px[o+2]=col[2];px[o+3]=Math.min(255,col[3]*ALPHA_BOOST)}}
     const pc=v=>(100*v/(tot||1)).toFixed(1).replace(".",","),T=multiCache.thr;
     $("stats").textContent="";$("stats-info").textContent="";{const mm=$("menu-multi");if(mm)mm.textContent=`Points par forêt : 3 par espèce en très élevé, 2 en élevé (moyen et faible ne comptent pas). Plus de ${T[2]-1} points : très forte concentration ; plus de ${T[1]-1} : forte ; plus de ${T[0]-1} : moyenne (${pc(h5)} % et ${pc(h3)} % des forêts chargées en très forte et forte ; niveaux fixés sur tout le canton, identiques dans chaque région).`}
   }
-  updateLegend();
+  if(window.uxEmpty)uxEmpty(colored);updateLegend();
   
   ctx.putImageData(img,0,0);if(typeof blockLayer!=="undefined"&&blockLayer)blockLayer.redraw();
   renderObs();renderSquares();renderCoins();renderSpeciesList();updateUrbanBus();updateBest();huntUpdate();hardUpdate();
@@ -2116,8 +2264,9 @@ function popupHtml(latlng){
   if(info.A<0){
     const ex=G.fx[i]-1;const isF=inForest(i);
     const m=isF&&state.acc&&SHOOT&&SHOOT[i]?`<p>Zone de tir militaire : masquée par le filtre « Accès libre seulement ».</p></div>`:isF&&ex>0&&state.excl?`<p>Forêt exclue : ${EX_LAB[ex]}. Cochez « Afficher aussi les forêts exclues » pour l'afficher.</p></div>`:`<p>Pas de forêt ici (ou couverture forestière trop faible). Le score n'est calculé qu'en forêt.</p></div>`;
+    if(!isF)return {none:1,short:S0+m,full:h+m};
     return {short:S0+m,full:h+m}}
-  const st=staticFor(sp),z=G.zone[i];
+  const st=staticFor(sp),z=G.zone[i];const HEAD=h;h="";
   if(state.view==="zone"&&z&&st.zone.P[z]>=0){
     const zp=st.zone.P[z],zk=zoneNow.cls[z],ha=st.zone.count[z]*zoneHa,cf=st.zone.conif[z];
     const rb=rgBox(i,z);
@@ -2131,7 +2280,6 @@ function popupHtml(latlng){
   if(state.mode==="now"){prepWeather(sp);seasonTab(sp,meteo.dates[state.d]);w=weatherAt(i,sp,state.d);
     const k=nowCls(ak,w.W);
     h+=`<div class="tot"><span>Météo ${wLab(w.W)} (${w.W.toFixed(2)})<br><span class="small">${fcKind(state.d)==="prévision"?"prévue ":fcKind(state.d)==="estimation"?"estimée ":""}au ${fmtDate(meteo.dates[state.d])}, soit ${Math.round(w.W*100)} % de l'aptitude maximale du lieu (couleur de la carte)</span></span><span class="pill c${k}">${CLS_LAB[k]}</span></div>`}
-  if(sp.weak)h+=`<p class="small" style="margin:0 0 6px;padding:4px 6px;background:#fff1d6;border-radius:6px;color:#6b4000"><b>Fiabilité faible.</b> ${esc(sp.weak)}</p>`;
   h+=`<p class="small" style="margin:0 0 6px">Détail du calcul (1 = idéal), en trois parties : le lieu, l\'accès, le moment. Poids calibrés sur 247 paires (relevé, carte) pour 185 relevés précis distincts : part de conifères ×0,05 quand le type de forêt est connu (×0,1 sinon), essence dominante WSL ×1,6 / ×1,2 / ×0,4 selon l'espèce (hôtes étroits, feuillus précis, généralistes), altitude ×0,6.</p>`;
   const GH=t=>`<b class="small" style="grid-column:1/-1;margin-top:4px">${t}</b>`;
   h+=`<div class="fx">`+GH("Aptitude du lieu (stable)");
@@ -2153,10 +2301,22 @@ function popupHtml(latlng){
   }
   h+=`</div>`;
   if(w){h+=`<hr>${rainSvg(G.midx[i])}`}
-  h+=`<div class="look"><b>Sosies :</b> ${sp.look}</div>`;
+  // version simple d'abord (sosies, trois barres, une phrase), le calcul complet replié dans « Pour les curieux »
+  const zoneOK=state.view==="zone"&&z&&st.zone.P[z]>=0,zk=zoneOK?zoneNow.cls[z]:(w?nowCls(ak,w.W):ak),lieuP=aptPct(st,zoneOK?st.zone.mean[z]:info.A);
+  const sbar=(lab,v,txt)=>`<div class="sbar"><span>${lab}</span><i><b style="width:${Math.max(3,Math.min(100,v))}%"></b></i><em>${txt}</em></div>`;
+  const FX=[["type de forêt",info.f.hab],["essences",info.f.host],["altitude",info.f.alt],["peuplement",info.f.stand],["humidité",info.f.moist],["sol",info.f.soil]];
+  const good=FX.filter(x=>x[1]>=.97).map(x=>x[0]),bad=FX.filter(x=>x[1]<.8).map(x=>x[0]);
+  const tech=h;
+  const goodTxt=good.length===FX.length?"Tous les critères du lieu sont favorables. ":good.length?"Points forts : "+good.join(", ")+". ":"";
+  h=HEAD+`<div class="fx" style="grid-template-columns:1fr auto"><span class="lab">${w?"Conditions du moment":"Aptitude du lieu"}</span><span class="pill c${zk}">${CLS_LAB[zk]} · ${lieuP} %</span></div>`
+    +`<div class="look look-top"><b>⚠ Sosies :</b> ${sp.look}</div>`
+    +`<div class="sbars">${sbar("Lieu",lieuP,lieuP+" %")}${sbar("Accès",Math.round(Math.min(1,info.f.slope)*100),"pente "+info.sl+"°")}${w?sbar("Moment",Math.round(w.W*100),Math.round(w.W*100)+" %"):""}</div>`
+    +`<p class="small" style="margin:4px 0 6px">${goodTxt}${bad.length?"Points faibles : "+bad.join(", ")+".":good.length?"":"Lieu moyen pour cette espèce."}${w?"":" La météo compte en « Conditions du moment »."}</p>`
+    +(sp.weak?`<p class="small" style="margin:0 0 6px;padding:4px 6px;background:#fff1d6;border-radius:6px;color:#6b4000"><b>Fiabilité faible.</b> ${esc(sp.weak)}</p>`:"")
+    +huntBox(i)
+    +`<details class="more"><summary>Pour les curieux : détail du calcul</summary>${tech}</details>`;
   h+=`<div class="row" style="margin-top:8px;gap:6px;flex-wrap:wrap"><button class="btn" data-addcoin="${latlng.lat.toFixed(5)},${latlng.lng.toFixed(5)}">Marquer comme mon coin</button>${z?`<button class="btn" data-alertz="${latlng.lat.toFixed(5)},${latlng.lng.toFixed(5)},${z}">🔔 Alerte pour cette forêt</button>`:""}</div>${trajetLink(latlng.lat,latlng.lng)}</div>`;
-  const zk=state.view==="zone"&&z&&st.zone.P[z]>=0?zoneNow.cls[z]:(w?nowCls(ak,w.W):ak);
-  const short=S0+`<div class="fx" style="grid-template-columns:1fr auto"><span class="lab">${sp.fr}</span><span class="pill c${zk}">${CLS_LAB[zk]} · ${aptPct(st,state.view==="zone"&&z&&st.zone.P[z]>=0?st.zone.mean[z]:info.A)} %</span></div>`+rgBox(i,state.view==="zone"?z:0)+huntBox(i)+DET_BTN+trajetLink(latlng.lat,latlng.lng);
+  const short=S0+`<div class="fx" style="grid-template-columns:1fr auto"><span class="lab">${w?"Conditions du moment":"Aptitude du lieu"}</span><span class="pill c${zk}">${CLS_LAB[zk]} · ${lieuP} %</span></div>`+`<div class="look look-top"><b>⚠ Sosies :</b> ${sp.look}</div>`+rgBox(i,state.view==="zone"?z:0)+huntBox(i)+DET_BTN+trajetLink(latlng.lat,latlng.lng);
   return {short,full:h};
 }
 const SORT_SRC=ZONE.SORT_SRC;
@@ -2254,7 +2414,8 @@ function multiPopup(i,latlng){
   const blk=blockReason(null);if(blk)return null;
   if(state.resp&&G.fx[i]===4){const m=`<p><b>Cueillette interdite</b> : forêt dans une réserve naturelle, un marais protégé ou la zone centrale du Parc naturel du Jorat (OParcs art. 23). Zone grisée tant que « Cueillette responsable » est cochée.</p></div>`;return {short:S0+m,full:h+m}}
   const c=currentClass[i];
-  if(c===255){const ex=G.fx[i]-1,isF=inForest(i);const m=(isF&&ex>0&&state.excl?`<p>Forêt exclue : ${EX_LAB[ex]}.</p>`:`<p>Pas de forêt ici.</p>`)+`</div>`;
+  if(c===255){const ex=G.fx[i]-1,isF=inForest(i),nf=!(isF&&ex>0&&state.excl);const m=(!nf?`<p>Forêt exclue : ${EX_LAB[ex]}.</p>`:`<p>Pas de forêt ici.</p>`)+`</div>`;
+    if(nf&&!isF)return {none:1,short:S0+m,full:h+m};
     return {short:S0+m,full:h+m}}
   h+=`<div class="tot"><span>${state.mode==="now"?"Conditions au "+fmtDate(meteo.dates[state.d])+(fcKind(state.d)?` (${fcKind(state.d)})`:""):"Aptitude du lieu"}${state.view==="zone"?"<br><span class='small'>valeurs de la zone de forêt</span>":""}</span><span class="pill" style="background:${c>=2?`rgb(${MULTI_COLORS[c].slice(0,3)})`:"var(--line)"};color:${c>=4?"#fff":"#3a2a00"}">${["Faible","Faible","Moyenne","Forte","Très forte"][c]} (${multiCache.pts[i]} points)</span></div>`;
   h+=rgBox(i,state.view==="zone"?G.zone[i]:0);
@@ -2409,9 +2570,9 @@ const ReliefLayer=L.GridLayer.extend({
     // épaisseur selon le zoom ; blanc sur la photo, brun sur la carte nationale (le blanc y serait invisible)
     const ph=state.base==="ortho",w=z>=17?1.3:z>=16?1.1:z>=15?.9:.7;
     ctx.lineCap="round";ctx.lineJoin="round";
-    if(ph){ctx.lineWidth=w+1.2;ctx.strokeStyle="rgba(0,0,0,.18)";ctx.stroke(minor);ctx.stroke(maj)} // léger liseré sombre : lisible sur les prés clairs
-    ctx.lineWidth=w;ctx.strokeStyle=ph?"rgba(255,255,255,.72)":"rgba(140,95,50,.6)";ctx.stroke(minor);
-    ctx.lineWidth=w+.7;ctx.strokeStyle=ph?"rgba(255,255,255,1)":"rgba(120,70,25,.95)";ctx.stroke(maj);
+    if(ph){ctx.lineWidth=w+1.2;ctx.strokeStyle="rgba(0,0,0,.12)";ctx.stroke(minor);ctx.stroke(maj)} // léger liseré sombre : lisible sur les prés clairs
+    ctx.lineWidth=w;ctx.strokeStyle=ph?"rgba(255,255,255,.5)":"rgba(140,95,50,.38)";ctx.stroke(minor);
+    ctx.lineWidth=w+.7;ctx.strokeStyle=ph?"rgba(255,255,255,.78)":"rgba(120,70,25,.62)";ctx.stroke(maj);
     return t;
   }
 });
@@ -2445,7 +2606,7 @@ function loadWater(){
   if(waterP)return waterP;waterP=fetch(ZD+"cours_eau.geojson",NC).then(r=>r.json()).then(j=>{const rd=L.canvas({pane:"relief",padding:.3});
   waterLayer=L.geoJSON(j,{pane:"relief",renderer:rd,interactive:false,style:f=>({color:f.properties.t==="r"?"#1e88e5":"#4aa8f5"})});geoStyle();syncWater()}).catch(e=>{console.warn(e);waterP=null});return waterP}
 // épaisseurs (px) selon le zoom z : [z12, 13, 14, 15, 16, 17+] ; 0 = masqué
-const GS={w_r:[1.4,1.8,2.4,3,3.8,4.6],w_s:[0,.8,1.1,1.5,2,2.6],r5:[0,0,0,.8,1.3,2],r4:[0,0,.9,1.3,2,2.8],r3:[.9,1.2,1.5,1.9,2.4,3],r12:[2.2,2.6,3.2,3.8,4.6,5.4],tr:[1,1.3,1.6,1.9,2.3,2.7]};
+const GS={w_r:[1.4,1.8,2.4,3,3.8,4.6],w_s:[0,.8,1.1,1.5,2,2.6],r5:[0,0,0,.8,1.3,2],r4:[0,0,0,1.1,2,2.8],r3:[.9,1.2,1.5,1.9,2.4,3],r12:[2.2,2.6,3.2,3.8,4.6,5.4],tr:[1,1.3,1.6,1.9,2.3,2.7]};
 let ROADL=null;
 const gw=(k,z)=>GS[k][clamp(z-12,0,5)];
 function geoStyle(){if(!map)return;const z=map.getZoom(),ph=state.base==="ortho";
@@ -2527,22 +2688,23 @@ const BEST_GAP_F=.12,BEST_GAP_MIN=100,BEST_GAP_MAX=5000;
 function bestGap(R){return clamp(BEST_GAP_F*Math.min(R.c1-R.c0,R.r1-R.r0),BEST_GAP_MIN/meta.res,BEST_GAP_MAX/meta.res)}
 function findBest(){return findBestN(1)[0]||null}
 let bestT;
-function updateBest(){clearTimeout(bestT);bestT=setTimeout(updateBestNow,120)}
+function updateBest(){if(window.BEST_HOLD){window.BEST_HOLD=false;return}clearTimeout(bestT);bestT=setTimeout(updateBestNow,120)}
 function updateBestNow(){
   if(!bestLayer)return;bestLayer.clearLayers();const bt=$("best-btn");
-  if(!state.best){if(bt)bt.textContent="★ Meilleur lieu";return}
+  window.BEST_LL=[];const BL=t=>{if(bt){bt.textContent="★";bt.dataset.label=t;bt.setAttribute("aria-label",t);bt.title=t}};
+  if(!state.best){BL("Meilleurs lieux");return}
   let L_=[];try{L_=findBestN(state.bestN||1)}catch(e){console.error(e)}
   const multiN=(state.bestN||1)>1;
-  if(!L_.length){if(bt)bt.textContent="★ Aucun lieu propice ici";return}
-  if(bt)bt.textContent=multiN?"★ Meilleurs lieux":"★ Meilleur lieu";
+  if(!L_.length){BL("Aucun lieu propice ici");if(window.uxBestEmpty)uxBestEmpty();return}
+  BL(multiN?"Meilleurs lieux":"Meilleur lieu");
   L_.forEach((b,n)=>{
     const r=Math.floor(b.i/meta.cols),c=b.i%meta.cols,ll=L.CRS.EPSG3857.unproject(L.point(meta.x0+(c+.5)*meta.res,meta.y1-(r+.5)*meta.res));
     const lab=state.sp==="multi"?`${b.k} espèce${b.k>1?"s":""} en élevé`:CLS_LAB[b.k];
-    const m=L.marker(ll,{icon:L.divIcon({className:"",html:'<div class="best-pin'+(multiN?' nb':'')+'"><div class="ring"></div><div class="star">'+(multiN?n+1:'★')+'</div></div>',iconSize:[30,30],iconAnchor:[15,15]}),zIndexOffset:1000-n,keyboard:false});
+    const m=L.marker(ll,{icon:L.divIcon({className:"",html:'<div class="best-pin nb"><div class="ring"></div><div class="star">'+(multiN?n+1:'★')+'</div></div>',iconSize:[36,36],iconAnchor:[18,18]}),zIndexOffset:1000-n,keyboard:false});
     const pa=b.pa>=1e8?"grand massif":`massif de ${b.pa<10?b.pa.toFixed(1).replace('.',','):Math.round(b.pa)} ha`;
     m.bindTooltip(`${multiN?"Meilleur lieu n° "+(n+1):"Meilleur lieu de la vue"} · ${lab} · ${pa}`,{direction:"top",offset:[0,-14]});
     m.on("click",e=>{L.DomEvent.stopPropagation(e);openPopup(ll)});
-    bestLayer.addLayer(m)});
+    window.BEST_LL.push(ll);bestLayer.addLayer(m)});
 }
 /* ---------- observations (désactivées) ---------- */
 function openObs(o,sp){const ll=L.latLng(o.lat,o.lon),h=obsPopup(o,sp);if(NARROW.matches){map.closePopup();showSheet(h,ll);return}closeSheet();L.popup({maxWidth:300,autoPanPadding:[20,20],offset:[0,-6]}).setLatLng(ll).setContent(h).openOn(map)}
@@ -2851,17 +3013,17 @@ function mushSVG(k){const m=MUSH[k];
     <circle cx="32" cy="53.6" r="1" fill="#fff"/><circle cx="44" cy="53.6" r="1" fill="#fff"/></g>
     <path d="M32 64 Q37 69 42 64" stroke="#2b2416" stroke-width="2" fill="none" stroke-linecap="round"/><ellipse cx="26" cy="62" rx="3" ry="2" fill="#f19a9a" opacity=".6"/><ellipse cx="48" cy="62" rx="3" ry="2" fill="#f19a9a" opacity=".6"/></svg>`}
 const TOUR=[
-  {m:"cepe",t:"Salut, moi c'est Cèpe !",b:"En une minute, mes amis et moi te montrons comment trouver les forêts propices aux champignons."},
-  {m:"cepe",el:"#map",t:"La carte des coins propices",b:"En « Aptitude du lieu », plus la forêt est foncée, plus elle est favorable : rose pâle faible, magenta moyen, violet élevé, bleu-violet très élevé. En « Conditions du moment », la couleur donne la part de l'aptitude maximale : jaune au-dessus de 45 %, rose 60 %, orange 75 %, bleu 90 % ; rien en dessous. Touche une forêt pour ouvrir sa fiche."},
-  {m:"girolle",el:"#sec-what",t:"Choisis ton champignon",b:"« Par espèce » montre les forêts d'un seul champignon. « Forte concentration » montre où plusieurs espèces se retrouvent au même endroit. Choisis une catégorie (Stars, Bons, Intéressants, Toutes) ; le « i » de chaque catégorie rappelle comestibilité, goût et sosies, et le bouton « Les plus courants » ne coche que les espèces les plus répandues de la catégorie. Les espèces à afficher se cochent dans le menu ☰."},
-  {m:"pied",el:"#sec-opt",t:"Quand chercher ?",b:"« Aptitude du lieu » : les bons coins en général ; le filtre « Période visée » (trimestre, ou « Par mois ») ne garde que les champignons dont le pic de saison tombe dans la période. « Conditions du moment » ajoute la saison, la pluie et la température récentes, avec la date à choisir (le « i » sous la date permet d'actualiser les prévisions). De 20 h à 7 h, un bandeau « Cueillette interdite en ce moment » s'affiche, sans vider la carte."},
-  {m:"girolle",el:".view-btns",t:"Quatre boutons magiques",b:"🗺 Carte ou photo aérienne, ★ Meilleur lieu dans la partie visible, ⛰ Géographie : courbes de niveau, cours d'eau, routes, arrêts et parkings. 👥 Communauté : affiche ou masque d'un coup les sorties des sociétés, les contrôles officiels et vos propres coins."},
-  {m:"pied",el:"#sec-sorties",t:"Les sorties des sociétés",b:"Les 🍄 sont les lieux de rendez-vous des sociétés mycologiques. Touche-les pour la date, le thème et l'inscription. Les dates de l'an prochain sont estimées : vérifie le programme de la société."},
-  {m:"cepe",el:"#sec-coins",t:"Tes coins secrets",b:"« ＋ Nouveau coin » : ta position GPS ou un point sur la carte, le champignon, la date et une photo. Ils restent sur ton téléphone ; tu peux les partager si tu veux."},
-  {m:"pied",el:"#sec-warn",t:"Cueillette responsable",b:"Lis cet encadré avant de partir : règles de cueillette, réserves et horaires. Avec « Cueillette responsable » (menu ☰), les zones de cueillette interdite (réserves, marais, zone centrale du Jorat) sont grisées. Les hachures rouges signalent les massifs de chasse (bande boisée de moins de 50 m = massif coupé). Ne cueille que ce que tu connais parfaitement !"},
-  {m:"cepe",el:"#sec-itin",t:"Itinéraire découverte (bêta)",b:"Choisis un départ A et une arrivée B (ou une boucle), puis un préréglage. Le plafond de distance ou de durée n'est jamais dépassé. « ＋ ⭐ Meilleurs lieux » ajoute les meilleurs lieux en étapes ; la limite de dénivelé plafonne montée et descente. Hors sentier seulement en forêt près des zones colorées, jusqu'à « moyen » ou « difficile » : lis l'avertissement. Si le calcul est bloqué, un bouton propose le réglage à changer. Export GPX."},
-  {m:"pied",el:"#map",t:"Y aller",b:"Dans la fiche d'un lieu (touche une forêt), « Trajet jusqu'à cet endroit » ouvre Google Maps avec la destination ; seules les coordonnées du lieu sont transmises."},
-  {m:"girolle",el:".menu-btn",t:"Bonne cueillette !",b:"Tout le reste est dans le menu ☰ : régions, espèces affichées, couches, alertes, et « Météo et outils », avec les grands boutons « ? Guide » (revoir cette visite) et « Hors ligne » (télécharger la carte, <span class='mb'></span>). À toi de jouer !"}];
+  {m:"cepe",t:"Salut, moi c'est Cèpe !",b:"En une minute, mes amis et moi te montrons comment trouver les forêts à champignons."},
+  {m:"cepe",el:"#map",t:"La carte des coins propices",b:"Plus la forêt est foncée, plus elle est favorable. Touche une forêt pour ouvrir sa fiche. Le bouton légende, en bas à gauche, explique chaque couleur."},
+  {m:"girolle",el:"#sec-what",t:"Choisis ton champignon",b:"« Par espèce » : un seul champignon. « Forte concentration » : là où plusieurs se retrouvent. « info + » rappelle goût et sosies."},
+  {m:"pied",el:"#sec-opt",t:"Quand chercher ?",b:"« Aptitude du lieu » : les bons coins en général. « Conditions du moment » ajoute la pluie et la température récentes."},
+  {m:"girolle",el:".view-btns",t:"Quatre boutons magiques",b:"🗺 fond de carte, ★ meilleurs lieux, ⛰ géographie, 👥 sorties, contrôles et tes coins."},
+  {m:"pied",el:"#sec-sorties",t:"Les sorties des sociétés",b:"Les 🍄 sont les rendez-vous des sociétés mycologiques. Touche-les pour la date et l'inscription."},
+  {m:"cepe",el:"#sec-coins",t:"Tes coins secrets",b:"« ＋ Nouveau coin » : ta position, le champignon, une photo. Ils restent sur ton téléphone."},
+  {m:"pied",el:"#sec-warn",t:"Cueillette responsable",b:"Lis les règles avant de partir. Hachures noires = chasse ce jour-là. Ne cueille que ce que tu connais, et fais tout contrôler !"},
+  {m:"cepe",el:"#sec-itin",t:"Itinéraire découverte",b:"Le bouton 🥾 trace une balade sur les chemins, en passant par les meilleurs lieux si tu veux. Export GPX."},
+  {m:"pied",el:"#map",t:"Y aller",b:"Dans la fiche d'une forêt, « Trajet jusqu'à cet endroit » ouvre Google Maps."},
+  {m:"girolle",el:".menu-btn",t:"Bonne cueillette !",b:"Tout le reste est dans le menu ☰ : espèces, couches, alertes, guide et carte hors ligne (<span class='mb'></span>). À toi de jouer !"}];
 let tourEl=null,tourI=0;
 function tourPlace(){if(!tourEl)return;const st=TOUR[tourI],ring=tourEl.querySelector(".tour-ring"),card=tourEl.querySelector(".tour-card");
   const t=st.el&&document.querySelector(st.el);const vh=innerHeight;
@@ -3237,7 +3399,10 @@ function openDetails(){if(!POP_FULL)return;if(!$("sheet").hidden){showSheet(POP_
   const p=map._popup;if(p&&map.hasLayer(p)){p.setContent(POP_FULL);p.update();bindPop(p.getElement())}}
 function bindPop(el){if(!el)return;{const az=el.querySelector("[data-alertz]");if(az)az.onclick=()=>{const [a,c,z]=az.dataset.alertz.split(",").map(Number);closeAll();alertForest(a,c,z)}}const bt=el.querySelector("[data-addcoin]");if(bt)bt.onclick=()=>{const [a,c]=bt.dataset.addcoin.split(",").map(Number);addCoin(a,c);closeAll()};
   const d=el.querySelector("[data-details]");if(d)d.onclick=openDetails}
-function openPopup(ll){const r=popupHtml(ll),sx=sortAt(ll);if(!r){if(sx){const h=`<div class="pp">${sx}</div>`;if(NARROW.matches){map.closePopup();showSheet(h,ll);return}closeSheet();L.popup({maxWidth:320,autoPanPadding:[20,20]}).setLatLng(ll).setContent(h).openOn(map)}return}if(sx){r.short+=sx;r.full+=sx}POP_FULL=r.full;POP_LL=ll;const h=r.short;if(NARROW.matches){map.closePopup();showSheet(h,ll);return}closeSheet();L.popup({maxWidth:320,autoPanPadding:[20,20]}).setLatLng(ll).setContent(h).openOn(map)}
+function openPopup(ll){const r=popupHtml(ll),sx=sortAt(ll);
+  // appui hors forêt : petit message qui s'efface seul, la fiche ou le panneau ouverts ne changent pas
+  if(r&&r.none&&!sx){if(window.uxToast)uxToast("Pas de forêt ici : le score n'est calculé qu'en forêt");return}
+  if(!r){if(sx){const h=`<div class="pp">${sx}</div>`;if(NARROW.matches){map.closePopup();showSheet(h,ll);return}closeSheet();L.popup({maxWidth:320,autoPanPadding:[20,20]}).setLatLng(ll).setContent(h).openOn(map)}return}if(sx){r.short+=sx;r.full+=sx}POP_FULL=r.full;POP_LL=ll;const h=r.short;if(NARROW.matches){map.closePopup();showSheet(h,ll);return}closeSheet();L.popup({maxWidth:320,autoPanPadding:[20,20]}).setLatLng(ll).setContent(h).openOn(map)}
 
 /* ---------- chasse (hachures rouges les jours de chasse) et contrôles officiels des champignons ----------
    Sources lues le 16.11.2026 :
@@ -3281,7 +3446,7 @@ function huntOn(cant,ds){const L=HUNT[cant];if(!L||ds>HUNT_END)return [];
   if(cant==="VD"&&wd===0)return [];
   return [...new Set(L.filter(([a,b,w])=>ds>=a&&ds<=b&&(!w||w.includes(wd))).map(e=>e[3]))]}
 const HUNT_HOURS="de 1 h avant le lever à 1 h après le coucher du soleil";
-// chasses individuelles (affût, petit gibier, sanglier « battues possibles ») : hachures orange ; hachures rouges = battues et chasses en équipe
+// chasses individuelles (affût, petit gibier, sanglier « battues possibles ») : hachures noires en tirets ; hachures noires pleines = battues et chasses en équipe
 const HUNT_INDIV=/affût|lièvre|individuelle|bécasse|renard|battues possibles/;
 const huntColl=(cant,ds)=>huntOn(cant,ds).filter(l=>!HUNT_INDIV.test(l));
 // zones sans chasse (HUNT_FREE, par carte dans maps/<z>.sorties.js) : polygones [lat,lng] projetés une fois en EPSG:3857
@@ -3375,18 +3540,18 @@ const HuntLayer=L.Layer.extend({
     const x=c.getContext("2d");x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,s.x,s.y);
     if(!huntMask||!regionLL)return;
     const b=regionLL(),p0=m.latLngToContainerPoint(b.getNorthWest()),p1=m.latLngToContainerPoint(b.getSouthEast());
-    // hachures à 45°, écart fixe en pixels quel que soit le zoom : rouge = battues, orange = chasse individuelle
-    const hatch=(mask,col)=>{const o=document.createElement("canvas");o.width=c.width;o.height=c.height;const y=o.getContext("2d");y.setTransform(dpr,0,0,dpr,0,0);
+    // hachures noires à 45°, écart fixe en pixels quel que soit le zoom : traits pleins = battues, tirets = chasse individuelle
+    const hatch=(mask,col,dash)=>{const o=document.createElement("canvas");o.width=c.width;o.height=c.height;const y=o.getContext("2d");y.setTransform(dpr,0,0,dpr,0,0);
       y.imageSmoothingEnabled=false;y.drawImage(mask,p0.x,p0.y,p1.x-p0.x,p1.y-p0.y);
       const z=m.getZoom(),t=document.createElement("canvas");const S=z<=12?18:z<=14?14:12;t.width=t.height=S*dpr;const tx=t.getContext("2d");tx.scale(dpr,dpr);
       // trait coloré cerné d'un liseré clair : lisible sur la forêt sombre comme sur le score violet
       tx.beginPath();tx.moveTo(-2,S+2);tx.lineTo(S+2,-2);tx.moveTo(-2,2);tx.lineTo(2,-2);tx.moveTo(S-2,S+2);tx.lineTo(S+2,S-2);
-      tx.strokeStyle="rgba(255,255,255,.4)";tx.lineWidth=z<=13?2.2:3;tx.stroke();tx.strokeStyle=col;tx.lineWidth=z<=12?1.1:1.4;tx.stroke();
+      tx.strokeStyle="rgba(255,255,255,.45)";tx.lineWidth=z<=13?2.2:3;if(dash)tx.setLineDash([3,3]);tx.stroke();tx.strokeStyle=col;tx.lineWidth=z<=12?1.1:1.4;tx.stroke();
       const pat=y.createPattern(t,"repeat");if(pat.setTransform)pat.setTransform(new DOMMatrix([1/dpr,0,0,1/dpr,0,0]));
       y.globalCompositeOperation="source-in";y.fillStyle=pat;y.fillRect(0,0,s.x,s.y);x.setTransform(1,0,0,1,0,0);x.drawImage(o,0,0);x.setTransform(dpr,0,0,dpr,0,0)};
     const shR=$("o-hunt")&&$("o-hunt").checked,shI=$("o-hunti")&&$("o-hunti").checked;
-    if(shR&&huntMask.any)hatch(huntMask,"rgba(214,0,0,.9)");
-    if(shI&&huntMaskI.any)hatch(huntMaskI,"rgba(240,130,0,.95)")}});
+    if(shR&&huntMask.any)hatch(huntMask,"rgba(0,0,0,.9)");
+    if(shI&&huntMaskI.any)hatch(huntMaskI,"rgba(0,0,0,.85)",1)}});
 /* ---------- zones difficiles d'accès : forêt à pente ≥ 30° ou dans un marais d'importance nationale, hachures gris clair ---------- */
 const HARD_SLOPE=30;let hardArr=null,hardMask=null,hardKey="",hardLayer=null,hardRs=null;
 function hardBuild(){
@@ -3432,7 +3597,7 @@ function huntUpdate(){if(!map||!G)return;try{huntBuild();exclUpdate()}catch(e){c
     huntBadge(ds,c);
     el.innerHTML=ds>HUNT_END?`Le ${esc(fmtDate(ds))} : saison de chasse 2027-2028 pas encore publiée.`:
       (c.VD.length||c.FR.length)?(()=>{const co=k=>c[k].filter(l=>!HUNT_INDIV.test(l)),iv=k=>c[k].filter(l=>HUNT_INDIV.test(l)),part=(k,lab)=>c[k].length?` · ${lab} : ${co(k).length?`<b>${esc(co(k).join(", "))}</b>`:"pas de battue"}${iv(k).length?` (individuel : ${esc(iv(k).join(", "))})`:""}`:"";
-        return `<span class="hunt-sw" aria-hidden="true"></span> <b>Chasse le ${esc(fmtDate(ds))}</b>${part("VD","Vaud")}${part("FR","Fribourg")}. Hachures rouges : forêts où la chasse est ouverte ce jour-là (battues ou chasse individuelle ; en gras, les chasses en équipe). Horaires : ${HUNT_HOURS}.`})()
+        return `<span class="hunt-sw" aria-hidden="true"></span> <b>Chasse le ${esc(fmtDate(ds))}</b>${part("VD","Vaud")}${part("FR","Fribourg")}. Hachures noires : forêts où la chasse est ouverte ce jour-là (traits pleins = battues et chasses en équipe, en gras ; tirets = chasse individuelle seulement). Horaires : ${HUNT_HOURS}.`})()
       :`Pas de chasse le ${esc(fmtDate(ds))}${K.has("FR")?" (Vaud et Fribourg)":" (Vaud)"}.`}}
 // avertissement dans le coin de la carte : chasse ouverte ce jour-là dans un canton de la carte (calendrier cantonal)
 let huntCtl=null;
@@ -3450,8 +3615,10 @@ function huntBox(i){const c=G.fx[i]?cellCanton(i):null,ds=seasonDate();if(!c||G.
   if(c==="VS"||c==="NE")return "";const fz=cellFree()[i];
   if(fz)return `<div class="hunt-box" style="border-left-color:#1b7f3b;background:color-mix(in srgb,#1b7f3b 8%,transparent)"><b>Pas de chasse ici</b> : ${esc(HUNT_FREE[fz-1].n)}.</div>`;
   const L=huntOn(c,ds);if(!L.length)return "";const Lc=L.filter(l=>!HUNT_INDIV.test(l));
-  if(!Lc.length)return `<div class="hunt-box" style="opacity:.85"><b>Chasse individuelle possible ce jour (${c==="FR"?"Fribourg":"Vaud"})</b> : ${esc(L.join(", "))}. Pas de battue prévue au calendrier : forêt hachurée en orange. Restez visible et sur les chemins.</div>`;
-  return `<div class="hunt-box"><b>Chasse ce jour (${c==="FR"?"Fribourg":"Vaud"})</b> : ${esc(L.join(", "))}. ${HUNT_HOURS[0].toUpperCase()+HUNT_HOURS.slice(1)}. Portez des habits voyants, restez sur les chemins et respectez les panneaux « chasse en cours ». <a href="${HUNT_SRC[c]}" target="_blank" rel="noopener">Source</a></div>`}
+  // une ligne, le détail derrière « info + » (fiche compacte sur téléphone)
+  const cn=c==="FR"?"Fribourg":"Vaud",tog=`<button type="button" class="ti info-plus" data-tog aria-expanded="false" aria-label="Détail de la chasse">info +</button>`;
+  if(!Lc.length)return `<div class="hunt-box hunt-1" style="opacity:.85"><b>Chasse individuelle possible aujourd'hui (${cn})</b>${tog}<div hidden>${esc(L.join(", "))}. Pas de battue prévue au calendrier : forêt hachurée en noir (tirets). Restez visible et sur les chemins.</div></div>`;
+  return `<div class="hunt-box hunt-1"><b>⚠ Chasse aujourd'hui (${cn})</b>${tog}<div hidden>${esc(L.join(", "))}. ${HUNT_HOURS[0].toUpperCase()+HUNT_HOURS.slice(1)}. Portez des habits voyants, restez sur les chemins et respectez les panneaux « chasse en cours ». <a href="${HUNT_SRC[c]}" target="_blank" rel="noopener">Source</a></div></div>`}
 // --- contrôles officiels des champignons (lus le 16.11.2026, complétés le 20.11.2026 depuis vapko.ch ; saison 2027 à confirmer) ---
 const VAPKO=[
  {n:"Châtel-Saint-Denis",a:"Avenue de la Gare 22, salle de l'Aigle (administration communale)",h:"dimanche 18 h – 19 h 30, du 1er septembre au 31 octobre 2026 (pas le 11 octobre) ; autres moments sur rendez-vous",ll:[46.52631,6.89907],src:"https://www.fr.ch/sites/default/files/2026-10/lieux-de-controle-des-champignons-dans-le-canton-de-fribourg.pdf"},
@@ -3876,8 +4043,8 @@ async function boot(){
   fetch(ZD+"places.json",NC).then(r=>r.ok?r.json():null).then(p=>{if(p){PLACES=PLACES_G=p;syncClab();try{huntUpdate()}catch(e){}}else{PLACES=(meta.clab||[]).map(([n,la,lo])=>[n,la,lo,1]);syncClab()}}).catch(()=>{});
   map.on("moveend",syncClab);
   map.on("zoomend",syncClab);
-  const setBase=k=>{state.base=k;saveState();setTimeout(syncClab,0);Object.entries(bases).forEach(([n,l])=>{if(n===k)l.addTo(map);else map.removeLayer(l)});$("b-carte").setAttribute("aria-pressed",k==="carte");$("b-ortho").setAttribute("aria-pressed",k==="ortho");const bb=$("base-btn");if(bb)bb.textContent=k==="ortho"?"🗺 Carte":"📷 Photo";syncRelief()};
-  $("base-btn").onclick=()=>setBase(state.base==="ortho"?"carte":"ortho");
+  const setBase=k=>{state.base=k;saveState();setTimeout(syncClab,0);Object.entries(bases).forEach(([n,l])=>{if(n===k)l.addTo(map);else map.removeLayer(l)});$("b-carte").setAttribute("aria-pressed",k==="carte");$("b-ortho").setAttribute("aria-pressed",k==="ortho");const mc=map.getContainer();mc.classList.toggle("base-ortho",k==="ortho");mc.classList.toggle("base-carte",k!=="ortho");if(window.baseMenuSync)baseMenuSync(k);syncRelief()};
+  window.setBaseMap=setBase;
   $("b-carte").onclick=()=>setBase("carte");$("b-ortho").onclick=()=>setBase("ortho");setBase(state.base);
   const dateLab=()=>{const k=fcKind(state.d);$("date-lab").textContent=fmtDate(meteo.dates[state.d])+(state.d===todayIdx()?" · aujourd'hui":"")+(k?" · "+k:"")};
   let tmr;dr.oninput=()=>{state.d=+dr.value;dateLab();clearTimeout(tmr);tmr=setTimeout(render,60)};
@@ -3970,6 +4137,7 @@ async function boot(){
     const n=document.createElement("p");n.className="small";n.style.cssText="margin:8px 0;padding:8px 10px;border-radius:8px;background:#eef3ee";
     n.textContent="Vue d'ensemble du canton (zoom éloigné) : forêts regroupées en blocs d'environ 170 m, mêmes notes et mêmes couleurs que dans les régions. Zoomez (à partir du zoom 12) pour le détail : routes, sentiers, chasse, accès, zones de forêt.";
     const h=$("v-auto").parentElement;h.parentElement.insertBefore(n,h)}
+  try{if(window.uxSetup)uxSetup()}catch(e){console.warn(e)}
   booted=true;render();
   $("loading").hidden=true;
 }
@@ -4062,4 +4230,186 @@ boot().catch(e=>{$("loading").textContent="Les données n'ont pas pu être charg
 <p id="it-decl-off"><b>Tracé hors chemin :</b> <b>Hors chemin automatique, de façon progressive</b> (avertissement affiché seulement à partir de « difficile » ou si les conditions du moment sont difficiles) : le tracé peut quitter le chemin et traverser la forêt près des zones à forte concentration : sans détour et en « très facile », il suit les chemins et longe leurs bords (bande d'environ 10 m, pente < 8°) ; avec un détour moyen, il ajoute des allers-retours depuis les chemins vers les zones à bon score (≈ 30 m du chemin, pente < 12°) ; avec « grand détour » et « difficile », il garde les limites de la difficulté maximale : très facile ≤ 25 m d'un chemin et pente < 8° ; facile ≤ 50 m, < 15° ; moyen ≤ 100 m, < 20° ; difficile ≤ 200 m, < 25° ; aucune limite : pente < 30°, sans limite de distance. Entre les deux, bande et pente grandissent avec la difficulté et le détour (la difficulté maximale reste toujours une limite). Il évite pentes ≥ 30°, falaises, cours d'eau, marais et réserves, mais pas les ruisseaux non cartographiés, fossés, clôtures, propriétés privées ni la chasse. Pas de balisage ; ne l'utilisez pas par mauvais temps ni de nuit.</p>
 <div class="it-btns"><button class="btn primary" type="button" id="it-decl-ok">J'ai compris et j'accepte</button><button class="btn" type="button" id="it-decl-always">Toujours actif (mémoriser)</button><button class="btn" type="button" id="it-decl-no">Annuler</button></div></div></div>
 <script src="itineraire.js"></script>
+<script>
+/* ---------- ergonomie iPhone (28.11.2026) ---------- */
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+const narrow=()=>window.matchMedia&&matchMedia("(max-width:760px)").matches;
+// « info + » au lieu des « i » (aussi pour les boutons créés plus tard)
+const INFO_SEL=".ti,.inf-i,.sp-i,.it-i,.hunt-i";
+function infoPlus(root){if(!root||!root.querySelectorAll)return;
+  const one=e=>{if(e.textContent.trim()==="i"){e.textContent="info +";e.classList.add("info-plus")}};
+  if(root.matches&&root.matches(INFO_SEL))one(root);root.querySelectorAll(INFO_SEL).forEach(one)}
+infoPlus(document.body);
+new MutationObserver(ms=>{for(const m of ms){if(m.type==="characterData"){const e=m.target.parentElement;if(e)infoPlus(e);continue}
+  for(const n of m.addedNodes){if(n.nodeType===1)infoPlus(n);else if(n.nodeType===3&&n.parentElement)infoPlus(n.parentElement)}}})
+  .observe(document.body,{childList:true,subtree:true,characterData:true});
+// « info + » qui ouvre le bloc suivant (fiche, « À lire avant de cueillir »)
+document.addEventListener("click",e=>{const b=e.target.closest("[data-tog]");if(!b)return;e.preventDefault();e.stopPropagation();
+  const d=b.nextElementSibling;if(!d)return;d.hidden=!d.hidden;b.setAttribute("aria-expanded",String(!d.hidden))},true);
+// petit message qui s'efface seul
+let toastT=0;
+window.uxToast=function(t,ms){const host=document.querySelector(".mapwrap")||document.body;let el=document.querySelector(".ux-toast");
+  if(!el){el=document.createElement("div");el.className="ux-toast";el.setAttribute("role","status");el.setAttribute("aria-live","polite");host.appendChild(el)}
+  el.textContent=t;el.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove("on"),ms||2200)};
+
+// ----- tiroir à trois positions (téléphone) -----
+const app=document.querySelector(".app"),panel=document.querySelector(".panel");
+const SH={min:84,mid:.38,max:.88};
+function sheetPx(k){const H=window.innerHeight;return k==="min"?SH.min:Math.round(H*SH[k])}
+let sheetK="mid";
+window.uxSheet=function(k,keep){if(!app||!panel)return;if(!k)return sheetK;sheetK=k;app.dataset.sheet=k;panel.style.setProperty("--sheet-h",sheetPx(k)+"px");
+  if(k==="min")panel.scrollTop=0;try{localStorage.setItem("champi-sheet",k==="max"?"mid":k)}catch(e){}
+  setTimeout(()=>{try{map.invalidateSize({animate:false})}catch(e){}},60)};
+const grab=document.createElement("button");grab.type="button";grab.className="sheet-grab";grab.setAttribute("aria-label","Agrandir ou réduire le panneau");
+grab.innerHTML='<span class="sg-row"><span class="sg-t" id="sg-t"></span><span class="sg-b" id="sg-b">agrandir</span></span>';
+if(panel)panel.prepend(grab);
+const order=["min","mid","max"];
+function syncGrab(){const b=$("sg-b");if(b)b.textContent=sheetK==="max"?"réduire":"agrandir"}
+grab.addEventListener("click",()=>{if(grab._dragged){grab._dragged=false;return}uxSheet(sheetK==="min"?"mid":sheetK==="mid"?"max":"min");syncGrab()});
+{let y0=0,h0=0,drag=false;
+  grab.addEventListener("touchstart",e=>{y0=e.touches[0].clientY;h0=panel.getBoundingClientRect().height;drag=true;grab._dragged=false},{passive:true});
+  grab.addEventListener("touchmove",e=>{if(!drag)return;const dy=y0-e.touches[0].clientY;if(Math.abs(dy)>6)grab._dragged=true;
+    const h=Math.max(SH.min,Math.min(window.innerHeight*SH.max,h0+dy));panel.style.setProperty("--sheet-h",h+"px");e.preventDefault()},{passive:false});
+  grab.addEventListener("touchend",()=>{if(!drag)return;drag=false;if(!grab._dragged)return;const h=panel.getBoundingClientRect().height;
+    let best="mid",bd=1e9;order.forEach(k=>{const d=Math.abs(sheetPx(k)-h);if(d<bd){bd=d;best=k}});uxSheet(best);syncGrab();setTimeout(()=>{grab._dragged=false},50)})}
+{let k0="mid";try{k0=localStorage.getItem("champi-sheet")||"mid"}catch(e){}if(!/^(min|mid)$/.test(k0))k0="mid";uxSheet(k0)}
+window.addEventListener("resize",()=>{if(narrow())panel.style.setProperty("--sheet-h",sheetPx(sheetK)+"px")});
+// le panneau s'ouvre au moins à moitié quand on touche une forêt ou un élément du panneau
+const sheetEl=$("sheet");if(sheetEl)new MutationObserver(()=>{if(!sheetEl.hidden&&narrow()&&sheetK==="min"){uxSheet("mid");syncGrab()}}).observe(sheetEl,{attributes:true,attributeFilter:["hidden"]});
+if(panel)panel.addEventListener("focusin",e=>{if(narrow()&&sheetK==="min"&&!grab.contains(e.target)){uxSheet("mid");syncGrab()}});
+
+// ----- étiquette de l'espèce affichée (carte et tiroir) + légende flottante -----
+function modeLab(){return state.mode==="now"?"Conditions du moment":"Aptitude du lieu"}
+function spLab(){if(state.sp==="multi")return "Forte concentration";const s=SPECIES.find(x=>x.id===state.sp);return s?s.fr:""}
+let labCtl=null,legOpen=false;
+function legHtml(){
+  const ck=id=>{const e=$(id);return !!(e&&e.checked)};
+  const row=(sw,t)=>`<div class="ml-row">${sw}<span>${t}</span></div>`;
+  let h=`<button class="ml-x" type="button" aria-label="Fermer la légende">×</button><b>${esc(spLab())}</b> · ${modeLab()}<div class="legend" style="margin-top:6px">${($("legend")||{}).innerHTML||""}</div>`;
+  let o="";
+  if(ck("o-hunt"))o+=row('<span class="hunt-sw"></span>',"Chasse ce jour : battue (traits pleins)")+row('<span class="hunt-sw i"></span>',"Chasse individuelle (tirets)");
+  if(ck("o-hard")&&state.relief)o+=row('<span class="hard-sw"></span>',"Zone difficile d'accès (pente ≥ 30°, marais)");
+  if(ck("o-res"))o+=row('<span class="res-sw"></span>',"Réserve, marais protégé : cueillette interdite");
+  if(state.best)o+=row('<span class="best-sw">1</span>',"Meilleurs lieux de la vue, numérotés");
+  if(COMM.on&&ck("o-vapko"))o+=row('<span class="vapko-pin" style="width:20px;height:20px;font-size:11px">✓</span>',"Contrôle officiel des champignons");
+  if(COMM.on&&ck("o-sorties"))o+=row('<span class="sortie-pin">🍄</span>',"Rendez-vous d'une sortie de société");
+  if(COMM.on&&ck("o-coins"))o+=row('<span style="color:#2e9e44">●</span><span style="color:#f57c00">●</span><span style="color:#d32f2f">●</span>',"Mes coins : bon, moyen, pas propice");
+  if(ck("o-trail"))o+=row('<span class="trail-sw"></span>',"Sentier de randonnée")+row('<span class="trail-sw b"></span>',"Chemin de montagne");
+  if(state.relief){o+=row('<span class="water-sw"></span>',"Cours d'eau")+row('<span class="road-sw"></span>',"Route ou chemin")}
+  if(o)h+=`<h4>Sur la carte</h4>`+o;
+  return h}
+function refreshLab(){
+  const t=spLab()+" · "+modeLab();const g=$("sg-t");if(g)g.textContent=t;
+  if(!labCtl)return;const c=labCtl.getContainer(),lt=c.querySelector(".ml-t");if(lt)lt.textContent=t;
+  const lg=document.querySelector(".leg-float");if(legOpen&&lg){lg.innerHTML=legHtml();lg.querySelector(".ml-x").onclick=()=>toggleLeg(false)}}
+function toggleLeg(v){legOpen=v==null?!legOpen:v;const lg=document.querySelector(".leg-float"),b=document.querySelector(".leg-btn");if(!lg)return;
+  lg.hidden=!legOpen;if(b)b.setAttribute("aria-expanded",String(legOpen));if(legOpen){lg.innerHTML=legHtml();lg.querySelector(".ml-x").onclick=()=>toggleLeg(false)}}
+
+// ----- carte vide -----
+let emptyEl=null;
+window.uxEmpty=function(n,blk){refreshLab();try{carousel()}catch(e){}
+  const host=document.getElementById("map");if(!host)return;
+  const show=n===0&&!OV&&$("o-score")&&$("o-score").checked&&!document.getElementById("sat-note")?.offsetParent;
+  if(!show){if(emptyEl)emptyEl.hidden=true;return}
+  if(!emptyEl){emptyEl=document.createElement("div");emptyEl.className="ux-empty";emptyEl.setAttribute("role","status");host.appendChild(emptyEl);
+    L.DomEvent.disableClickPropagation(emptyEl)}
+  const now=state.mode==="now";
+  emptyEl.innerHTML=(blk?`<b>Carte vide</b> : ${esc(blk)}`:now?`<b>Rien de favorable aujourd'hui</b> pour cette sélection dans la région chargée.`:`<b>Aucune forêt colorée</b> pour cette sélection dans la région chargée.`)
+    +(now?`<br><button class="btn" type="button" data-x="site">Voir l'aptitude du lieu</button>`:"")+` <button class="btn" type="button" data-x="ok">OK</button>`;
+  emptyEl.hidden=false;
+  emptyEl.querySelectorAll("button").forEach(b=>b.onclick=()=>{if(b.dataset.x==="site"&&$("m-site"))$("m-site").click();emptyEl.hidden=true})};
+window.uxBestEmpty=function(){if(bestAsk)uxToast("Aucun lieu propice dans la partie visible")};
+
+// ----- carrousel des espèces : fondu sur le bord qui défile -----
+function carousel(){const el=$("species");if(!el)return;const f=()=>{el.classList.toggle("fade-l",el.scrollLeft>4);el.classList.toggle("fade-r",el.scrollLeft+el.clientWidth<el.scrollWidth-4)};
+  if(!el._fade){el._fade=1;el.addEventListener("scroll",f,{passive:true})}f()}
+
+// ----- meilleurs lieux : recadrage et fiche du n° 1 au premier appui -----
+let bestAsk=false;
+
+// ----- mise en place quand la carte existe -----
+window.uxSetup=function(){
+  // boutons de la carte : icônes rondes, libellé en message au toucher
+  const vb=document.querySelector(".view-btns");
+  const LAB={"base-btn":"Fond de carte","best-btn":"Meilleurs lieux","geo-btn":"Géographie","comm-btn":"Communauté (sorties, contrôles, coins)"};
+  const ICO={"base-btn":"🗺","best-btn":"★","geo-btn":"⛰","comm-btn":"👥"};
+  if(vb){
+    // bouton itinéraire
+    if(!$("itin-btn")){const b=document.createElement("button");b.className="btn";b.id="itin-btn";b.type="button";b.setAttribute("aria-pressed","false");vb.appendChild(b)}
+    LAB["itin-btn"]="Itinéraire découverte";ICO["itin-btn"]="🥾";
+    Object.keys(ICO).forEach(id=>{const b=$(id);if(!b)return;b.classList.add("vb");b.textContent=ICO[id];if(!b.dataset.label)b.dataset.label=LAB[id];b.setAttribute("aria-label",b.dataset.label);b.title=b.dataset.label});
+    ["best-btn","geo-btn","comm-btn"].forEach(id=>{const b=$(id);if(b)b.addEventListener("click",()=>setTimeout(()=>{const on=b.getAttribute("aria-pressed")==="true";
+      if(id==="best-btn"&&on)return;uxToast(b.dataset.label+(on?" : affichés":" : masqués").replace("Géographie : affichés","Géographie : affichée").replace("Géographie : masqués","Géographie : masquée"))},180))});
+    // fond de carte : petit choix
+    const bb=$("base-btn");if(bb){bb.style.position="relative";
+      const pop=document.createElement("div");pop.className="base-pop";pop.hidden=true;pop.setAttribute("role","menu");
+      pop.innerHTML='<button type="button" role="menuitemradio" data-k="ortho">📷 Photo aérienne</button><button type="button" role="menuitemradio" data-k="carte">🗺 Carte nationale</button>';
+      vb.appendChild(pop);
+      window.baseMenuSync=k=>pop.querySelectorAll("[data-k]").forEach(x=>x.setAttribute("aria-checked",String(x.dataset.k===k)));baseMenuSync(state.base);
+      bb.onclick=e=>{e.stopPropagation();pop.style.left=bb.offsetLeft+"px";pop.hidden=!pop.hidden};
+      pop.querySelectorAll("[data-k]").forEach(x=>x.onclick=()=>{setBaseMap(x.dataset.k);pop.hidden=true});
+      document.addEventListener("click",e=>{if(!pop.hidden&&!pop.contains(e.target)&&e.target!==bb)pop.hidden=true})}
+    // meilleurs lieux
+    const bt=$("best-btn");if(bt)bt.addEventListener("click",()=>{if(!state.best)return;bestAsk=true;
+      setTimeout(()=>{const L_=window.BEST_LL||[];bestAsk=false;if(!L_.length)return;
+        const pad=L.point(60,120),sz=map.getSize(),pts=L_.map(ll=>map.latLngToContainerPoint(ll));
+        const out=pts.some(p=>p.x<pad.x||p.y<pad.y||p.x>sz.x-pad.x||p.y>sz.y-pad.y);
+        if(out){window.BEST_HOLD=true;setTimeout(()=>{window.BEST_HOLD=false},1200);if(L_.length>1)map.fitBounds(L.latLngBounds(L_),{paddingTopLeft:[50,130],paddingBottomRight:[50,80],maxZoom:map.getZoom()});else map.panInside(L_[0],{paddingTopLeft:[60,130],paddingBottomRight:[60,80]})}
+        setTimeout(()=>openPopup(L_[0]),out?450:0)},260)});
+    // itinéraire plein écran
+    const ib=$("itin-btn");if(ib)ib.onclick=()=>itinMode(!document.body.classList.contains("itin-mode"))}
+  // étiquette espèce + légende, sous le bouton Menu
+  // étiquette de l'espèce en haut à droite ; bouton « Légende » en bas à gauche ; zoom et position en bas à droite
+  const C=L.Control.extend({options:{position:"topright"},onAdd(){const d=L.DomUtil.create("div","map-lab-ctl");
+    d.innerHTML='<button type="button" class="map-lab" aria-expanded="false" aria-label="Espèce affichée ; ouvrir la légende"><span class="ml-t"></span><span class="ml-l">Légende</span></button>';
+    L.DomEvent.disableClickPropagation(d);L.DomEvent.disableScrollPropagation(d);d.querySelector(".map-lab").onclick=()=>toggleLeg();return d}});
+  labCtl=new C().addTo(map);
+  {const mc=map.getContainer(),lb=document.createElement("button");lb.type="button";lb.className="leg-btn";lb.setAttribute("aria-label","Légende");lb.title="Légende";lb.setAttribute("aria-expanded","false");
+    lb.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="5" height="4" rx="1" fill="#3a0d7e"/><rect x="3" y="10" width="5" height="4" rx="1" fill="#a877e0"/><rect x="3" y="16" width="5" height="4" rx="1" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2 1.5"/><path d="M11 6h10M11 12h10M11 18h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+    const lg=document.createElement("div");lg.className="map-leg leg-float";lg.hidden=true;mc.appendChild(lb);mc.appendChild(lg);
+    L.DomEvent.disableClickPropagation(lb);L.DomEvent.disableClickPropagation(lg);L.DomEvent.disableScrollPropagation(lg);lb.onclick=()=>toggleLeg();
+    const zr=document.querySelector(".view-btns .zl-row");if(zr){zr.classList.remove("zl-row");zr.classList.add("zl-br");mc.appendChild(zr);L.DomEvent.disableClickPropagation(zr)}}
+  refreshLab();
+  // chaque redessin de la légende (mode, espèce) met à jour la légende flottante
+  ["o-hunt","o-hard","o-res","o-vapko","o-sorties","o-coins","o-trail","o-relief"].forEach(id=>{const e=$(id);if(e)e.addEventListener("change",()=>setTimeout(refreshLab,50))});
+  ["geo-btn","comm-btn","best-btn"].forEach(id=>{const e=$(id);if(e)e.addEventListener("click",()=>setTimeout(refreshLab,250))});
+  // la carte suit la taille de son cadre (tiroir)
+  if(window.ResizeObserver){const m=document.getElementById("map");let t=0;new ResizeObserver(()=>{clearTimeout(t);t=setTimeout(()=>{try{map.invalidateSize({animate:false})}catch(e){}},80)}).observe(m)}
+  // un seul « info + » pour les deux textes d'aide sous « Quand chercher »
+  {const a=$("stats-info"),q=$("mode-help"),ba=a&&a.previousElementSibling,bq=q&&q.previousElementSibling;
+    if(ba&&bq&&ba!==bq&&ba.classList.contains("inf-i")&&bq.classList.contains("inf-i")){bq.remove();
+      ba.onclick=()=>{const open=a.hidden&&q.hidden;a.hidden=!open||!a.textContent;q.hidden=!open||!q.textContent;ba.setAttribute("aria-expanded",String(open))};
+      const f=()=>{ba.hidden=!a.textContent&&!q.textContent};new MutationObserver(f).observe(a,{childList:true,characterData:true,subtree:true});new MutationObserver(f).observe(q,{childList:true,characterData:true,subtree:true});f()}}
+  carousel();setTimeout(carousel,600)};
+
+// ----- itinéraire : mode plein écran en 3 étapes -----
+function itinMode(on){const d=$("sec-itin");if(!d)return;document.body.classList.toggle("itin-mode",on);const ib=$("itin-btn");if(ib)ib.setAttribute("aria-pressed",String(on));
+  if(on){d.open=true;if(typeof openMenu==="function")openMenu(false);try{closeSheet()}catch(e){}if(narrow()){uxSheet("mid");syncGrab();panel.scrollTop=0}else d.scrollIntoView({behavior:"smooth",block:"start"})}
+  else{d.open=false;if(narrow()){uxSheet("mid");syncGrab();panel.scrollTop=0}}
+  setTimeout(()=>{try{map.invalidateSize({animate:false})}catch(e){}},120)}
+window.itinMode=itinMode;
+{const d=$("sec-itin");if(d){const bar=document.createElement("div");bar.className="it-steps";bar.setAttribute("role","group");bar.setAttribute("aria-label","Étapes de l'itinéraire");
+  bar.innerHTML='<button type="button" data-st="0" class="on">1 · Où</button><button type="button" data-st="1">2 · Comment</button><button type="button" data-st="2">3 · Calculer</button><button type="button" class="it-quit" aria-label="Quitter l\'itinéraire">✕</button>';
+  const sum=d.querySelector("summary");sum.after(bar);
+  const tgt=[()=>$("it-mode"),()=>d.querySelector(".it-pres")||$("it-loopbox"),()=>$("it-go")];
+  bar.querySelectorAll("[data-st]").forEach(b=>b.onclick=()=>{bar.querySelectorAll("[data-st]").forEach(x=>x.classList.toggle("on",x===b));
+    const t=tgt[+b.dataset.st]();if(!t)return;const row=t.closest("label,.it-btns,div")||t;
+    if(narrow()&&sheetK==="min"){uxSheet("mid");syncGrab()}
+    const top=row.getBoundingClientRect().top-panel.getBoundingClientRect().top+panel.scrollTop-100;panel.scrollTo({top:Math.max(0,top),behavior:"smooth"});
+    if(b.dataset.st==="1"){const r=$("it-reg");if(r)r.open=true}});
+  bar.querySelector(".it-quit").onclick=()=>itinMode(false);
+  // ouvrir l'itinéraire depuis le panneau (bureau ou téléphone) passe aussi en mode plein écran
+  d.addEventListener("toggle",()=>{if(d.open&&!document.body.classList.contains("itin-mode"))itinMode(true);else if(!d.open&&document.body.classList.contains("itin-mode"))itinMode(false)})}}
+
+// ----- visite : fermer le menu au départ, panneau en haut à la fin -----
+if(typeof tourStart==="function"){
+  const ts=tourStart;window.tourStart=tourStart=function(){try{openMenu(false)}catch(e){}if(narrow()&&sheetK==="min"){uxSheet("mid");syncGrab()}return ts.apply(this,arguments)};
+  document.querySelectorAll("[data-act=tour]").forEach(b=>b.onclick=tourStart)}
+if(typeof tourEnd==="function"){const te=tourEnd;window.tourEnd=tourEnd=function(){const r=te.apply(this,arguments);if(panel)panel.scrollTop=0;const sp=$("species");if(sp){const sel=sp.querySelector('[aria-pressed="true"]');if(sel)sp.scrollLeft=Math.max(0,sel.offsetLeft-(sp.clientWidth-sel.offsetWidth)/2)}return r}}
+if(typeof tourShow==="function"){const tsh=tourShow;window.tourShow=tourShow=function(i){try{const st=TOUR[i],t=st&&st.el&&document.querySelector(st.el);
+  if(t&&panel&&panel.contains(t)&&narrow()&&sheetK!=="max"){uxSheet("max");syncGrab()}else if(t&&!panel.contains(t)&&narrow()&&sheetK==="max"){uxSheet("mid");syncGrab()}}catch(e){}return tsh.apply(this,arguments)}}
+})();
+</script>
 </body></html>
