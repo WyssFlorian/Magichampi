@@ -1164,7 +1164,6 @@ label.chk{min-height:36px}
   body.itin-mode .panel>*:not(#sec-itin):not(.sheet-grab):not(#sheet){display:none!important}
   body.itin-mode #sec-itin{margin:0;border:0}
   body.itin-mode #sec-itin>summary{display:none}
-  body.itin-mode .view-btns,body.itin-mode .map-lab-ctl,body.itin-mode .leg-btn,body.itin-mode .leg-float{display:none!important}
 }
 .it-steps{display:none}
 body.itin-mode .it-steps{display:flex;gap:6px;align-items:center;position:sticky;top:44px;z-index:4;background:var(--panel);padding:6px 0;margin-bottom:4px;border-bottom:1px solid var(--line)}
@@ -4341,7 +4340,7 @@ window.uxSetup=function(){
     LAB["itin-btn"]="Itinéraire découverte";ICO["itin-btn"]="🥾";
     Object.keys(ICO).forEach(id=>{const b=$(id);if(!b)return;b.classList.add("vb");b.textContent=ICO[id];if(!b.dataset.label)b.dataset.label=LAB[id];b.setAttribute("aria-label",b.dataset.label);b.title=b.dataset.label});
     ["best-btn","geo-btn","comm-btn"].forEach(id=>{const b=$(id);if(b)b.addEventListener("click",()=>setTimeout(()=>{const on=b.getAttribute("aria-pressed")==="true";
-      if(id==="best-btn"&&on)return;uxToast(b.dataset.label+(on?" : affichés":" : masqués").replace("Géographie : affichés","Géographie : affichée").replace("Géographie : masqués","Géographie : masquée"))},180))});
+      if(id==="best-btn"&&on)return;uxToast(b.dataset.label+(id==="geo-btn"?(on?" : affichée":" : masquée"):(on?" : affichés":" : masqués")))},180))});
     // fond de carte : petit choix
     const bb=$("base-btn");if(bb){bb.style.position="relative";
       const pop=document.createElement("div");pop.className="base-pop";pop.hidden=true;pop.setAttribute("role","menu");
