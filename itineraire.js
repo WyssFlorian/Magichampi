@@ -20,7 +20,7 @@ function dvLim(){const el=$("it-dv"),m=el?el.value:"0";return m==="0"?null:{both
 const dvOk=S=>{const l=dvLim();return !l||(S.up<=l.m+.5&&(!l.both||S.dn<=l.m+.5))};
 const setDV=lam=>{const l=dvLim();DV=l&&lam>0?{lam,both:l.both}:null};
 const dvTxt=l=>l.both?"+ et − ≤ "+l.m+" m":"+ ≤ "+l.m+" m";
-let BP=null,GR=null,GRZ=null,loading=null,map0=null,mk={A:null,B:null},pts={A:null,B:null},arm=null,layer=null,last=null,RPL=[],noFit=false;
+let BP=null,GR=null,GRZ=null,loading=null,map0=null,mk={A:null,B:null},pts={A:null,B:null},arm=null,layer=null,last=null,RPL=[],noFit=false,LEGS=null,LASTR=null,LASTRS=null,HIST=[],HLOCK=false;
 
 /* ---------- facteur de durée et difficulté maximale ---------- */
 const DUR_V=[.5,.75,1,1.5,2,3],DUR_L=["jogging (temps ×½)","marche rapide (×¾)","marche normale (×1)","cueillette (×1,5)","cueillette lente (×2)","fouille complète (temps ×3)"];
@@ -1054,18 +1054,19 @@ function dur(s){const m=Math.round(s/300)*5,h=Math.floor(m/60),r=m%60;return h?h
 /* ---------- carte ---------- */
 function icon(t){return L.divIcon({className:"",html:`<div style="width:26px;height:26px;border-radius:50%;background:${t==="A"?"#2f5d3a":"#b71c1c"};color:#fff;font:700 14px/26px system-ui;text-align:center;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.5)">${t}</div>`,iconSize:[26,26],iconAnchor:[13,13]})}
 function setPt(t,ll){
-  pts[t]=ll;
+  histPush();pts[t]=ll;
   if(mk[t])mk[t].setLatLng(ll);
   else{mk[t]=L.marker(ll,{icon:icon(t),draggable:true,zIndexOffset:900,keyboard:false}).addTo(map);
-    mk[t].on("dragend",()=>{pts[t]=mk[t].getLatLng();compute()})}
+    mk[t].on("dragend",()=>{histPush();pts[t]=mk[t].getLatLng();compute()})}
 }
 function clearRouteKeep(){if(layer){map.removeLayer(layer);layer=null}last=null;profClr();$("it-res").innerHTML=""}
 function clearRoute(all){
   if(all)cancelRun();
   if(layer){map.removeLayer(layer);layer=null}last=null;profClr();$("it-res").innerHTML="";
-  if(all){["A","B"].forEach(t=>{if(mk[t]){map.removeLayer(mk[t]);mk[t]=null}pts[t]=null});wpClear();$("it-msg").textContent=""}
+  if(all){histClear();LEGS=null;["A","B"].forEach(t=>{if(mk[t]){map.removeLayer(mk[t]);mk[t]=null}pts[t]=null});wpClear();$("it-msg").textContent=""}
 }
 function draw(S,R){
+  LASTR=R;LASTRS=S;
   if(!map.getPane("itineraire")){const p=map.createPane("itineraire");p.style.zIndex=450}
   layer=L.layerGroup().addTo(map);const g=GR,pl=[];
   if(R.pl)R.pl.forEach(p=>pl.push(p));else {const MX=+$("it-max").value;for(const [e,s0,s1] of R.seq){if(s0===s1)continue;const k=g.cls[e],ll=sub(e,s0,s1);pl.push({ll,k,hard:MX<4&&edgeTech(e)>MX})}}
@@ -1235,8 +1236,9 @@ const WP=[],WP_MAX=8;
 const wIcon=n=>L.divIcon({className:"",html:`<div style="width:26px;height:26px;border-radius:50%;background:#e8731f;color:#fff;font:700 14px/26px system-ui;text-align:center;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.5)">${n}</div>`,iconSize:[26,26],iconAnchor:[13,13]});
 function wpReady(){return pts.A&&(isLoop()||pts.B)}
 function wpAdd(ll){
-  const w={ll,mk:null};w.mk=L.marker(ll,{icon:wIcon(WP.length+1),draggable:true,zIndexOffset:850,keyboard:false}).addTo(map);
-  w.mk.on("dragend",()=>{w.ll=w.mk.getLatLng();if(wpReady()&&last)compute()});WP.push(w);wpRefresh()}
+  histPush();const w={ll,mk:null};w.mk=L.marker(ll,{icon:wIcon(WP.length+1),draggable:true,zIndexOffset:850,keyboard:false}).addTo(map);
+  wpDrag(w);WP.push(w);wpRefresh()}
+function wpDrag(w){w.mk.on("dragend",()=>{histPush();const ll=w.mk.getLatLng();if(!(wpReady()&&last)){w.ll=ll;return}wpMove(w,ll)})}
 // meilleurs lieux de la vue utilisables comme points de passage : sur le réseau de chemins, à plus de 150 m de A, de B et des points manuels
 function bestLLs(){
   let L_=[];try{L_=findBestN(state.bestN||1)}catch(e){console.error(e)}
@@ -1258,7 +1260,7 @@ function wpRefresh(){
   const bx=$("it-wbox");if(!bx)return;bx.hidden=!WP.length;
   $("it-wlist").innerHTML=WP.map((w,i)=>`<div class="it-wp"><b>${i+1}</b><span>${w.ll.lat.toFixed(4)}, ${w.ll.lng.toFixed(4)}</span><button type="button" class="btn" data-a="up" data-i="${i}" ${i?"":"disabled"} aria-label="Monter">↑</button><button type="button" class="btn" data-a="dn" data-i="${i}" ${i<WP.length-1?"":"disabled"} aria-label="Descendre">↓</button><button type="button" class="btn" data-a="x" data-i="${i}" aria-label="Retirer">✕</button></div>`).join("");
   $("it-wlist").querySelectorAll("button").forEach(b=>b.onclick=()=>{
-    const i=+b.dataset.i,a=b.dataset.a;
+    const i=+b.dataset.i,a=b.dataset.a;histPush();
     if(a==="x"){map.removeLayer(WP[i].mk);WP.splice(i,1)}else{const j=a==="up"?i-1:i+1;[WP[i],WP[j]]=[WP[j],WP[i]]}
     wpRefresh();if(wpReady()&&last)compute();else if(!WP.length)clearRouteKeep()})}
 function wpOrder(){   // ordre le plus court en ligne droite (force brute jusqu'à 7 étapes, sinon plus proche voisin)
@@ -1286,10 +1288,10 @@ async function computeWp(){
   if(P.some(p=>!p))return;   // marqueur retiré ou mode changé pendant le calcul
   const sn=P.map(p=>snap(p));
   for(let i=0;i<P.length;i++)if(!sn[i]){clearRoute();msg.textContent=(i===0?"Le départ":i===P.length-1?"L'arrivée":"Le point de passage "+i)+" est à plus de 300 m d'un chemin de cette région (ou hors région) : déplacez le marqueur.";return}
-  let legs=[],S0=null,R=null,bad=null,ttFail=[],ttFx;
+  let legs=[],S0=null,R=null,bad=null,ttFail=[],ttFx,lvU=M,kkU=0,lamU=0;
   for(const ev of CAP&&env0>0?[env0,0]:[env0]){   // plafond strict : si le détour dépasse le plafond, on réessaie sans détour
   envie=ev;
-  try{outer:for(const mx of lvlLadder(M,dvLim()))for(const k of mx<4?TECH_K:[0])for(const lam of dvLim()?DV_LAM:[0]){BP=techBP(mx,k);setDV(lam);legs=[];bad=null;ttFail=[];
+  try{outer:for(const mx of lvlLadder(M,dvLim()))for(const k of mx<4?TECH_K:[0])for(const lam of dvLim()?DV_LAM:[0]){BP=techBP(mx,k);setDV(lam);lvU=mx;kkU=k;lamU=lam;legs=[];bad=null;ttFail=[];
     for(let i=0;i<P.length-1;i++){
       let l=tt?await AW(routeOff(P[i],P[i+1],envie),run):routeCap(sn[i],sn[i+1],envie);
       if(tt&&l&&l.error&&/^Aucun passage/.test(l.error)){   // étape impossible hors chemin sous la difficulté choisie : on la trace sur les chemins, et on cherche la difficulté qui la permettrait
@@ -1306,7 +1308,7 @@ async function computeWp(){
   const LS=legs.map((l,i)=>{const s=summarize(l);return {from:nm[i],to:nm[i+1],len:s.len,sec:s.sec,lvl:s.lvl,reason:s.reason}});
   S0.legs=LS;S0.wps=WP.map(w=>[w.ll.lat,w.ll.lng]);
   if(layer){map.removeLayer(layer);layer=null}
-  draw(S0,R);show(S0);last=S0;
+  draw(S0,R);show(S0);last=S0;LEGS={S:S0,gr:GR,legs,P:P.slice(),M,mx:lvU,k:kkU,lam:lamU,envie:envie,tt:tt};
   const hard=M<4?LS.filter(l=>l.lvl>M):[];
   setMsg("",(loop?"Boucle A → "+WP.map((_,i)=>i+1).join(" → ")+" → A, définie par vos points de passage. ":"")+(CAP?"Plafond de "+capTxt(CAP)+" respecté"+(envie!==env0?" (détour retiré)":"")+". ":"")+
     (ttFail.length?"Tout-terrain impossible pour l'étape "+ttFail.join(", ")+" sous « "+DIFF[M]+" » (le point est trop loin d'un chemin ou sur une pente trop forte pour cette difficulté : "+(M<4?"≤ "+OFF_DIST[M]+" m d'un chemin, pente < "+OFF_SLP[M]+"°":"zone interdite ou cours d'eau")+") : cette étape suit les chemins. "+(ttFx?"En difficulté « "+DIFF[ttFx]+" » elle serait possible hors chemin. ":""):"")+
@@ -1368,13 +1370,109 @@ async function edEnd(e){
   if(!ED.moved){edCancel();return}   // simple appui : laisse passer le clic
   const ll=ED.ghost.getLatLng(),lg=ED.lg;edCancel();ED.swallow=Date.now();
   await wpInsert(lg,ll)}
+/* ---------- retouche locale du tracé + retour arrière ---------- */
+// Glisser le tracé ou déplacer un point de passage ne recalcule que le tronçon touché (le reste du tracé reste tel quel) ; sur un tracé « chemins », seul le voisinage du point saisi (± D) est refait.
+// Le bouton « Retour » rétablit l'état précédent (points, tracé affiché) : pile de 30 états, sans recalcul.
+const HIST_MAX=30,hb=()=>{const b=$("it-undo");if(b)b.disabled=!HIST.length};
+function histSnap(){return last&&LASTR&&LASTRS===last&&GR&&pts.A?{A:pts.A,B:pts.B,WP:WP.map(w=>w.ll),loop:isLoop(),S:last,R:LASTR,LEGS,msg:$("it-msg").textContent}:null}
+function histPush(){
+  if(HLOCK)return;const s=histSnap();if(!s)return;
+  if(HIST.length&&HIST[HIST.length-1].S===s.S)return;
+  HIST.push(s);if(HIST.length>HIST_MAX)HIST.shift();hb()}
+function histClear(){HIST.length=0;hb()}
+function undo(){
+  const s=HIST.pop();hb();if(!s)return false;
+  if(s.loop!==isLoop()){histClear();return false}
+  cancelRun();HLOCK=true;
+  try{
+    wpClear();
+    if(layer){map.removeLayer(layer);layer=null}
+    setPt("A",s.A);if(!s.loop&&s.B)setPt("B",s.B);
+    s.WP.forEach(ll=>wpAdd(ll));
+    noFit=true;draw(s.S,s.R);show(s.S);last=s.S;LEGS=s.LEGS;noFit=false;
+    $("it-vars").innerHTML="";$("it-msg").textContent="Retour : "+(s.msg||"état précédent rétabli.")}
+  finally{noFit=false;HLOCK=false}
+  return true}
+// réglages de l'étape déjà calculée (null : rien de réutilisable, on recalcule tout)
+function legPar(){
+  if(LEGS&&LEGS.S===last&&LEGS.gr===GR&&LEGS.legs.length===WP.length+1)return LEGS;
+  if(!WP.length&&last&&LASTRS===last&&LASTR&&LASTR.seq&&GR&&!dvLim()){const M=+$("it-max").value;
+    return {S:last,gr:GR,legs:[LASTR],P:[pts.A,isLoop()?pts.A:pts.B],M,mx:M,k:M<4?TECH_K[0]:0,lam:0,tt:!!(LASTR.pl||(LASTR.off&&LASTR.off.len))}}
+  return null}
+const spt=x=>x&&x.lat!==undefined?snap(x):x;
+async function reLeg(I,run,a,b){   // un tronçon le plus court de a à b (LatLng ou point d'accrochage) avec les réglages de l'étape
+  let l;
+  if(I.tt)l=await AW(routeOff(a,b,0),run);
+  else{const A_=spt(a),B_=spt(b);if(!A_||!B_)return null;l=routeCap(A_,B_,0)}
+  return l&&!l.error&&l.seq?l:null}
+const seqLen_=x=>Math.abs(x[2]-x[1]);
+function seqNear(seq,ll){   // élément du tracé et fraction (dans le sens du parcours) du point le plus proche de ll, avec sa distance (m)
+  const q=merc(ll.lat,ll.lng),k=Math.cos(ll.lat*Math.PI/180);let best=null,bd=1e18;
+  seq.forEach((x,i)=>{if(x[1]===x[2])return;const pl=sub(x[0],x[1],x[2]).map(p=>merc(p[0],p[1])),c=[0];
+    for(let j=1;j<pl.length;j++)c.push(c[j-1]+Math.hypot(pl[j][0]-pl[j-1][0],pl[j][1]-pl[j-1][1]));
+    for(let j=1;j<pl.length;j++){const dx=pl[j][0]-pl[j-1][0],dy=pl[j][1]-pl[j-1][1],l2=dx*dx+dy*dy,u=l2?Math.max(0,Math.min(1,((q[0]-pl[j-1][0])*dx+(q[1]-pl[j-1][1])*dy)/l2)):0,
+        d=Math.hypot(pl[j-1][0]+u*dx-q[0],pl[j-1][1]+u*dy-q[1]);
+      if(d<bd){bd=d;best={i,t:c[c.length-1]?(c[j-1]+u*(c[j]-c[j-1]))/c[c.length-1]:0}}}});
+  return best&&{...best,d:bd*k}}
+function seqWalk(seq,i,t,dist,dir){   // recule (dir -1) ou avance (+1) de dist mètres le long du tracé ; null si on atteint l'extrémité de l'étape
+  let rem=dist;
+  for(;;){const len=seqLen_(seq[i]),room=dir<0?t*len:(1-t)*len;
+    if(rem<=room)return {i,t:dir<0?t-rem/len:t+rem/len};
+    rem-=room;i+=dir;if(i<0||i>=seq.length)return null;t=dir<0?1:0}}
+const seqAt=(x,t)=>x[1]+(x[2]-x[1])*t;
+// insertion d'un point dans l'étape lg : tronçons recalculés seulement autour du point (tracé « chemins ») ou toute l'étape (tout-terrain)
+async function legsIns(I,lg,ll,run){
+  const l=I.legs[lg],a=I.P[lg],b=I.P[lg+1];let LA,LB;
+  if(!I.tt&&!l.pl&&!(l.off&&l.off.len)&&l.seq.length){
+    const c=seqNear(l.seq,ll),sp=snap(ll);if(!c||!sp)return null;
+    const D=Math.min(900,Math.max(200,1.2*c.d+150)),pa=seqWalk(l.seq,c.i,c.t,D,-1),pb=seqWalk(l.seq,c.i,c.t,D,1),
+      pt=p=>({e:l.seq[p.i][0],s:seqAt(l.seq[p.i],p.t),d:0}),
+      X=routeCap(pa?pt(pa):spt(a),sp,0),Y=routeCap(sp,pb?pt(pb):spt(b),0);
+    if(!X||!Y||X.error||Y.error)return null;
+    const pre=pa?[...l.seq.slice(0,pa.i),[l.seq[pa.i][0],l.seq[pa.i][1],seqAt(l.seq[pa.i],pa.t)]]:[],
+      post=pb?[[l.seq[pb.i][0],seqAt(l.seq[pb.i],pb.t),l.seq[pb.i][2]],...l.seq.slice(pb.i+1)]:[];
+    LA={seq:[...pre,...X.seq]};LB={seq:[...Y.seq,...post]}}
+  else{LA=await reLeg(I,run,a,ll);LB=await reLeg(I,run,ll,b);if(!LA||!LB)return null}
+  return {legs:[...I.legs.slice(0,lg),LA,LB,...I.legs.slice(lg+1)],P:[...I.P.slice(0,lg+1),ll,...I.P.slice(lg+1)],I}}
+// déplacement du point de passage i (0-based) : seules les deux étapes voisines sont refaites
+async function legsMove(I,i,ll,run){
+  const LA=await reLeg(I,run,I.P[i],ll),LB=LA&&await reLeg(I,run,ll,I.P[i+2]);if(!LA||!LB)return null;
+  const P=I.P.slice();P[i+1]=ll;
+  return {legs:[...I.legs.slice(0,i),LA,LB,...I.legs.slice(i+2)],P,I}}
+function wpApply(X,note){   // assemble, valide (difficulté, plafond, dénivelé) puis affiche ; false : on retombe sur le calcul complet
+  const I=X.I,M=+$("it-max").value,CAP=capOf(),R=wpCat(X.legs),S0=summarize(R);
+  if(!tenu(S0,M,CAP))return false;
+  const nm=X.P.map((_,i)=>i===0?"A":i===X.P.length-1?(isLoop()?"A":"B"):String(i));
+  S0.legs=X.legs.map((l,i)=>{const s=summarize(l);return {from:nm[i],to:nm[i+1],len:s.len,sec:s.sec,lvl:s.lvl,reason:s.reason}});
+  S0.wps=WP.map(w=>[w.ll.lat,w.ll.lng]);
+  if(layer){map.removeLayer(layer);layer=null}
+  const nf=noFit;noFit=true;try{draw(S0,R)}finally{noFit=nf}
+  show(S0);last=S0;LEGS={S:S0,gr:GR,legs:X.legs,P:X.P.slice(),M:I.M,mx:I.mx,k:I.k,lam:I.lam,tt:I.tt};
+  $("it-vars").innerHTML="";setMsg("",note+" "+WP.length+" point"+(WP.length>1?"s":"")+" de passage.");return true}
+async function wpLocal(op,note,I0){   // op : async I => {legs,P,I} ; true si le tracé a été mis à jour localement
+  const I=I0||legPar();if(!I||!GR||!pts.A||!(isLoop()||pts.B))return false;
+  cancelRun();const run=RUN;let X=null;
+  try{BP=techBP(I.mx,I.k);setDV(I.lam);X=await op(I,run)}
+  catch(e){if(e!==CANCEL)console.error(e);X=null}
+  finally{if(RUN===run){BP=null;DV=null}}
+  if(run.c||!X)return false;
+  return wpApply(X,note)}
+async function wpMove(w,ll){   // marqueur de point de passage lâché : étapes voisines seulement
+  const i=WP.indexOf(w);w.ll=ll;
+  if(i>=0&&await wpLocal((I,run)=>legsMove(I,i,ll,run),"Point de passage "+(i+1)+" déplacé : seules les deux étapes voisines sont recalculées."))return;
+  if(wpReady()&&last)compute()}
 async function wpInsert(lg,ll){
   const msg=$("it-msg");
   if($("it-wopt").checked){$("it-wopt").checked=false}   // l'ordre optimisé déplacerait le point : on garde votre ordre
+  const I0=legPar();histPush();
   const w={ll,mk:null};w.mk=L.marker(ll,{icon:wIcon(lg+1),draggable:true,zIndexOffset:850,keyboard:false}).addTo(map);
-  w.mk.on("dragend",()=>{w.ll=w.mk.getLatLng();if(wpReady()&&last)compute()});WP.splice(lg,0,w);wpRefresh();
+  wpDrag(w);
+  const prevS=last;
+  WP.splice(lg,0,w);wpRefresh();
+  if(I0&&await wpLocal((I,run)=>legsIns(I,lg,ll,run),"Point de passage "+(lg+1)+" ajouté : seul le tronçon touché est recalculé.",I0))return;
   noFit=true;let err="";
-  try{await compute();if(!last){err=msg.textContent;map.removeLayer(w.mk);WP.splice(WP.indexOf(w),1);wpRefresh();if(pts.A&&(isLoop()||pts.B))await compute();
+  try{await compute();if(!last){err=msg.textContent;map.removeLayer(w.mk);WP.splice(WP.indexOf(w),1);wpRefresh();
+      const top=HIST[HIST.length-1];if(top&&top.S===prevS)undo();else if(pts.A&&(isLoop()||pts.B))await compute();
       msg.textContent="Point non ajouté : "+err+(last?" Tracé précédent rétabli.":"")}
     else msg.textContent="Point de passage "+(lg+1)+" ajouté par glissement. "+msg.textContent}
   finally{noFit=false}}
@@ -1513,12 +1611,12 @@ function init(){
     navigator.geolocation.getCurrentPosition(p=>use([p.coords.latitude,p.coords.longitude]),()=>{$("it-msg").textContent="Position refusée ou introuvable : choisissez le départ sur la carte."},{enableHighAccuracy:true,timeout:15000})};
   const modeUI=()=>{cancelRun();const l=isLoop();$("it-b").hidden=l;$("it-swap").hidden=l;const nn=$("it-lm").querySelector('[value="none"]');nn.disabled=nn.hidden=l;if(l&&$("it-lm").value==="none"){$("it-lm").value="len";lmUI()}   // pas de boucle sans plafond
     $("it-a").textContent=l?"Départ de la boucle":"Départ (A)";
-    if(l&&mk.B){map.removeLayer(mk.B);mk.B=null;pts.B=null}clearRouteKeep();$("it-vars").innerHTML=""};
+    if(l&&mk.B){map.removeLayer(mk.B);mk.B=null;pts.B=null}clearRouteKeep();histClear();$("it-vars").innerHTML=""};
   $("it-mode").onchange=modeUI;$("it-max").addEventListener("change",offBoxUpd);offBoxUpd();
   function lmUI(){const no=$("it-lm").value==="none",d=$("it-lm").value==="len",r=$("it-lt");$("it-ltl").hidden=r.hidden=no;if(no){$("it-ltl").textContent="";return}r.min=d?2:30;r.max=d?20:360;r.step=d?1:15;r.value=d?8:120;r.oninput()}
   $("it-lm").onchange=lmUI;$("it-lt").oninput=()=>{const d=$("it-lm").value==="len",v=+$("it-lt").value;$("it-ltl").textContent=d?v+" km":dur(v*60)};
   $("it-lm").value="none";lmUI();modeUI();
-  $("it-go").onclick=compute;$("it-clr").onclick=()=>clearRoute(true);$("it-swap").onclick=()=>{if(!pts.A||!pts.B)return;const a=pts.A,b=pts.B;setPt("A",b);setPt("B",a);WP.reverse();wpRefresh();compute()};
+  $("it-go").onclick=compute;$("it-clr").onclick=()=>clearRoute(true);$("it-undo").onclick=()=>{undo()};$("it-swap").onclick=()=>{if(!pts.A||!pts.B)return;histPush();const a=pts.A,b=pts.B;setPt("A",b);setPt("B",a);WP.reverse();wpRefresh();compute()};
   $("it-env").oninput=()=>{$("it-envl").textContent=["plus court","léger détour","détour","grand détour"][+$("it-env").value]};$("it-env").onchange=()=>{if(pts.A&&(isLoop()||pts.B)&&last)compute()};
   $("it-env").oninput();
   $("it-var").onchange=()=>{$("it-varbox").hidden=!$("it-var").checked;
