@@ -1164,7 +1164,7 @@ label.chk{min-height:36px}
   body.itin-mode .panel>*:not(#sec-itin):not(.sheet-grab):not(#sheet){display:none!important}
   body.itin-mode #sec-itin{margin:0;border:0}
   body.itin-mode #sec-itin>summary{display:none}
-  body.itin-mode .view-btns,body.itin-mode .map-lab-ctl{display:none}
+  body.itin-mode .view-btns,body.itin-mode .map-lab-ctl,body.itin-mode .leg-btn,body.itin-mode .leg-float{display:none!important}
 }
 .it-steps{display:none}
 body.itin-mode .it-steps{display:flex;gap:6px;align-items:center;position:sticky;top:44px;z-index:4;background:var(--panel);padding:6px 0;margin-bottom:4px;border-bottom:1px solid var(--line)}
@@ -1172,6 +1172,28 @@ body.itin-mode .it-steps{display:flex;gap:6px;align-items:center;position:sticky
 .it-steps button{flex:1;min-height:36px;border:1px solid var(--line);border-radius:18px;background:none;color:inherit;font:600 13px/1.2 var(--font-body);cursor:pointer;padding:4px 6px}
 .it-steps button.on{background:var(--accent);color:var(--panel);border-color:var(--accent)}
 .it-steps .it-quit{flex:none;width:36px;border-radius:50%;font-size:16px}
+
+/* réorganisation des contrôles de la carte (28.11.2026, 2e passe) */
+.zl-br{position:absolute;right:10px;bottom:calc(22px + env(safe-area-inset-bottom,0px)*0);z-index:800;display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.zl-br .leaflet-bar{display:flex;flex-direction:column;float:none;clear:none;margin:0;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.zl-br .leaflet-bar a{width:30px;height:30px;line-height:30px;font-size:17px;border-bottom:1px solid #ccc;border-right:0;display:grid;place-items:center;border-radius:0}
+.zl-br .leaflet-bar a:last-child{border-bottom:0}
+.zl-br .loc-ctl{float:none;clear:none;margin:0;position:relative}
+.zl-br .loc-ctl a.loc-btn{width:30px;height:30px;line-height:30px;border-radius:4px}
+.zl-br .loc-ctl a.loc-btn svg{width:16px;height:16px}
+.zl-br .loc-info,.zl-br .loc-panel{left:auto;right:36px;top:auto;bottom:0}
+.leg-btn{position:absolute;left:10px;bottom:calc(30px + env(safe-area-inset-bottom,0px)*0);z-index:800;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--fg);box-shadow:0 1px 5px rgba(0,0,0,.4);display:grid;place-items:center;cursor:pointer;padding:0}
+.leg-btn svg{width:22px;height:22px}
+.leg-btn[aria-expanded="true"]{background:#ffd000;border-color:#b38f00}
+.map-leg.leg-float{position:absolute;left:10px;bottom:80px;z-index:1000;margin:0;max-height:calc(100% - 96px);width:min(300px,calc(100% - 60px))}
+@media (max-width:360px){.view-btns{gap:4px}.view-btns .btn.vb{width:36px;height:36px;font-size:16px}}
+.map-lab-ctl .map-lab{max-width:min(180px,calc(100vw - 120px));min-height:24px;padding:2px 8px;font-size:11px;border-radius:12px}
+.map-lab .ml-l{display:none}
+.hunt-wrap .hunt-badge{max-width:150px;font-size:10.5px;line-height:1.2;padding:2px 6px}
+.hunt-wrap .hunt-badge small{display:none}
+.hunt-wrap .hunt-i{display:none!important}
+.leaflet-top.leaflet-right .leaflet-control{margin-top:6px}
+.leaflet-control-scale{margin-left:56px!important}
 </style>
 
 <div class="app">
@@ -1802,7 +1824,7 @@ function nightBanner(){
   const night=(state.mode!=="now"||meteo.dates[state.d]===localToday())&&(()=>{const h=new Date().getHours();return h<RULES.hours[0]||h>=RULES.hours[1]})();
   if(!nightCtl){nightCtl=L.control({position:"topright"});nightCtl.onAdd=()=>{const w=L.DomUtil.create("div","hunt-wrap");w.innerHTML='<div class="hunt-badge night-badge"></div>';L.DomEvent.disableClickPropagation(w);return w};nightCtl.addTo(map)}
   const w=nightCtl.getContainer();w.hidden=!night;
-  if(night)w.querySelector(".night-badge").innerHTML=`⚠ Cueillette interdite en ce moment<small>De ${RULES.hours[1]} h à ${RULES.hours[0]} h (Vaud et Fribourg)</small>`}
+  if(night)w.querySelector(".night-badge").innerHTML=`⚠ Cueillette interdite<small>De ${RULES.hours[1]} h à ${RULES.hours[0]} h (Vaud et Fribourg)</small>`}
 // milieux à ménager touchés par une zone de forêt (index dans meta.rg)
 let ZRG=null;
 function rgOfZone(z){if(!ZRG){ZRG=new Map();const n=G.fx.length;for(let i=0;i<n;i++){const r=G.rg[i];if(!r||!G.zone[i])continue;let s=ZRG.get(G.zone[i]);if(!s){s=new Set();ZRG.set(G.zone[i],s)}s.add(r)}}
@@ -2992,7 +3014,7 @@ function mushSVG(k){const m=MUSH[k];
     <path d="M32 64 Q37 69 42 64" stroke="#2b2416" stroke-width="2" fill="none" stroke-linecap="round"/><ellipse cx="26" cy="62" rx="3" ry="2" fill="#f19a9a" opacity=".6"/><ellipse cx="48" cy="62" rx="3" ry="2" fill="#f19a9a" opacity=".6"/></svg>`}
 const TOUR=[
   {m:"cepe",t:"Salut, moi c'est Cèpe !",b:"En une minute, mes amis et moi te montrons comment trouver les forêts à champignons."},
-  {m:"cepe",el:"#map",t:"La carte des coins propices",b:"Plus la forêt est foncée, plus elle est favorable. Touche une forêt pour ouvrir sa fiche. Le bouton « Légende » explique chaque couleur."},
+  {m:"cepe",el:"#map",t:"La carte des coins propices",b:"Plus la forêt est foncée, plus elle est favorable. Touche une forêt pour ouvrir sa fiche. Le bouton légende, en bas à gauche, explique chaque couleur."},
   {m:"girolle",el:"#sec-what",t:"Choisis ton champignon",b:"« Par espèce » : un seul champignon. « Forte concentration » : là où plusieurs se retrouvent. « info + » rappelle goût et sosies."},
   {m:"pied",el:"#sec-opt",t:"Quand chercher ?",b:"« Aptitude du lieu » : les bons coins en général. « Conditions du moment » ajoute la pluie et la température récentes."},
   {m:"girolle",el:".view-btns",t:"Quatre boutons magiques",b:"🗺 fond de carte, ★ meilleurs lieux, ⛰ géographie, 👥 sorties, contrôles et tes coins."},
@@ -4281,9 +4303,9 @@ function legHtml(){
 function refreshLab(){
   const t=spLab()+" · "+modeLab();const g=$("sg-t");if(g)g.textContent=t;
   if(!labCtl)return;const c=labCtl.getContainer(),lt=c.querySelector(".ml-t");if(lt)lt.textContent=t;
-  const lg=c.querySelector(".map-leg");if(legOpen&&lg){lg.innerHTML=legHtml();lg.querySelector(".ml-x").onclick=()=>toggleLeg(false)}}
-function toggleLeg(v){legOpen=v==null?!legOpen:v;const c=labCtl.getContainer(),lg=c.querySelector(".map-leg"),b=c.querySelector(".map-lab");
-  lg.hidden=!legOpen;b.setAttribute("aria-expanded",String(legOpen));if(legOpen){lg.innerHTML=legHtml();lg.querySelector(".ml-x").onclick=()=>toggleLeg(false)}}
+  const lg=document.querySelector(".leg-float");if(legOpen&&lg){lg.innerHTML=legHtml();lg.querySelector(".ml-x").onclick=()=>toggleLeg(false)}}
+function toggleLeg(v){legOpen=v==null?!legOpen:v;const lg=document.querySelector(".leg-float"),b=document.querySelector(".leg-btn");if(!lg)return;
+  lg.hidden=!legOpen;if(b)b.setAttribute("aria-expanded",String(legOpen));if(legOpen){lg.innerHTML=legHtml();lg.querySelector(".ml-x").onclick=()=>toggleLeg(false)}}
 
 // ----- carte vide -----
 let emptyEl=null;
@@ -4339,10 +4361,17 @@ window.uxSetup=function(){
     // itinéraire plein écran
     const ib=$("itin-btn");if(ib)ib.onclick=()=>itinMode(!document.body.classList.contains("itin-mode"))}
   // étiquette espèce + légende, sous le bouton Menu
-  const C=L.Control.extend({options:{position:"topleft"},onAdd(){const d=L.DomUtil.create("div","map-lab-ctl");
-    d.innerHTML='<button type="button" class="map-lab" aria-expanded="false" aria-label="Espèce affichée ; ouvrir la légende"><span class="ml-t"></span><span class="ml-l">Légende</span></button><div class="map-leg" hidden></div>';
+  // étiquette de l'espèce en haut à droite ; bouton « Légende » en bas à gauche ; zoom et position en bas à droite
+  const C=L.Control.extend({options:{position:"topright"},onAdd(){const d=L.DomUtil.create("div","map-lab-ctl");
+    d.innerHTML='<button type="button" class="map-lab" aria-expanded="false" aria-label="Espèce affichée ; ouvrir la légende"><span class="ml-t"></span><span class="ml-l">Légende</span></button>';
     L.DomEvent.disableClickPropagation(d);L.DomEvent.disableScrollPropagation(d);d.querySelector(".map-lab").onclick=()=>toggleLeg();return d}});
-  labCtl=new C().addTo(map);refreshLab();
+  labCtl=new C().addTo(map);
+  {const mc=map.getContainer(),lb=document.createElement("button");lb.type="button";lb.className="leg-btn";lb.setAttribute("aria-label","Légende");lb.title="Légende";lb.setAttribute("aria-expanded","false");
+    lb.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="5" height="4" rx="1" fill="#3a0d7e"/><rect x="3" y="10" width="5" height="4" rx="1" fill="#a877e0"/><rect x="3" y="16" width="5" height="4" rx="1" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2 1.5"/><path d="M11 6h10M11 12h10M11 18h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+    const lg=document.createElement("div");lg.className="map-leg leg-float";lg.hidden=true;mc.appendChild(lb);mc.appendChild(lg);
+    L.DomEvent.disableClickPropagation(lb);L.DomEvent.disableClickPropagation(lg);L.DomEvent.disableScrollPropagation(lg);lb.onclick=()=>toggleLeg();
+    const zr=document.querySelector(".view-btns .zl-row");if(zr){zr.classList.remove("zl-row");zr.classList.add("zl-br");mc.appendChild(zr);L.DomEvent.disableClickPropagation(zr)}}
+  refreshLab();
   // chaque redessin de la légende (mode, espèce) met à jour la légende flottante
   ["o-hunt","o-hard","o-res","o-vapko","o-sorties","o-coins","o-trail","o-relief"].forEach(id=>{const e=$(id);if(e)e.addEventListener("change",()=>setTimeout(refreshLab,50))});
   ["geo-btn","comm-btn","best-btn"].forEach(id=>{const e=$(id);if(e)e.addEventListener("click",()=>setTimeout(refreshLab,250))});
