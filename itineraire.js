@@ -990,18 +990,32 @@ function wxWarn(S){
   return out}
 
 /* profil de dénivelé : altitude (MNT de la carte) le long du tracé, mini-graphique SVG sans dépendance */
+let PROFLL=[];
 function elevProfile(S){
+  PROFLL=[];
   try{if(typeof G==="undefined"||!G||!G.dem||typeof meta==="undefined"||!S.ll||S.ll.length<2)return "";
-  const z=[],d=[];let D=0,prev=null;
+  const z=[],d=[],pp=[];let D=0,prev=null;
   for(let i=0;i<S.ll.length;i++){const p=S.ll[i],a=p.lat!==undefined?p.lat:p[0],b=p.lat!==undefined?p.lng:p[1],q=merc(a,b),c=Math.floor((q[0]-meta.x0)/meta.res),r=Math.floor((meta.y1-q[1])/meta.res);
     if(prev)D+=Math.hypot((b-prev[1])*Math.cos(a*Math.PI/180),a-prev[0])*111320;prev=[a,b];
-    if(c<0||r<0||c>=meta.cols||r>=meta.rows)continue;const e=G.dem[r*meta.cols+c];if(e>0){z.push(e);d.push(D)}}
+    if(c<0||r<0||c>=meta.cols||r>=meta.rows)continue;const e=G.dem[r*meta.cols+c];if(e>0){z.push(e);d.push(D);pp.push([a,b])}}
   if(z.length<2||D<50)return "";
-  const N=Math.min(80,z.length),Z=[];for(let k=0;k<N;k++){const t=D*k/(N-1);let j=d.findIndex(x=>x>=t);if(j<0)j=d.length-1;Z.push(z[j])}
+  const N=Math.min(80,z.length),Z=[];for(let k=0;k<N;k++){const t=D*k/(N-1);let j=d.findIndex(x=>x>=t);if(j<0)j=d.length-1;Z.push(z[j]);PROFLL.push(pp[j])}
   const zs=Z.map((v,k)=>{let s=0,n=0;for(let m=Math.max(0,k-1);m<=Math.min(N-1,k+1);m++){s+=Z[m];n++}return s/n});
   const lo=Math.min(...zs),hi=Math.max(...zs),W=300,H=56,rg=Math.max(hi-lo,20),y=v=>(4+(H-8)*(1-(v-lo)/rg)).toFixed(1),x=k=>(k*W/(N-1)).toFixed(1);
   const ln=zs.map((v,k)=>x(k)+","+y(v)).join(" ");
-  return `<div class="it-prof"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Profil de dénivelé du parcours"><polygon points="0,${H} ${ln} ${W},${H}" fill="rgba(21,101,192,.18)"/><polyline points="${ln}" fill="none" stroke="#1565c0" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg><div class="it-prof-ax"><span>${Math.round(lo)} m</span><span>${km(D)}</span><span>${Math.round(hi)} m</span></div></div>`}catch(e){return ""}}
+  return `<div class="it-prof" id="it-prof"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Profil de dénivelé du parcours (touchez pour situer un point sur la carte)"><polygon points="0,${H} ${ln} ${W},${H}" fill="rgba(21,101,192,.18)"/><polyline points="${ln}" fill="none" stroke="#1565c0" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg><div class="it-prof-ax"><span>${Math.round(lo)} m</span><span>${km(D)}</span><span>${Math.round(hi)} m</span></div></div>`}catch(e){return ""}}
+// toucher / cliquer / glisser sur la courbe : un point apparaît sur le tracé, à la position correspondante
+let PROFMK=null;const profClr=()=>{if(PROFMK){map.removeLayer(PROFMK);PROFMK=null}};
+function profBind(){profClr();
+  const el=$("it-prof");if(!el||!PROFLL.length)return;const pts=PROFLL.slice(),n=pts.length;
+  const at=ev=>{const b=el.getBoundingClientRect(),f=Math.min(1,Math.max(0,(ev.clientX-b.left)/Math.max(1,b.width))),k=Math.round(f*(n-1)),ll=pts[k];
+    if(PROFMK){map.removeLayer(PROFMK);PROFMK=null}
+    PROFMK=L.circleMarker(ll,{pane:"itineraire",radius:8,color:"#fff",weight:3,fillColor:"#e53935",fillOpacity:1,interactive:false}).addTo(map);
+    let cur=el.querySelector(".it-prof-cur");if(!cur){cur=document.createElement("div");cur.className="it-prof-cur";el.appendChild(cur)}cur.style.left=(f*100)+"%"};
+  let dn=false;el.style.touchAction="pan-y";
+  el.addEventListener("pointerdown",ev=>{dn=true;try{el.setPointerCapture(ev.pointerId)}catch(e){}at(ev)});
+  el.addEventListener("pointermove",ev=>{if(dn)at(ev)});
+  el.addEventListener("pointerup",()=>{dn=false});el.addEventListener("pointercancel",()=>{dn=false})}
 /* ---------- statistiques et difficulté ---------- */
 function summarize(R){
   const g=GR;let len=0,up=0,dn=0,sec=0,c2=0,cross=0,un=0,bm=0,al=0,hd=0,smax=0,smaxE=-1;const lines=[];
@@ -1045,10 +1059,10 @@ function setPt(t,ll){
   else{mk[t]=L.marker(ll,{icon:icon(t),draggable:true,zIndexOffset:900,keyboard:false}).addTo(map);
     mk[t].on("dragend",()=>{pts[t]=mk[t].getLatLng();compute()})}
 }
-function clearRouteKeep(){if(layer){map.removeLayer(layer);layer=null}last=null;$("it-res").innerHTML=""}
+function clearRouteKeep(){if(layer){map.removeLayer(layer);layer=null}last=null;profClr();$("it-res").innerHTML=""}
 function clearRoute(all){
   if(all)cancelRun();
-  if(layer){map.removeLayer(layer);layer=null}last=null;$("it-res").innerHTML="";
+  if(layer){map.removeLayer(layer);layer=null}last=null;profClr();$("it-res").innerHTML="";
   if(all){["A","B"].forEach(t=>{if(mk[t]){map.removeLayer(mk[t]);mk[t]=null}pts[t]=null});wpClear();$("it-msg").textContent=""}
 }
 function draw(S,R){
@@ -1072,9 +1086,9 @@ function show(S){
   const fo=S.met?` · forêt ${Math.round(S.met.forest*100)} %`:"";
   $("it-res").innerHTML=`<div class="it-card"><div class="it-big">${dur(S.sec)} <span class="it-sub">de marche · ${km(S.len)}</span></div>
    <div class="it-line">+${Math.round(S.up)} m · <span class="pill" style="background:${c};color:#fff">${d}</span>${fo}</div>
+   ${elevProfile(S)}
    <details class="it-more"><summary>Détails</summary>
    <div class="it-row">Dénivelé : <b>+${Math.round(S.up)} m / −${Math.round(S.dn)} m</b>${dvLim()?` <span class="it-sub">${dvOk(S)?"✓ sous":"⚠ au-dessus de"} la limite (${dvTxt(dvLim())})</span>`:""}</div>
-   ${elevProfile(S)}
    <div class="it-row">Difficulté : <b>${d}</b> <span class="it-sub">${esc(S.reason)}</span></div>
    ${S.met?`<div class="it-row">En forêt : <b>${Math.round(S.met.forest*100)} %</b> du tracé · tronçons parcourus deux fois : <b>${Math.round(S.met.rep*100)} %</b></div>`:""}
    ${S.legs&&S.legs.length>1?`<div class="it-row">Étapes :<ol class="it-legs">${S.legs.map(l=>`<li>${l.from} → ${l.to} : <b>${dur(l.sec)}</b> · ${km(l.len)} · ${DIFF[l.lvl]}</li>`).join("")}</ol></div>`:""}</details>
@@ -1083,7 +1097,7 @@ function show(S){
    <p class="it-note">Ouvrez le fichier GPX avec l'<b>app swisstopo</b> (feuille de partage › swisstopo). Évitez SchweizMobil : il refuse souvent les tracés tout-terrain.</p>
    <div class="it-btns"><input type="text" id="it-sname" class="coin-sel" maxlength="40" placeholder="Nom du parcours" aria-label="Nom du parcours" value="${xe(svName(S))}"><button type="button" class="btn" id="it-save">💾 Enregistrer</button></div>
    <p class="it-note">Durée estimée à ±10 min, sur la base du dénivelé et du type de chemin (pas de l'état réel du sentier : boue, neige). Proposition issue de données : vérifiez chasse, propriétés privées, réserves et conditions sur place, et renoncez à tout passage qui vous semble dangereux. <a href="#" class="it-decl-lnk">Décharge de responsabilité</a></p></div>`;
-  $("it-gpx").onclick=gpx;$("it-save").onclick=()=>{const r=svSave($("it-sname").value);$("it-msg").textContent=r.msg};$("it-geo").href=geoLink(S)}
+  profBind();$("it-gpx").onclick=gpx;$("it-save").onclick=()=>{const r=svSave($("it-sname").value);$("it-msg").textContent=r.msg};$("it-geo").href=geoLink(S)}
 const isLoop=()=>$("it-mode").value==="loop";
 const openReg=()=>{const d=$("it-reg");if(d)d.open=true};
 function showVars(V,k){
