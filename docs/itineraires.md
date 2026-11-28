@@ -115,7 +115,7 @@ Cas signalé : à Semsales, des boucles allaient et revenaient par le même tron
 
 ## Vague 2 (23 nov.) : vitesse des boucles et panneau simplifié
 - **Calcul** : coûts de base des arêtes gardés en mémoire (`costBase`), pénalité de repassage appliquée à la volée ; tas typé ; boucles : un seul Dijkstra depuis le départ (`netDist`) pour choisir les étapes à la bonne distance **par les chemins**, rayon encadré par interpolation, 3 rayons d'exploration. Boucle de 8 km à CPU ×4 : 1 à 2 s (avant 3 à 7 s).
-- **Panneau** : visibles seulement le type, les points, le plafond, 3 préréglages (Balade facile, Cueillette, Sportif) et Calculer ; le reste est dans « Réglages » (une ligne de résumé). Modifier un réglage désélectionne le préréglage.
+- **Panneau** : visibles seulement le type, les points, le plafond, 3 préréglages (Balade facile, Cueillette, Sportif : détour, rythme ×1, D± ≤ 600 m, difficulté libre, sans variétés, tout-terrain) et Calculer ; le reste est dans « Réglages » (une ligne de résumé). Modifier un réglage désélectionne le préréglage.
 - **Retours** : progression « direction i/n » + Annuler ; résultat sur une ligne avec « Détails » ; variantes de boucle avec D+ et forêt ; tronçons au-dessus de la difficulté maximale en noir pointillé.
 - Détails et mesures : `docs/evaluation-itineraires.md`, section 6. Test : `node tools/tests/itineraires-panneau.test.js [région]`.
 

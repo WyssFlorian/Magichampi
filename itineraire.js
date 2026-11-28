@@ -1451,17 +1451,17 @@ function banner(t){let b=$("it-banner");if(!t){if(b)b.hidden=true;return}
   $("it-bt").textContent=t;b.classList.remove("it-mini");b.hidden=false}
 function start(t){if(DRAWM){DRAWM=false;const c=$("it-draw");if(c)c.checked=false}arm=t;if(typeof openMenu==="function")openMenu(false);banner("Touchez la carte pour placer "+(t==="A"?"le départ (A)":t==="W"?"le point de passage "+(WP.length+1):"l'arrivée (B)"))}
 // préréglages et résumé des réglages (le panneau ne montre que le type, les points, le plafond et Calculer ; le reste est dans « Réglages »)
-const PRE={balade:{env:1,dur:2,max:1,dv:"both",dvm:200},cueillette:{env:2,dur:3,max:2,dv:"0",dvm:300},sportif:{env:1,dur:1,max:4,dv:"0",dvm:300}};
+const PRE={balade:{env:1,dur:2,max:1,dv:"both",dvm:200},cueillette:{env:2,dur:3,max:2,dv:"0",dvm:300},sportif:{env:2,dur:2,max:4,dv:"both",dvm:600,vr:false}};
 const ENV_L=["plus court","léger détour","détour","grand détour"],DUR_S=["×½","×¾","×1","×1,5","×2","×3"];let DVUP=null;
 function regUpd(){
   const r=$("it-resume");if(!r)return;
   const x={env:+$("it-env").value,dur:+$("it-dur").value,max:+$("it-max").value,dv:$("it-dv").value,dvm:+$("it-dvm").value,off:false},p=[ENV_L[x.env],DUR_S[x.dur],x.max>=4?"difficulté libre":"max "+DIFF[x.max]];
   if(x.dv!=="0")p.push("D"+(x.dv==="both"?"±":"+")+" ≤ "+x.dvm+" m");if(x.off)p.push("tout-terrain");if(varOn())p.push("variétés");
   r.textContent="· "+p.join(" · ");
-  document.querySelectorAll("#sec-itin [data-pre]").forEach(b=>{const q=PRE[b.dataset.pre];b.setAttribute("aria-pressed",String(q.env===x.env&&q.dur===x.dur&&q.max===x.max&&q.dv===x.dv&&(x.dv==="0"||q.dvm===x.dvm)&&!x.off))})}
+  document.querySelectorAll("#sec-itin [data-pre]").forEach(b=>{const q=PRE[b.dataset.pre];b.setAttribute("aria-pressed",String(q.env===x.env&&q.dur===x.dur&&q.max===x.max&&q.dv===x.dv&&(x.dv==="0"||q.dvm===x.dvm)&&!x.off&&(q.vr!==false||!varOn())))})}
 function applyPre(k){
   const P=PRE[k];if(!P)return;
-  $("it-env").value=P.env;$("it-dur").value=P.dur;$("it-max").value=P.max;$("it-dv").value=P.dv;$("it-dvm").value=P.dv==="0"?$("it-dvm").max:P.dvm;offBoxUpd();
+  $("it-env").value=P.env;$("it-dur").value=P.dur;$("it-max").value=P.max;$("it-dv").value=P.dv;$("it-dvm").value=P.dv==="0"?$("it-dvm").max:P.dvm;if(P.vr===false&&$("it-var").checked){$("it-var").checked=false;$("it-var").onchange()}offBoxUpd();
   ["it-env","it-dur","it-max","it-dvm"].forEach(i=>$(i).oninput&&$(i).oninput());if(DVUP)DVUP();regUpd();
   if(pts.A&&(isLoop()||pts.B)&&last)compute()}
 function init(){
