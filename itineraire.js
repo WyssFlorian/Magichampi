@@ -1407,7 +1407,7 @@ function svRender(){
 /* ---------- mode dessin : un appui ajoute un point (ou appui long, toujours actif) ---------- */
 let DRAWM=false;
 const drawMode=()=>DRAWM;
-function drawBanner(){banner(DRAWM?"Mode dessin : touchez la carte pour "+(pts.A?"ajouter un point de passage (sur le tracé pour l'insérer)":"placer le départ (A)")+".":null);const b=$("it-bx");if(b&&DRAWM)b.textContent="Terminer"}
+function drawBanner(){banner(DRAWM?"Mode dessin":null);const b=$("it-bx"),w=$("it-banner");if(w)w.classList.toggle("it-mini",!!DRAWM);if(b&&DRAWM)b.textContent="Terminer"}
 function setDraw(on){
   DRAWM=!!on;const c=$("it-draw");if(c)c.checked=DRAWM;
   if(DRAWM){arm="W";if(typeof openMenu==="function")openMenu(false);drawBanner()}else{if(arm==="W")arm=null;banner(null)}}
@@ -1448,7 +1448,7 @@ declStat();
 /* ---------- interface ---------- */
 function banner(t){let b=$("it-banner");if(!t){if(b)b.hidden=true;return}
   if(!b){b=document.createElement("div");b.id="it-banner";b.className="it-banner";b.innerHTML='<span id="it-bt"></span> <button type="button" class="btn" id="it-bx">Annuler</button>';document.body.appendChild(b);$("it-bx").onclick=()=>{arm=null;if(DRAWM)setDraw(false);banner(null)}}
-  $("it-bt").textContent=t;b.hidden=false}
+  $("it-bt").textContent=t;b.classList.remove("it-mini");b.hidden=false}
 function start(t){if(DRAWM){DRAWM=false;const c=$("it-draw");if(c)c.checked=false}arm=t;if(typeof openMenu==="function")openMenu(false);banner("Touchez la carte pour placer "+(t==="A"?"le départ (A)":t==="W"?"le point de passage "+(WP.length+1):"l'arrivée (B)"))}
 // préréglages et résumé des réglages (le panneau ne montre que le type, les points, le plafond et Calculer ; le reste est dans « Réglages »)
 const PRE={balade:{env:1,dur:2,max:1,dv:"both",dvm:200},cueillette:{env:2,dur:3,max:2,dv:"0",dvm:300},sportif:{env:1,dur:1,max:4,dv:"0",dvm:300}};
