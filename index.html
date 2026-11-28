@@ -1189,14 +1189,14 @@ details.more[open]>summary{margin-bottom:4px}
         <div class="it-btns"><button class="btn" type="button" id="it-a">Départ (A)</button><button class="btn" type="button" id="it-b">Arrivée (B)</button><button class="btn" type="button" id="it-loc">A = ma position</button><button class="btn" type="button" id="it-swap" title="Inverser">⇅</button></div>
         <div class="it-btns"><button class="btn" type="button" id="it-w">＋ Point de passage</button><button class="btn" type="button" id="it-star" title="Ajoute les meilleurs lieux de la vue (nombre réglé dans le menu Affichage et couches) à la liste des points de passage">＋ ⭐ Meilleurs lieux</button></div>
         <label class="chk"><input type="checkbox" id="it-draw"> <span>Dessiner parcours (chaque appui sur la carte ajoute un point)</span></label>
-        <p class="it-note">Hors du mode dessin, la carte n'ajoute rien par erreur : faites un <b>appui long</b> (ou clic droit) pour poser un point de passage.</p>
-        <div id="it-wbox" hidden><p class="it-note">Points par lesquels le parcours doit passer, dans l'ordre (A → 1 → 2 … → B, ou retour en A pour une boucle). Glissez un marqueur pour le déplacer.</p><div id="it-wlist"></div><label class="chk"><input type="checkbox" id="it-wopt"> <span>Réordonner pour raccourcir le trajet</span></label></div>
-        <div id="it-loopbox"><label class="it-lab">Plafond (jamais dépassé) : <select id="it-lm" class="coin-sel"><option value="none">aucun</option><option value="len">distance</option><option value="dur">durée de marche</option></select> <b id="it-ltl"></b><input type="range" id="it-lt" min="2" max="20" step="1" value="8"></label><p class="it-note">Le tracé ne dépasse jamais ce plafond (durée = marche × rythme choisi) ; si c'est impossible, un message l'indique et rien n'est tracé.</p></div>
+        <p class="it-note it-tip" hidden>Hors du mode dessin, la carte n'ajoute rien par erreur : faites un <b>appui long</b> (ou clic droit) pour poser un point de passage.</p>
+        <div id="it-wbox" hidden><p class="it-note it-tip" hidden>Points par lesquels le parcours doit passer, dans l'ordre (A → 1 → 2 … → B, ou retour en A pour une boucle). Glissez un marqueur pour le déplacer.</p><div id="it-wlist"></div><label class="chk"><input type="checkbox" id="it-wopt"> <span>Réordonner pour raccourcir le trajet</span></label></div>
+        <div id="it-loopbox"><label class="it-lab">Plafond (jamais dépassé) : <select id="it-lm" class="coin-sel"><option value="none">aucun</option><option value="len">distance</option><option value="dur">durée de marche</option></select> <b id="it-ltl"></b><input type="range" id="it-lt" min="2" max="20" step="1" value="8"></label><p class="it-note it-tip" hidden>Le tracé ne dépasse jamais ce plafond (durée = marche × rythme choisi) ; si c'est impossible, un message l'indique et rien n'est tracé.</p></div>
         <div class="it-btns it-pres" role="group" aria-label="Préréglages"><button class="btn" type="button" data-pre="balade" aria-pressed="false">Balade facile</button><button class="btn" type="button" data-pre="cueillette" aria-pressed="false">Cueillette</button><button class="btn" type="button" data-pre="sportif" aria-pressed="false">Sportif</button></div>
         <details id="it-reg" class="it-reg"><summary>Réglages <span id="it-resume" class="it-sub"></span></summary>
         <label class="it-lab">Envie de détour vers les zones favorables : <b id="it-envl"></b><input type="range" id="it-env" min="0" max="3" step="1" value="2"></label>
         <label class="chk"><input type="checkbox" id="it-var"> <span>Optimiser par variété</span></label>
-        <div id="it-varbox" hidden><p class="it-note">Cochez les variétés que vous préférez : le parcours (A→B ou boucle) passe par les meilleures zones pour elles, au lieu du score général. Seules les variétés de saison comptent (filtre « de saison » ou période visée de la carte). Utilise l'envie de détour ci-dessus.</p>
+        <div id="it-varbox" hidden><p class="it-note it-tip" hidden>Cochez les variétés que vous préférez : le parcours (A→B ou boucle) passe par les meilleures zones pour elles, au lieu du score général. Seules les variétés de saison comptent (filtre « de saison » ou période visée de la carte). Utilise l'envie de détour ci-dessus.</p>
         <div class="it-btns"><button class="btn" type="button" id="it-varseason">De saison</button><button class="btn" type="button" id="it-varnone">Aucune</button> <span class="it-note" id="it-varn"></span></div>
         <div id="it-varlist" class="it-varlist"></div></div>
         <label class="it-lab">Rythme : <b id="it-durl"></b><input type="range" id="it-dur" min="0" max="5" step="1" value="3"></label>
@@ -1211,7 +1211,7 @@ details.more[open]>summary{margin-bottom:4px}
         <div class="it-btns"><button class="btn primary" type="button" id="it-go">Calculer</button><button class="btn" type="button" id="it-clr">Effacer</button></div>
         <div id="it-prog" class="it-prog" role="status" hidden><span class="it-spin" aria-hidden="true"></span><span id="it-progt">Calcul…</span><button class="btn" type="button" id="it-cancel">Annuler</button></div>
         <div id="it-msg" class="it-msg" role="status"></div><div id="it-vars" class="it-btns"></div><div id="it-res"></div>
-        <details class="it-reg" id="it-saved"><summary>Parcours enregistrés</summary><p class="it-note">Gardés dans ce navigateur et inclus dans « Sauvegarder » (menu Coins). « GPX » exporte ou partage le parcours (ouvrir avec swisstopo).</p><div id="it-slist"></div></details>
+        <details class="it-reg" id="it-saved"><summary>Parcours enregistrés</summary><p class="it-note it-tip" hidden>Gardés dans ce navigateur et inclus dans « Sauvegarder » (menu Coins). « GPX » exporte ou partage le parcours (ouvrir avec swisstopo).</p><div id="it-slist"></div></details>
     </details>
 
 
@@ -3070,6 +3070,7 @@ async function setupAlerts(){
   try{AL.list=JSON.parse(localStorage.getItem("champi-alerts")||"[]")||[]}catch(e){AL.list=[]}
   renderAlerts();
   $("al-add").onclick=()=>{AL.forest=null;alOpen(-1,0)};
+  document.querySelectorAll("#sec-itin .it-tip").forEach(p=>{const b=document.createElement("button");b.type="button";b.className="it-i";b.textContent="i";b.setAttribute("aria-label","Explication");b.setAttribute("aria-expanded","false");b.onclick=e=>{e.preventDefault();e.stopPropagation();p.hidden=!p.hidden;b.setAttribute("aria-expanded",!p.hidden)};let h=p.previousElementSibling;if(h&&/^(LABEL|SUMMARY)$/.test(h.tagName)){b.style.marginLeft="6px";h.appendChild(b)}else{h=document.createElement("div");h.style.margin="2px 0";h.appendChild(b);p.before(h)}});
   $("it-i").onclick=()=>{const i=$("it-intro");i.hidden=!i.hidden;$("it-i").setAttribute("aria-expanded",!i.hidden)};
   $("al-i").onclick=()=>{const i=$("al-info");i.hidden=!i.hidden;$("al-i").setAttribute("aria-expanded",!i.hidden)};
   if(!window.claude||!window.claude.use){alMsg("Les alertes sont gardées sur cet appareil. L'envoi des e-mails est suspendu pour le moment.");return}
