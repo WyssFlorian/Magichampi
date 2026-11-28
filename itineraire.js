@@ -989,6 +989,19 @@ function wxWarn(S){
   if(!out.length)out.push("Pas d'alerte météo dans les données de la carte (pluie, gel). Consultez toujours la prévision officielle avant de partir.");
   return out}
 
+/* profil de dénivelé : altitude (MNT de la carte) le long du tracé, mini-graphique SVG sans dépendance */
+function elevProfile(S){
+  try{if(typeof G==="undefined"||!G||!G.dem||typeof meta==="undefined"||!S.ll||S.ll.length<2)return "";
+  const z=[],d=[];let D=0,prev=null;
+  for(let i=0;i<S.ll.length;i++){const p=S.ll[i],a=p.lat!==undefined?p.lat:p[0],b=p.lat!==undefined?p.lng:p[1],q=merc(a,b),c=Math.floor((q[0]-meta.x0)/meta.res),r=Math.floor((meta.y1-q[1])/meta.res);
+    if(prev)D+=Math.hypot((b-prev[1])*Math.cos(a*Math.PI/180),a-prev[0])*111320;prev=[a,b];
+    if(c<0||r<0||c>=meta.cols||r>=meta.rows)continue;const e=G.dem[r*meta.cols+c];if(e>0){z.push(e);d.push(D)}}
+  if(z.length<2||D<50)return "";
+  const N=Math.min(80,z.length),Z=[];for(let k=0;k<N;k++){const t=D*k/(N-1);let j=d.findIndex(x=>x>=t);if(j<0)j=d.length-1;Z.push(z[j])}
+  const zs=Z.map((v,k)=>{let s=0,n=0;for(let m=Math.max(0,k-1);m<=Math.min(N-1,k+1);m++){s+=Z[m];n++}return s/n});
+  const lo=Math.min(...zs),hi=Math.max(...zs),W=300,H=56,rg=Math.max(hi-lo,20),y=v=>(4+(H-8)*(1-(v-lo)/rg)).toFixed(1),x=k=>(k*W/(N-1)).toFixed(1);
+  const ln=zs.map((v,k)=>x(k)+","+y(v)).join(" ");
+  return `<div class="it-prof"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Profil de dénivelé du parcours"><polygon points="0,${H} ${ln} ${W},${H}" fill="rgba(21,101,192,.18)"/><polyline points="${ln}" fill="none" stroke="#1565c0" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg><div class="it-prof-ax"><span>${Math.round(lo)} m</span><span>${km(D)}</span><span>${Math.round(hi)} m</span></div></div>`}catch(e){return ""}}
 /* ---------- statistiques et difficulté ---------- */
 function summarize(R){
   const g=GR;let len=0,up=0,dn=0,sec=0,c2=0,cross=0,un=0,bm=0,al=0,hd=0,smax=0,smaxE=-1;const lines=[];
@@ -1061,6 +1074,7 @@ function show(S){
    <div class="it-line">+${Math.round(S.up)} m · <span class="pill" style="background:${c};color:#fff">${d}</span>${fo}</div>
    <details class="it-more"><summary>Détails</summary>
    <div class="it-row">Dénivelé : <b>+${Math.round(S.up)} m / −${Math.round(S.dn)} m</b>${dvLim()?` <span class="it-sub">${dvOk(S)?"✓ sous":"⚠ au-dessus de"} la limite (${dvTxt(dvLim())})</span>`:""}</div>
+   ${elevProfile(S)}
    <div class="it-row">Difficulté : <b>${d}</b> <span class="it-sub">${esc(S.reason)}</span></div>
    ${S.met?`<div class="it-row">En forêt : <b>${Math.round(S.met.forest*100)} %</b> du tracé · tronçons parcourus deux fois : <b>${Math.round(S.met.rep*100)} %</b></div>`:""}
    ${S.legs&&S.legs.length>1?`<div class="it-row">Étapes :<ol class="it-legs">${S.legs.map(l=>`<li>${l.from} → ${l.to} : <b>${dur(l.sec)}</b> · ${km(l.len)} · ${DIFF[l.lvl]}</li>`).join("")}</ol></div>`:""}</details>
