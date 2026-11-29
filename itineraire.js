@@ -968,17 +968,20 @@ function ttOn(p){if((TTF!=null?TTF:!window.__TTOFF)===false){OFFREF="";return fa
 function offHard(M,p){const w=p&&wxOn()?wx(p.lat,p.lng):null;return M>=3||wxWet(w)||wxCold(w)}
 const OFFMEM_KEY="itin-offok-v1";
 function offMem(){try{return localStorage.getItem(OFFMEM_KEY)==="1"}catch(e){return false}}
-function offMemUi(){   // accord mémorisé : case cochée d'office et avertissement replié en une ligne
-  const m=offMem(),b=$("it-offbox");if(!b)return;
+function offMemUi(){   // accord mémorisé : case cochée d'office et avertissement masqué ; la case des préférences reflète l'état
+  const m=offMem(),b=$("it-offbox"),pc=$("o-offmem");if(!b)return;
   if(m)$("it-offok").checked=true;
-  [...b.children].forEach(e=>{if(e.id!=="it-offmemd")e.style.display=m?"none":""});
-  $("it-offmemd").style.display=m?"":"none"}
+  $("it-offmem").checked=m;if(pc)pc.checked=m;
+  b.style.display=m?"none":""}
+function offMemSet(v){
+  const ok=$("it-offok");if(v)ok.checked=true;else ok.checked=false;
+  try{v?localStorage.setItem(OFFMEM_KEY,"1"):localStorage.removeItem(OFFMEM_KEY)}catch(e){}offMemUi()}
 function offMemInit(){
-  const mem=$("it-offmem"),ok=$("it-offok"),x=$("it-offmemx");if(!mem||!ok)return;
-  mem.onchange=()=>{if(mem.checked&&!ok.checked)ok.checked=true;try{mem.checked?localStorage.setItem(OFFMEM_KEY,"1"):localStorage.removeItem(OFFMEM_KEY)}catch(e){}offMemUi()};
-  ok.addEventListener("change",()=>{if(!ok.checked&&mem.checked){mem.checked=false;mem.onchange()}});
-  if(x)x.onclick=e=>{e.preventDefault();mem.checked=false;ok.checked=false;try{localStorage.removeItem(OFFMEM_KEY)}catch(x){}offMemUi()};
-  mem.checked=offMem();offMemUi()}
+  const mem=$("it-offmem"),ok=$("it-offok"),pc=$("o-offmem");if(!mem||!ok)return;
+  mem.onchange=()=>offMemSet(mem.checked);
+  if(pc)pc.onchange=()=>offMemSet(pc.checked);
+  ok.addEventListener("change",()=>{if(!ok.checked&&offMem())offMemSet(false)});
+  offMemUi()}
 function offBoxUpd(){const b=$("it-offbox");if(b)b.hidden=!offHard(+$("it-max").value,pts.A)}
 function offGate(M,p,tt,msg,clr){   // false : l'utilisateur doit d'abord cocher « Je comprends »
   const h=tt&&offHard(M,p);$("it-offbox").hidden=!h;

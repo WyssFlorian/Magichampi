@@ -1348,8 +1348,7 @@ body.itin-mode .it-steps{display:flex;gap:6px;align-items:center;position:sticky
         <div id="it-offrow">
         <div id="it-offbox" class="it-warn" hidden><p style="margin:0 0 6px"><b>⚠ Tracé hors chemin :</b> sans balisage, pas par mauvais temps ni de nuit. <a href="#" class="it-decl-lnk" data-sec="off">Détail</a></p>
         <label class="chk" id="it-offlab"><input type="checkbox" id="it-offok"> <span>Je comprends et je reste seul responsable du passage.</span></label>
-        <label class="chk" id="it-offmemlab"><input type="checkbox" id="it-offmem"> <span>Mémoriser mon choix (ne plus redemander sur cet appareil)</span></label>
-        <p id="it-offmemd" style="margin:0;display:none">⚠ Hors chemin : accepté et mémorisé. <a href="#" id="it-offmemx">Redemander</a></p></div></div>
+        <label class="chk" id="it-offmemlab"><input type="checkbox" id="it-offmem"> <span>Mémoriser mon choix (ne plus redemander sur cet appareil)</span></label></div></div>
         </details>
         <div class="it-btns"><button class="btn primary" type="button" id="it-go">Calculer</button><button class="btn" type="button" id="it-clr">Effacer</button><button class="btn" type="button" id="it-undo" disabled title="Annuler la dernière modification du tracé" aria-label="Retour : annuler la dernière modification">↶ Retour</button></div>
         <div id="it-prog" class="it-prog" role="status" hidden><span class="it-spin" aria-hidden="true"></span><span id="it-progt">Calcul…</span><button class="btn" type="button" id="it-cancel">Annuler</button></div>
@@ -1412,6 +1411,7 @@ body.itin-mode .it-steps{display:flex;gap:6px;align-items:center;position:sticky
       <div class="menu-page" data-t="Réglages du calcul" id="menu-calc"><h3>Réglages du calcul</h3>
       <label class="chk"><input type="checkbox" id="o-resp" checked> <span><b>Cueillette responsable</b></span></label>
       <p class="small" id="resp-help" hidden></p>
+      <label class="chk"><input type="checkbox" id="o-offmem"> <span>Avertissement « hors chemin » : accepté et mémorisé (décochez pour le revoir)</span></label>
       <div class="sub-h">Espèces de saison</div>
       <div class="row" style="gap:8px;flex-wrap:nowrap"><span style="flex:1">Seulement les champignons de saison</span><div class="seg" id="season-seg" role="group" aria-label="Seulement les champignons de saison" style="flex:none"><button data-sea="on" title="Toujours">Oui</button><button data-sea="off" title="Jamais">Non</button><button data-sea="auto" title="Oui en « Conditions du moment », non en « Aptitude du lieu »">Auto</button></div><input type="checkbox" id="o-season" hidden></div>
       <p class="small" id="season-help" style="margin:2px 0 10px"></p>
