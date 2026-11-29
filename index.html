@@ -1080,6 +1080,7 @@ details.more[open]>summary{margin-bottom:4px}
 .info-plus[aria-expanded="true"]{background:var(--accent-soft)}
 .hunt-i.info-plus{background:var(--panel);color:#a30000;border-color:#d60000!important;box-shadow:0 1px 4px rgba(0,0,0,.35)}
 .tiers .tchk{flex-wrap:wrap;padding:7px;min-height:44px;row-gap:3px}
+.tiers .ti.info-plus::before{content:none}
 .tiers .ti.info-plus{position:static;margin-left:auto;font-size:11px!important;padding:0 6px!important;min-height:20px}
 .sp .sp-i.info-plus{position:absolute;top:auto;bottom:6px;right:6px;font-size:11px!important;padding:0 6px!important;min-height:20px}
 @media (min-width:761px){.sp .sp-i.info-plus{position:static;grid-column:1/-1;justify-self:end;margin-top:2px}}
@@ -1717,7 +1718,7 @@ const CLS_LAB=["Très faible","Faible","Moyen","Élevé","Très élevé"];
 
 let D,G,meta,meteo,fungi,sqNeighbours={};
 const state={q:null,lastSp:"tubaeformis",sp:"tubaeformis",mode:"site",d:0,base:"ortho",coins:[],adding:false,view:"zone",excl:true,yr:1,seasonOnly:true,resp:true,acc:true,tiers:[1],hide:[],bestN:1};
-try{const s=JSON.parse(localStorage.getItem("pleiades-state")||"{}");if(Array.isArray(s.hide))state.hide=s.hide.filter(id=>SPECIES.some(x=>x.id===id));if(s.sp&&(s.sp==="multi"||SPECIES.find(x=>x.id===s.sp)))state.sp=s.sp;if(s.lastSp&&SPECIES.find(x=>x.id===s.lastSp))state.lastSp=s.lastSp;if(Array.isArray(s.tiers)){const a=[1,2,3].filter(t=>s.tiers.includes(t));if(a.length)state.tiers=a}else if([0,1,2,3].includes(s.tier))state.tiers=s.tier?[s.tier]:[1,2,3];{const c=SPECIES.find(x=>x.id===state.sp);if(c&&!state.tiers.includes(c.tier))state.tiers=[...state.tiers,c.tier].sort()}if([0,1,2].includes(s.yr5))state.yr=s.yr5;if(typeof s.best==="boolean")state.best=s.best;if([1,2,3,4,5].includes(s.bestN))state.bestN=s.bestN;if(typeof s.relief==="boolean")state.relief=s.relief;if(typeof s.seasonOnly==="boolean")state.seasonOnly=s.seasonOnly;if(s.mode)state.mode=s.mode;if(s.base2==="carte"||s.base2==="ortho")state.base=s.base2;if(typeof s.resp==="boolean")state.resp=s.resp}catch(e){}
+try{const s=JSON.parse(localStorage.getItem("pleiades-state")||"{}");if(Array.isArray(s.hide))state.hide=s.hide.filter(id=>SPECIES.some(x=>x.id===id));if(s.sp&&(s.sp==="multi"||SPECIES.find(x=>x.id===s.sp)))state.sp=s.sp;if(s.lastSp&&SPECIES.find(x=>x.id===s.lastSp))state.lastSp=s.lastSp;if(Array.isArray(s.tiers)){state.tiers=[1,2,3].filter(t=>s.tiers.includes(t))}else if([0,1,2,3].includes(s.tier))state.tiers=s.tier?[s.tier]:[1,2,3];{const c=SPECIES.find(x=>x.id===state.sp);if(c&&state.tiers.length&&!state.tiers.includes(c.tier))state.tiers=[...state.tiers,c.tier].sort()}if([0,1,2].includes(s.yr5))state.yr=s.yr5;if(typeof s.best==="boolean")state.best=s.best;if([1,2,3,4,5].includes(s.bestN))state.bestN=s.bestN;if(typeof s.relief==="boolean")state.relief=s.relief;if(typeof s.seasonOnly==="boolean")state.seasonOnly=s.seasonOnly;if(s.mode)state.mode=s.mode;if(s.base2==="carte"||s.base2==="ortho")state.base=s.base2;if(typeof s.resp==="boolean")state.resp=s.resp}catch(e){}
 try{const q=localStorage.getItem("champi-quarter");if(/^[qm]\d+$/.test(q||"")&&(q[0]==="q"?+q.slice(1)<4:+q.slice(1)<12))state.q=q}catch(e){}
 try{state.coins=JSON.parse(localStorage.getItem("pleiades-coins")||"[]")}catch(e){state.coins=[]}
 const LAY_IDS=["o-lim-c","o-lim-d","o-lim-m","o-acc","o-water","o-road","o-tp","o-park","o-trail","o-hunt","o-hunti","o-vapko","o-coins","o-sq","o-hard","o-contour","o-blocks"];
@@ -2078,8 +2079,8 @@ function renderInner(){
   const multi=state.sp==="multi";
   const img=imgData,px=img.data,n=meta.rows*meta.cols;px.fill(0);
   stats=[0,0,0,0,0];let colored=0;
-  const blk=blockReason(multi?null:state.sp);
-  if(blk){currentClass=new Uint8Array(n).fill(255);multiCls=null;$("stats-info").textContent="";$("stats").textContent="Carte vide : "+blk+(state.resp?" (option « Cueillette responsable » activée ; décochez-la pour voir les zones quand même.)":"");
+  const noTier=!state.tiers.length,blk=noTier?"aucune catégorie cochée":blockReason(multi?null:state.sp);
+  if(blk){currentClass=new Uint8Array(n).fill(255);multiCls=null;$("stats-info").textContent="";$("stats").textContent=noTier?"Aucune catégorie cochée : la carte n'affiche aucune couleur. Cochez ★ Stars, Bons ou Intéressants pour la colorer.":"Carte vide : "+blk+(state.resp?" (option « Cueillette responsable » activée ; décochez-la pour voir les zones quand même.)":"");
     if(window.uxEmpty)uxEmpty(0,blk);updateLegend();ctx.putImageData(img,0,0);if(typeof blockLayer!=="undefined"&&blockLayer)blockLayer.redraw();renderObs();renderSquares();renderCoins();renderSpeciesList();updateUrbanBus();updateBest();huntUpdate();hardUpdate();return}
   if(!multi){
     const sp=SPECIES.find(s=>s.id===state.sp);const r=classesFor(sp);zoneNow=r.zone;multiCls=null;
@@ -2448,7 +2449,7 @@ function renderSpeciesList(){
   }
   const date=seasonDate(),multi=state.sp==="multi";
   $("sp-box").hidden=multi;$("t-multi").setAttribute("aria-pressed",multi);$("t-sp").setAttribute("aria-pressed",!multi);
-  const TNN=["","stars","bons comestibles","comestibles intéressants"],TN=state.tiers.length===3?"toutes catégories":state.tiers.map(t=>TNN[t]).join(" + ");
+  const TNN=["","stars","bons comestibles","comestibles intéressants"],TN=!state.tiers.length?"aucune catégorie":state.tiers.length===3?"toutes catégories":state.tiers.map(t=>TNN[t]).join(" + ");
   $("t-help").textContent=multi?`Concentration d'espèces (${TN}) au même endroit : seules les présences fortes comptent, 3 points par espèce en très élevé et 2 en élevé.`:"Choisissez une espèce pour voir ses forêts favorables.";
   document.querySelectorAll("#tiers input[data-tier]").forEach(b=>{b.checked=state.tiers.includes(+b.dataset.tier)});
   const TL=SPECIES.filter(inTier),nIn=TL.filter(inSeason).length;
@@ -4086,7 +4087,6 @@ async function boot(){
   $("t-multi").onclick=()=>{state.sp="multi";saveState();render()};
   $("t-sp").onclick=()=>{if(state.sp!=="multi")return;state.sp=state.lastSp;saveState();render()};
   document.querySelectorAll("#tiers input[data-tier]").forEach(b=>b.onchange=()=>{const t=+b.dataset.tier,on=b.checked;
-    if(!on&&state.tiers.length===1){b.checked=true;return}   // au moins une catégorie reste cochée
     state.tiers=[1,2,3].filter(x=>x===t?on:state.tiers.includes(x));
     if(!$("tier-info").hidden&&$("tier-info").dataset.tier)$("tier-info").hidden=true;
     if(state.sp!=="multi"){const cur=SPECIES.find(x=>x.id===state.sp);if(cur&&!inTier(cur)){const nx=SPECIES.find(x=>inTier(x)&&(!state.seasonOnly||inSeason(x)))||SPECIES.find(inTier);if(nx)state.sp=state.lastSp=nx.id}}
