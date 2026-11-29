@@ -966,6 +966,19 @@ let OFFREF="";
 let TTF=null;   // tests : setTT(false) force le tracé sur chemins seulement
 function ttOn(p){if((TTF!=null?TTF:!window.__TTOFF)===false){OFFREF="";return false}const w=p&&wxOn()?wx(p.lat,p.lng):null;OFFREF=wxRefuse(w);return !OFFREF}
 function offHard(M,p){const w=p&&wxOn()?wx(p.lat,p.lng):null;return M>=3||wxWet(w)||wxCold(w)}
+const OFFMEM_KEY="itin-offok-v1";
+function offMem(){try{return localStorage.getItem(OFFMEM_KEY)==="1"}catch(e){return false}}
+function offMemUi(){   // accord mémorisé : case cochée d'office et avertissement replié en une ligne
+  const m=offMem(),b=$("it-offbox");if(!b)return;
+  if(m)$("it-offok").checked=true;
+  [...b.children].forEach(e=>{if(e.id!=="it-offmemd")e.style.display=m?"none":""});
+  $("it-offmemd").style.display=m?"":"none"}
+function offMemInit(){
+  const mem=$("it-offmem"),ok=$("it-offok"),x=$("it-offmemx");if(!mem||!ok)return;
+  mem.onchange=()=>{if(mem.checked&&!ok.checked)ok.checked=true;try{mem.checked?localStorage.setItem(OFFMEM_KEY,"1"):localStorage.removeItem(OFFMEM_KEY)}catch(e){}offMemUi()};
+  ok.addEventListener("change",()=>{if(!ok.checked&&mem.checked){mem.checked=false;mem.onchange()}});
+  if(x)x.onclick=e=>{e.preventDefault();mem.checked=false;ok.checked=false;try{localStorage.removeItem(OFFMEM_KEY)}catch(x){}offMemUi()};
+  mem.checked=offMem();offMemUi()}
 function offBoxUpd(){const b=$("it-offbox");if(b)b.hidden=!offHard(+$("it-max").value,pts.A)}
 function offGate(M,p,tt,msg,clr){   // false : l'utilisateur doit d'abord cocher « Je comprends »
   const h=tt&&offHard(M,p);$("it-offbox").hidden=!h;
@@ -1612,7 +1625,7 @@ function init(){
   const modeUI=()=>{cancelRun();const l=isLoop();$("it-b").hidden=l;$("it-swap").hidden=l;const nn=$("it-lm").querySelector('[value="none"]');nn.disabled=nn.hidden=l;if(l&&$("it-lm").value==="none"){$("it-lm").value="len";lmUI()}   // pas de boucle sans plafond
     $("it-a").textContent=l?"Départ de la boucle":"Départ (A)";
     if(l&&mk.B){map.removeLayer(mk.B);mk.B=null;pts.B=null}clearRouteKeep();histClear();$("it-vars").innerHTML=""};
-  $("it-mode").onchange=modeUI;$("it-max").addEventListener("change",offBoxUpd);offBoxUpd();
+  $("it-mode").onchange=modeUI;$("it-max").addEventListener("change",offBoxUpd);offMemInit();offBoxUpd();
   function lmUI(){const no=$("it-lm").value==="none",d=$("it-lm").value==="len",r=$("it-lt");$("it-ltl").hidden=r.hidden=no;if(no){$("it-ltl").textContent="";return}r.min=d?2:30;r.max=d?20:360;r.step=d?1:15;r.value=d?8:120;r.oninput()}
   $("it-lm").onchange=lmUI;$("it-lt").oninput=()=>{const d=$("it-lm").value==="len",v=+$("it-lt").value;$("it-ltl").textContent=d?v+" km":dur(v*60)};
   $("it-lm").value="none";lmUI();modeUI();

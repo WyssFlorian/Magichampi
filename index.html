@@ -1347,7 +1347,9 @@ body.itin-mode .it-steps{display:flex;gap:6px;align-items:center;position:sticky
         <label class="it-lab">Difficulté maximale : <b id="it-maxl"></b><input type="range" id="it-max" min="0" max="4" step="1" value="2"></label>
         <div id="it-offrow">
         <div id="it-offbox" class="it-warn" hidden><p style="margin:0 0 6px"><b>⚠ Tracé hors chemin :</b> sans balisage, pas par mauvais temps ni de nuit. <a href="#" class="it-decl-lnk" data-sec="off">Détail</a></p>
-        <label class="chk"><input type="checkbox" id="it-offok"> <span>Je comprends et je reste seul responsable du passage.</span></label></div></div>
+        <label class="chk" id="it-offlab"><input type="checkbox" id="it-offok"> <span>Je comprends et je reste seul responsable du passage.</span></label>
+        <label class="chk" id="it-offmemlab"><input type="checkbox" id="it-offmem"> <span>Mémoriser mon choix (ne plus redemander sur cet appareil)</span></label>
+        <p id="it-offmemd" style="margin:0;display:none">⚠ Hors chemin : accepté et mémorisé. <a href="#" id="it-offmemx">Redemander</a></p></div></div>
         </details>
         <div class="it-btns"><button class="btn primary" type="button" id="it-go">Calculer</button><button class="btn" type="button" id="it-clr">Effacer</button><button class="btn" type="button" id="it-undo" disabled title="Annuler la dernière modification du tracé" aria-label="Retour : annuler la dernière modification">↶ Retour</button></div>
         <div id="it-prog" class="it-prog" role="status" hidden><span class="it-spin" aria-hidden="true"></span><span id="it-progt">Calcul…</span><button class="btn" type="button" id="it-cancel">Annuler</button></div>
