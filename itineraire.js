@@ -1232,7 +1232,7 @@ async function computeAny(){
 /* ---------- points de passage obligatoires ---------- */
 // Étapes enchaînées dans l'ordre donné (ou réordonnées par la plus courte ligne droite si la case est cochée) : A → 1 → 2 … → B (ou retour en A pour une boucle).
 // Chaque étape est calculée avec les mêmes règles que A→B (difficulté, tout-terrain, détour, variétés) puis les tracés sont mis bout à bout.
-const WP=[],WP_MAX=8;
+const WP=[],WP_MAX=20;
 const wIcon=n=>L.divIcon({className:"",html:`<div style="width:26px;height:26px;border-radius:50%;background:#e8731f;color:#fff;font:700 14px/26px system-ui;text-align:center;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.5)">${n}</div>`,iconSize:[26,26],iconAnchor:[13,13]});
 function wpReady(){return pts.A&&(isLoop()||pts.B)}
 function wpAdd(ll){
@@ -1245,7 +1245,7 @@ function bestLLs(){
   const far=(ll,q)=>!q||ll.distanceTo(q)>=150,man=WP;
   return L_.map(b=>{const r=Math.floor(b.i/meta.cols),c=b.i%meta.cols;return L.CRS.EPSG3857.unproject(L.point(meta.x0+(c+.5)*meta.res,meta.y1-(r+.5)*meta.res))})
     .filter(ll=>(!GR||snap(ll))&&far(ll,pts.A)&&(isLoop()||far(ll,pts.B))&&man.every(w=>far(ll,w.ll)))}
-// bouton « ⭐ » : ajoute les meilleurs lieux de la vue à la liste des points de passage (manuels : on peut ensuite en retirer, en ajouter, les déplacer)
+// bouton « ⭐ » : AJOUTE (sans rien retirer) les meilleurs lieux de la vue à la liste des points de passage (manuels : on peut ensuite en retirer, en ajouter, les déplacer)
 async function addStars(){
   const msg=$("it-msg");
   try{await loadGraph()}catch(e){msg.textContent="Réseau de chemins indisponible : "+e.message;return}
@@ -1268,7 +1268,7 @@ function wpOrder(){   // ordre le plus court en ligne droite (force brute jusqu'
   if(n<2)return;let best=null,bl=Infinity;
   const tot=o=>{let t=0,c=a;for(const i of o){t+=d(c,P[i]);c=P[i]}return t+d(c,z)};
   if(n<=7){const rec=(o,rest)=>{if(!rest.length){const t=tot(o);if(t<bl){bl=t;best=o}return}rest.forEach((x,k)=>rec([...o,x],rest.filter((_,j)=>j!==k)))};rec([],[...Array(n).keys()])}
-  else{const rest=[...Array(n).keys()],o=[];let c=a;while(rest.length){let bi=0;rest.forEach((x,k)=>{if(d(c,P[x])<d(c,P[rest[bi]]))bi=k});const x=rest.splice(bi,1)[0];o.push(x);c=P[x]}best=o}
+  else{const rest=[...Array(n).keys()],o=[];let c=a;while(rest.length){let bi=0;rest.forEach((x,k)=>{if(d(c,P[x])<d(c,P[rest[bi]]))bi=k});const x=rest.splice(bi,1)[0];o.push(x);c=P[x]}best=o;let imp=true;while(imp){imp=false;for(let i=0;i<n-1;i++)for(let j=i+1;j<n;j++){const p0=i?P[best[i-1]]:a,p1=P[best[i]],p2=P[best[j]],p3=j<n-1?P[best[j+1]]:z;if(d(p0,p2)+d(p1,p3)<d(p0,p1)+d(p2,p3)-1e-6){best=[...best.slice(0,i),...best.slice(i,j+1).reverse(),...best.slice(j+1)];imp=true}}}}   // plus proche voisin, puis 2-opt
   const old=WP.slice();best.forEach((i,k)=>{WP[k]=old[i]});wpRefresh()}
 function wpCat(legs){
   const off=legs.some(l=>l.off)?legs.reduce((o,l)=>{const f=l.off||{len:0,up:0,dn:0,sec:0,lvl:0};return {len:o.len+f.len,up:o.up+f.up,dn:o.dn+f.dn,sec:o.sec+f.sec,lvl:Math.max(o.lvl,f.lvl)}},{len:0,up:0,dn:0,sec:0,lvl:0}):undefined;
