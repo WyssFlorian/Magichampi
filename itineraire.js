@@ -1056,7 +1056,7 @@ function icon(t){return L.divIcon({className:"",html:`<div style="width:26px;hei
 function setPt(t,ll){
   histPush();pts[t]=ll;
   if(mk[t])mk[t].setLatLng(ll);
-  else{mk[t]=L.marker(ll,{icon:icon(t),draggable:true,zIndexOffset:900,keyboard:false}).addTo(map);
+  else{mk[t]=L.marker(ll,{icon:icon(t),draggable:true,zIndexOffset:1200,keyboard:false}).addTo(map);
     mk[t].on("dragend",()=>{histPush();pts[t]=mk[t].getLatLng();compute()})}
 }
 function clearRouteKeep(){if(layer){map.removeLayer(layer);layer=null}last=null;profClr();$("it-res").innerHTML=""}
@@ -1236,7 +1236,7 @@ const WP=[],WP_MAX=20;
 const wIcon=n=>L.divIcon({className:"",html:`<div style="width:26px;height:26px;border-radius:50%;background:#e8731f;color:#fff;font:700 14px/26px system-ui;text-align:center;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.5)">${n}</div>`,iconSize:[26,26],iconAnchor:[13,13]});
 function wpReady(){return pts.A&&(isLoop()||pts.B)}
 function wpAdd(ll){
-  histPush();const w={ll,mk:null};w.mk=L.marker(ll,{icon:wIcon(WP.length+1),draggable:true,zIndexOffset:850,keyboard:false}).addTo(map);
+  histPush();const w={ll,mk:null};w.mk=L.marker(ll,{icon:wIcon(WP.length+1),draggable:true,zIndexOffset:1200,keyboard:false}).addTo(map);
   wpDrag(w);WP.push(w);wpRefresh()}
 function wpDrag(w){w.mk.on("dragend",()=>{histPush();const ll=w.mk.getLatLng();if(!(wpReady()&&last)){w.ll=ll;return}wpMove(w,ll)})}
 // meilleurs lieux de la vue utilisables comme points de passage : sur le réseau de chemins, à plus de 150 m de A, de B et des points manuels
@@ -1357,7 +1357,7 @@ function edMove(e){
   const cp=edPt(e);
   if(!ED.moved){if(Math.hypot(cp.x-ED.x0,cp.y-ED.y0)<6)return;ED.moved=true;
     if(WP.length>=WP_MAX){$("it-msg").textContent="Maximum "+WP_MAX+" points de passage : retirez-en un avant d'en ajouter.";edCancel(true);return}
-    ED.ghost=L.marker(map.containerPointToLatLng(cp),{icon:wIcon("+"),interactive:false,zIndexOffset:900}).addTo(map);
+    ED.ghost=L.marker(map.containerPointToLatLng(cp),{icon:wIcon("+"),interactive:false,zIndexOffset:1200}).addTo(map);
     if(!(isLoop()&&!WP.length)){const [a,b]=edEnds(ED.lg);ED.band=L.polyline([a,map.containerPointToLatLng(cp),b],{color:"#e8731f",weight:3,dashArray:"5 6",interactive:false}).addTo(map)}}
   const ll=map.containerPointToLatLng(cp);ED.ghost.setLatLng(ll);
   if(ED.band){const [a,b]=edEnds(ED.lg);ED.band.setLatLngs([a,ll,b])}
@@ -1465,7 +1465,7 @@ async function wpInsert(lg,ll){
   const msg=$("it-msg");
   if($("it-wopt").checked){$("it-wopt").checked=false}   // l'ordre optimisé déplacerait le point : on garde votre ordre
   const I0=legPar();histPush();
-  const w={ll,mk:null};w.mk=L.marker(ll,{icon:wIcon(lg+1),draggable:true,zIndexOffset:850,keyboard:false}).addTo(map);
+  const w={ll,mk:null};w.mk=L.marker(ll,{icon:wIcon(lg+1),draggable:true,zIndexOffset:1200,keyboard:false}).addTo(map);
   wpDrag(w);
   const prevS=last;
   WP.splice(lg,0,w);wpRefresh();
