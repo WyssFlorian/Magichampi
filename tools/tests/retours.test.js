@@ -13,6 +13,11 @@ let fail=0;const ok=(c,m)=>{console.log((c?'  ok  ':'  KO  ')+m);if(!c)fail++};
   if(u.hostname!=='loc.test')return r.abort();const f=path.join(ROOT,decodeURIComponent(u.pathname));
   if(!fs.existsSync(f)||fs.statSync(f).isDirectory())return r.fulfill({status:404,body:''});r.fulfill({status:200,contentType:MIME[path.extname(f)]||'application/octet-stream',body:fs.readFileSync(f)})});
  await p.goto('https://loc.test/index.html?r='+Z);await p.waitForFunction(()=>typeof currentClass!=='undefined'&&currentClass&&window.retourAdd,null,{timeout:90000});
+ // 0) notation refusée si les prévisions sont trop anciennes
+ await p.evaluate(()=>{window.__fc=meteo.fc_run;meteo.fc_run=new Date(Date.now()-3*864e5).toISOString()});
+ const o0=await p.evaluate(()=>({live:retourLive().ok,n:retourAdd('note',46.5,6.6,3),b:retourBox(L.latLng(46.5,6.6)).includes('data-rtb="3"')}));
+ ok(!o0.live&&o0.n===null&&!o0.b,'prévisions de 3 jours : pas de notation en étoiles');
+ await p.evaluate(()=>{meteo.fc_run=new Date().toISOString();state.mode='site';state.retours=[]});
  // 1) un point en forêt : bredouille puis note ; pas d'effet sur les coins ni sur la carte
  const a=await p.evaluate(()=>{let i=-1;for(let k=0;k<currentClass.length;k+=97)if(currentClass[k]!==255){i=k;break}
   const ll=L.latLng(meta.y1?0:0,0);const cx=meta.x0+(i%meta.cols+.5)*meta.res,cy=meta.y1-(Math.floor(i/meta.cols)+.5)*meta.res,q=L.Projection.SphericalMercator.unproject(L.point(cx,cy));window.__ll=q;

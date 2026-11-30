@@ -3079,19 +3079,28 @@ function retourSnap(lat,lng){
     if(state.sp==="multi"&&typeof multiCache!=="undefined"&&multiCache&&multiCache.pts)o.pts=multiCache.pts[i]}}catch(e){}
   return o}
 function retourAdd(t,lat,lng,stars){
+  if(t==='note'&&!retourLive().ok)return null;
   const r=Object.assign({id:rtNew(),t,lat:+(+lat).toFixed(5),lng:+(+lng).toFixed(5),date:localToday()},retourSnap(lat,lng));
   if(t==="note")r.stars=stars;
   r.reg=typeof ZID!=="undefined"?ZID:"";try{if(typeof meteo!=="undefined"&&meteo&&meteo.dates)r.ver=meteo.dates[meteo.dates.length-1]}catch(e){}
   state.retours.push(r);saveRetours();return r}
+// notation « live » : seulement le jour même (carte sur aujourd'hui en mode « moment ») et si les prévisions météo chargées ont moins de 2 jours
+function retourLive(){
+  try{if(typeof meteo==="undefined"||!meteo||!meteo.dates)return {ok:false,why:"météo non chargée"};
+    const now=Date.now();let t0=meteo.fc_run?Date.parse(meteo.fc_run):NaN;
+    if(!isFinite(t0))t0=Date.parse(meteo.dates[Math.max(0,(meteo.nobs||1)-1)]+"T23:59:59");
+    if(!isFinite(t0)||now-t0>=48*3600e3)return {ok:false,why:"les prévisions météo chargées ont 2 jours ou plus"};
+    if(state.mode==="now"&&meteo.dates[state.d]!==localToday())return {ok:false,why:"la carte n'affiche pas aujourd'hui"};
+    return {ok:true}}catch(e){return {ok:false,why:"météo indisponible"}}}
 const RT_STARS=n=>n?"★".repeat(n)+"☆".repeat(3-n):"☆☆☆";
 function retourBox(ll){
   const a=ll.lat.toFixed(5)+","+ll.lng.toFixed(5);
-  return `<div class="rt-box" data-rt="${a}"><p class="rt-l">Retour de sortie (sans effet sur la note affichée)</p><div class="row"><button class="btn" data-rtb="b" title="Je suis venu ici et je n'ai rien trouvé">🚫 Bredouille</button><span>Noter la zone :</span>`
-    +[0,1,2,3].map(n=>`<button class="btn" data-rtb="${n}" title="${["0 : aucun champignon, lieu décevant","1 : peu de champignons","2 : bon lieu","3 : excellent lieu"][n]}" aria-label="${n} étoile${n>1?"s":""}">${n?"★".repeat(n):"0"}</button>`).join("")+`</div></div>`}
+  return `<div class="rt-box" data-rt="${a}"><p class="rt-l">Retour de sortie (sans effet sur la note affichée)</p><div class="row"><button class="btn" data-rtb="b" title="Je suis venu ici et je n'ai rien trouvé">🚫 Bredouille</button>`+(retourLive().ok?`<span>Noter la zone :</span>`:`<span class="small" style="flex-basis:100%">Notation en étoiles : seulement le jour même, avec des prévisions météo de moins de 2 jours (${retourLive().why}).</span>`)
+    +(retourLive().ok?[0,1,2,3]:[]).map(n=>`<button class="btn" data-rtb="${n}" title="${["0 : aucun champignon, lieu décevant","1 : peu de champignons","2 : bon lieu","3 : excellent lieu"][n]}" aria-label="${n} étoile${n>1?"s":""}">${n?"★".repeat(n):"0"}</button>`).join("")+`</div></div>`}
 function retourBind(el){if(!el)return;el.querySelectorAll(".rt-box").forEach(box=>{
   const [lat,lng]=box.dataset.rt.split(",").map(Number);
   box.querySelectorAll("[data-rtb]").forEach(b=>b.onclick=()=>{
-    const v=b.dataset.rtb,r=retourAdd(v==="b"?"bredouille":"note",lat,lng,v==="b"?0:+v);
+    const v=b.dataset.rtb,r=retourAdd(v==="b"?"bredouille":"note",lat,lng,v==="b"?0:+v);if(!r){box.innerHTML="<p class=\"rt-ok\">Notation impossible : les prévisions ne sont plus à jour.</p>";return}
     box.innerHTML=`<p class="rt-ok">✓ ${v==="b"?"Bredouille":"Note "+RT_STARS(+v)} enregistrée (${fmtCoinDate(r.date)}). <button type="button" data-rtu>Annuler</button></p>`;
     box.querySelector("[data-rtu]").onclick=()=>{state.retours=state.retours.filter(x=>x.id!==r.id);saveRetours();box.innerHTML="<p class=\"rt-ok\">Retour annulé.</p>"}})})}
 function retourLabel(r){return r.t==="bredouille"?"🚫 Bredouille":"Note "+RT_STARS(r.stars||0)}

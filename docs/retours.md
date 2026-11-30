@@ -2,6 +2,8 @@
 
 Un visiteur peut, depuis la fiche d'un lieu (toucher la carte), signaler **🚫 Bredouille** (« je suis venu ici, je n'ai rien trouvé ») ou **noter la zone de 0 à 3 étoiles** (0 = aucun champignon / lieu décevant, 1 = peu, 2 = bon lieu, 3 = excellent). La liste, l'export et la suppression sont dans « Mes coins › Mes retours de sortie ».
 
+**Notation en étoiles « live »** : possible seulement le jour même (en mode « moment », la carte doit afficher aujourd'hui) et si les prévisions météo chargées ont moins de 2 jours (`meteo.fc_run`, à défaut dernier jour mesuré). Sinon les boutons d'étoiles sont remplacés par une explication. La bredouille n'a pas cette limite.
+
 **Règle absolue** : un retour n'a **aucun effet** sur le score affiché (décision du 21.11.2026 : les points ne servent qu'à la calibration globale, `tools/calibration/`). Il n'est **jamais** stocké dans `state.coins` (ce ne sont pas des présences). Aucune mention d'iNaturalist.
 
 ## Stockage local
