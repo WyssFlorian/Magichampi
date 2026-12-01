@@ -764,6 +764,11 @@ a.btn{text-decoration:none;display:inline-block}
 .bk-row .btn{font-size:12.5px;padding:3px 10px}
 .bk-warn{color:#b26a00}
 .coin-more{margin-top:10px}.coin-more summary{font-size:13px;cursor:pointer}
+.rt-box{margin-top:8px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;font-size:12.5px}
+.rt-box .rt-l{margin:0 0 4px;color:var(--muted)}.rt-box .row{gap:5px;flex-wrap:wrap;align-items:center}
+.rt-box .btn{padding:4px 9px;font-size:13px;min-height:34px}
+.rt-ok{margin:0}.rt-ok button{border:0;background:none;text-decoration:underline;color:inherit;cursor:pointer;font:inherit}
+.rt-icon{width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid #555;font-size:12px;line-height:18px;text-align:center;font-weight:700;box-shadow:0 0 0 1px #fff}
 .coin-bar{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
 .coin-bar .btn{flex:1 1 150px;min-height:44px;display:flex;align-items:center;justify-content:center;text-align:center;white-space:normal;line-height:1.2}
 .coin-bar #coin-contrib{flex-basis:100%}
@@ -1287,6 +1292,11 @@ body.itin-mode .it-steps{display:flex;gap:6px;align-items:center;position:sticky
       <div class="coins" id="coins"></div>
       <div class="bk-row"><button class="btn" id="bk-save" type="button">💾 Sauvegarder</button><label class="btn" style="cursor:pointer">↺ Restaurer<input id="bk-file" type="file" accept=".json,application/json" hidden></label><span class="small" id="bk-msg" role="status"></span></div>
       <p class="small" id="cloud-msg" style="margin:4px 0 0" hidden></p>
+      <details class="coin-more" id="sec-retours"><summary>Mes retours de sortie (bredouilles, notes) <span id="rt-count"></span></summary>
+        <p class="small" style="margin:6px 0">Touchez un lieu sur la carte puis « 🚫 Bredouille » (« je suis venu, rien trouvé ») ou notez la zone de 0 à 3 étoiles. Ces retours restent sur cet appareil, <b>ne changent aucune note affichée</b> et servent seulement, si vous l'acceptez, à régler le modèle (« Améliorer les prévisions »).</p>
+        <div class="coins" id="rt-list"></div>
+        <div class="row" style="margin-top:6px;gap:6px;flex-wrap:wrap"><button class="btn" id="rt-json" type="button">Exporter (JSON)</button><button class="btn" id="rt-csv" type="button">Exporter (CSV)</button></div>
+      </details>
       <details class="coin-more"><summary>Partager, importer, confidentialité</summary>
       <div class="row" style="margin-top:8px;gap:6px;flex-wrap:wrap"><button class="btn" id="share-coins" aria-expanded="false">Partager mes coins</button><button class="btn" id="import-coins" aria-expanded="false">Importer des coins</button></div>
       <div id="share-box" class="share-box" hidden>
@@ -1303,9 +1313,9 @@ body.itin-mode .it-steps{display:flex;gap:6px;align-items:center;position:sticky
         <div id="se-off" class="small" hidden>Cette fonction n'est pas encore activée sur cette carte.</div>
         <div id="se-on">
         <p class="small" style="margin:6px 0">Vous pouvez envoyer vos coins <b>chiffrés</b> à l'auteur pour affiner le modèle (calage des seuils et des espèces). Les données sont chiffrées dans votre navigateur avec la clé publique de l'auteur : le serveur de transit ne peut pas les lire, et rien n'est jamais affiché sur la carte.</p>
-        <p class="small" style="margin:0 0 6px"><b>Envoyé</b> : pour chaque coin avec une espèce : l'espèce, la position (au choix) et le mois. <b>Jamais envoyé</b> : le nom du coin, les photos, votre identité, votre adresse IP (non conservée), vos alertes.</p>
+        <p class="small" style="margin:0 0 6px"><b>Envoyé</b> : pour chaque coin avec une espèce : l'espèce, la position (au choix) et le mois ; pour chaque retour de sortie (bredouille ou note) : l'espèce, la position (au choix), le jour exact, la note et ce que la carte affichait. <b>Jamais envoyé</b> : le nom du coin, les photos, votre identité, votre adresse IP (non conservée), vos alertes.</p>
         <label class="cf-l">Position<select id="se-prec" class="coin-sel"><option value="blur">Floutée (carré d'environ 500 m)</option><option value="exact">Exacte (à quelques mètres)</option></select></label>
-        <label class="chk" style="margin:6px 0"><input type="checkbox" id="se-consent"> <span>J'accepte que mes coins sélectionnés soient envoyés chiffrés à l'auteur, uniquement pour améliorer le modèle. Ils ne seront ni publiés, ni transmis, ni utilisés autrement. Je peux les faire effacer à tout moment.</span></label>
+        <label class="chk" style="margin:6px 0"><input type="checkbox" id="se-consent"> <span>J'accepte que mes coins sélectionnés et mes retours de sortie soient envoyés chiffrés à l'auteur, uniquement pour améliorer le modèle. Ils ne seront ni publiés, ni transmis, ni utilisés autrement. Je peux les faire effacer à tout moment.</span></label>
         <div class="row" style="gap:6px;flex-wrap:wrap"><button class="btn primary" id="se-send" type="button">Envoyer mes coins</button><button class="btn" id="se-del" type="button">Effacer mes envois</button><span class="small" id="se-msg" role="status"></span></div>
         <details style="margin-top:6px"><summary class="small">Code de suppression (à garder)</summary><p class="small" style="margin:4px 0">Ce code prouve que les envois sont les vôtres. Gardez-le : si vous videz votre navigateur, il permet d'effacer vos envois plus tard.</p><textarea id="se-code" rows="2" aria-label="Code de suppression"></textarea><div class="row" style="gap:6px;margin-top:4px"><button class="btn" id="se-del-code" type="button">Effacer avec ce code</button></div></details>
         <details style="margin-top:6px"><summary class="small">Contacter l'auteur (accès, suppression, question)</summary>
@@ -1723,6 +1733,7 @@ const state={q:null,lastSp:"tubaeformis",sp:"tubaeformis",mode:"site",d:0,base:"
 try{const s=JSON.parse(localStorage.getItem("pleiades-state")||"{}");if(Array.isArray(s.hide))state.hide=s.hide.filter(id=>SPECIES.some(x=>x.id===id));if(s.sp&&(s.sp==="multi"||SPECIES.find(x=>x.id===s.sp)))state.sp=s.sp;if(s.lastSp&&SPECIES.find(x=>x.id===s.lastSp))state.lastSp=s.lastSp;if(Array.isArray(s.tiers)){state.tiers=[1,2,3].filter(t=>s.tiers.includes(t))}else if([0,1,2,3].includes(s.tier))state.tiers=s.tier?[s.tier]:[1,2,3];{const c=SPECIES.find(x=>x.id===state.sp);if(c&&state.tiers.length&&!state.tiers.includes(c.tier))state.tiers=[...state.tiers,c.tier].sort()}if([0,1,2].includes(s.yr5))state.yr=s.yr5;if(typeof s.best==="boolean")state.best=s.best;if([1,2,3,4,5].includes(s.bestN))state.bestN=s.bestN;if(typeof s.relief==="boolean")state.relief=s.relief;if(typeof s.seasonOnly==="boolean")state.seasonOnly=s.seasonOnly;if(s.mode)state.mode=s.mode;if(s.base2==="carte"||s.base2==="ortho")state.base=s.base2;if(typeof s.resp==="boolean")state.resp=s.resp}catch(e){}
 try{const q=localStorage.getItem("champi-quarter");if(/^[qm]\d+$/.test(q||"")&&(q[0]==="q"?+q.slice(1)<4:+q.slice(1)<12))state.q=q}catch(e){}
 try{state.coins=JSON.parse(localStorage.getItem("pleiades-coins")||"[]")}catch(e){state.coins=[]}
+state.retours=[];try{const r=JSON.parse(localStorage.getItem("champi-retours")||"[]");if(Array.isArray(r))state.retours=r.filter(x=>x&&isFinite(x.lat)&&isFinite(x.lng))}catch(e){}
 const LAY_IDS=["o-lim-c","o-lim-d","o-lim-m","o-acc","o-water","o-road","o-tp","o-park","o-trail","o-hunt","o-hunti","o-vapko","o-coins","o-sq","o-hard","o-contour","o-blocks"];
 function saveLay(){try{const o={};LAY_IDS.forEach(id=>o[id]=$(id).checked);localStorage.setItem("pleiades-lay",JSON.stringify(o))}catch(e){}}
 function loadLay(){try{const o=JSON.parse(localStorage.getItem("pleiades-lay")||"{}");LAY_IDS.forEach(id=>{if(typeof o[id]==="boolean")$(id).checked=o[id]})}catch(e){}}
@@ -2317,8 +2328,8 @@ function popupHtml(latlng){
     +(sp.weak?`<p class="small" style="margin:0 0 6px;padding:4px 6px;background:#fff1d6;border-radius:6px;color:#6b4000"><b>Fiabilité faible.</b> ${esc(sp.weak)}</p>`:"")
     +huntBox(i)
     +`<details class="more"><summary>Pour les curieux : détail du calcul</summary>${tech}</details>`;
-  h+=`<div class="row" style="margin-top:8px;gap:6px;flex-wrap:wrap"><button class="btn" data-addcoin="${latlng.lat.toFixed(5)},${latlng.lng.toFixed(5)}">Marquer comme mon coin</button>${z?`<button class="btn" data-alertz="${latlng.lat.toFixed(5)},${latlng.lng.toFixed(5)},${z}">🔔 Alerte pour cette forêt</button>`:""}</div>${trajetLink(latlng.lat,latlng.lng)}</div>`;
-  const short=S0+`<div class="fx" style="grid-template-columns:1fr auto"><span class="lab">${w?"Conditions du moment":"Aptitude du lieu"}</span><span class="pill c${zk}">${CLS_LAB[zk]} · ${lieuP} %</span></div>`+`<div class="look look-top"><b>⚠ Sosies :</b> ${sp.look}</div>`+rgBox(i,state.view==="zone"?z:0)+huntBox(i)+DET_BTN+trajetLink(latlng.lat,latlng.lng);
+  h+=`<div class="row" style="margin-top:8px;gap:6px;flex-wrap:wrap"><button class="btn" data-addcoin="${latlng.lat.toFixed(5)},${latlng.lng.toFixed(5)}">Marquer comme mon coin</button>${z?`<button class="btn" data-alertz="${latlng.lat.toFixed(5)},${latlng.lng.toFixed(5)},${z}">🔔 Alerte pour cette forêt</button>`:""}</div>${retourBox(latlng)}${trajetLink(latlng.lat,latlng.lng)}</div>`;
+  const short=S0+`<div class="fx" style="grid-template-columns:1fr auto"><span class="lab">${w?"Conditions du moment":"Aptitude du lieu"}</span><span class="pill c${zk}">${CLS_LAB[zk]} · ${lieuP} %</span></div>`+`<div class="look look-top"><b>⚠ Sosies :</b> ${sp.look}</div>`+rgBox(i,state.view==="zone"?z:0)+huntBox(i)+DET_BTN+retourBox(latlng)+trajetLink(latlng.lat,latlng.lng);
   return {short,full:h};
 }
 const SORT_SRC=ZONE.SORT_SRC;
@@ -2423,10 +2434,10 @@ function multiPopup(i,latlng){
   h+=rgBox(i,state.view==="zone"?G.zone[i]:0);
   const rows=SPECIES.filter(sp=>multiCls[sp.id]).map(sp=>({sp,k:multiCls[sp.id][i]})).sort((a,b)=>b.k-a.k);
   const LST=`<div class="fx" style="grid-template-columns:1fr auto">`+rows.map(r=>`<span class="lab"${r.k!==255&&r.k<MULTI_MIN?' style="opacity:.55" title="Présence trop faible : ne compte pas"':""}>${r.sp.fr}</span><span class="pill c${r.k===255?0:r.k}"${r.k!==255&&r.k<MULTI_MIN?' style="opacity:.55"':""}>${r.k===255?"—":CLS_LAB[r.k]}</span>`).join("")+`</div>`;h+=LST;
-  const short=S0+LST+rgBox(i,state.view==="zone"?G.zone[i]:0)+huntBox(i)+DET_BTN+trajetLink(latlng.lat,latlng.lng);
+  const short=S0+LST+rgBox(i,state.view==="zone"?G.zone[i]:0)+huntBox(i)+DET_BTN+retourBox(latlng)+trajetLink(latlng.lat,latlng.lng);
   h+=`<p class="small" style="margin:8px 0 0">Choisissez une espèce dans la liste pour voir le détail de son calcul ici.</p>`;
   h+=`<div class="look"><b>Rappel :</b> plusieurs espèces au même endroit veut aussi dire plus de sosies possibles. Faites contrôler toute la récolte.</div>`;
-  h+=`<div class="row" style="margin-top:8px"><button class="btn" data-addcoin="${latlng.lat.toFixed(5)},${latlng.lng.toFixed(5)}">Marquer comme mon coin</button></div>${trajetLink(latlng.lat,latlng.lng)}</div>`;
+  h+=`<div class="row" style="margin-top:8px"><button class="btn" data-addcoin="${latlng.lat.toFixed(5)},${latlng.lng.toFixed(5)}">Marquer comme mon coin</button></div>${retourBox(latlng)}${trajetLink(latlng.lat,latlng.lng)}</div>`;
   return {short,full:h};
 }
 
@@ -2837,6 +2848,7 @@ function renderCoins(){
   const cb=$("coin-contrib");if(cb)cb.onclick=()=>{const e=$("sec-share-enc");if(e){for(let n=e;n;n=n.parentElement)if(n.tagName==="DETAILS")n.open=true;setTimeout(()=>e.scrollIntoView({behavior:"smooth",block:"start"}),50)}};
   box.querySelectorAll("a[data-k]").forEach(a=>a.onclick=e=>{e.preventDefault();goCoin(+a.dataset.k)});
   box.querySelectorAll("button[data-ed]").forEach(b=>b.onclick=()=>openCoinForm(+b.dataset.ed));
+  if(typeof renderRetours==="function")renderRetours();
 }
 const fmtCoinDate=d=>{const [y,m,dd]=d.split("-");return `${+dd}.${+m}.${y}`};
 // centre la carte sur le coin (zoom presque maximal) et affiche son espèce
@@ -3048,19 +3060,95 @@ function tourStart(){if(tourEl)tourEnd();closeAll&&closeAll();tourEl=document.cr
 function tourKey(e){if(!tourEl)return;if(e.key==="Escape")tourEnd();else if(e.key==="ArrowRight"&&tourI<TOUR.length-1)tourShow(tourI+1);else if(e.key==="ArrowLeft"&&tourI>0)tourShow(tourI-1)}
 function tourEnd(){if(!tourEl)return;removeEventListener("scroll",tourPlace,true);removeEventListener("resize",tourPlace);document.removeEventListener("keydown",tourKey);tourEl.remove();tourEl=null;
   try{localStorage.setItem("champi-tour2","vu")}catch(e){}window.scrollTo({top:0,behavior:"smooth"})}
+
+/* ---------- retours de sortie : « bredouille » et note de zone (0 à 3 étoiles) ----------
+   Stockés à part des coins (jamais dans state.coins : ce ne sont pas des présences), sous « champi-retours ».
+   AUCUN effet sur le score affiché ; ils ne servent qu'à la calibration globale (tools/calibration/). Format : docs/retours.md */
+const RT_KEY="champi-retours";
+const rtNew=()=>"r"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+function saveRetours(){try{localStorage.setItem(RT_KEY,JSON.stringify(state.retours));localStorage.setItem("champi-coins-mod",String(Date.now()))}catch(e){}
+  if(typeof bkInfo==="function")bkInfo();if(typeof cloudSoon==="function")cloudSoon();if(typeof renderCoins==="function"&&coinLayer)renderCoins()}
+// ce que la carte affichait à cet endroit au moment du retour (données de calibration)
+function retourSnap(lat,lng){
+  const o={sp:state.sp==="multi"?null:state.sp,mode:state.mode==="now"?"moment":"lieu"};
+  try{const i=idxAt(L.latLng(lat,lng));if(i>=0&&G){
+    const z=G.zone&&G.zone[i];if(z)o.zone=z;
+    if(state.sp!=="multi"){const sp=SPECIES.find(s=>s.id===state.sp),st=staticFor(sp),info=cellInfo(i,sp);
+      if(info.A>=0){const zOK=state.view==="zone"&&z&&st.zone.P[z]>=0;o.pct=aptPct(st,zOK?st.zone.mean[z]:info.A);if(info.SC!==255)o.cls=info.SC}}
+    if(currentClass&&currentClass[i]!==255){o.aff=currentClass[i];if(o.mode==="moment")o.now=currentClass[i]}
+    if(state.sp==="multi"&&typeof multiCache!=="undefined"&&multiCache&&multiCache.pts)o.pts=multiCache.pts[i]}}catch(e){}
+  return o}
+function retourAdd(t,lat,lng,stars){
+  if(t==='note'&&!retourLive().ok)return null;
+  const r=Object.assign({id:rtNew(),t,lat:+(+lat).toFixed(5),lng:+(+lng).toFixed(5),date:localToday()},retourSnap(lat,lng));
+  if(t==="note")r.stars=stars;
+  r.reg=typeof ZID!=="undefined"?ZID:"";try{if(typeof meteo!=="undefined"&&meteo&&meteo.dates)r.ver=meteo.dates[meteo.dates.length-1]}catch(e){}
+  state.retours.push(r);saveRetours();return r}
+// notation « live » : seulement le jour même (carte sur aujourd'hui en mode « moment ») et si les prévisions météo chargées ont moins de 2 jours
+function retourLive(){
+  try{if(typeof meteo==="undefined"||!meteo||!meteo.dates)return {ok:false,why:"météo non chargée"};
+    const now=Date.now();let t0=meteo.fc_run?Date.parse(meteo.fc_run):NaN;
+    if(!isFinite(t0))t0=Date.parse(meteo.dates[Math.max(0,(meteo.nobs||1)-1)]+"T23:59:59");
+    if(!isFinite(t0)||now-t0>=48*3600e3)return {ok:false,why:"les prévisions météo chargées ont 2 jours ou plus"};
+    if(state.mode==="now"&&meteo.dates[state.d]!==localToday())return {ok:false,why:"la carte n'affiche pas aujourd'hui"};
+    return {ok:true}}catch(e){return {ok:false,why:"météo indisponible"}}}
+const RT_STARS=n=>n?"★".repeat(n)+"☆".repeat(3-n):"☆☆☆";
+function retourBox(ll){
+  const a=ll.lat.toFixed(5)+","+ll.lng.toFixed(5);
+  return `<div class="rt-box" data-rt="${a}"><p class="rt-l">Retour de sortie (sans effet sur la note affichée)</p><div class="row"><button class="btn" data-rtb="b" title="Je suis venu ici et je n'ai rien trouvé">🚫 Bredouille</button>`+(retourLive().ok?`<span>Noter la zone :</span>`:`<span class="small" style="flex-basis:100%">Notation en étoiles : seulement le jour même, avec des prévisions météo de moins de 2 jours (${retourLive().why}).</span>`)
+    +(retourLive().ok?[0,1,2,3]:[]).map(n=>`<button class="btn" data-rtb="${n}" title="${["0 : aucun champignon, lieu décevant","1 : peu de champignons","2 : bon lieu","3 : excellent lieu"][n]}" aria-label="${n} étoile${n>1?"s":""}">${n?"★".repeat(n):"0"}</button>`).join("")+`</div></div>`}
+function retourBind(el){if(!el)return;el.querySelectorAll(".rt-box").forEach(box=>{
+  const [lat,lng]=box.dataset.rt.split(",").map(Number);
+  box.querySelectorAll("[data-rtb]").forEach(b=>b.onclick=()=>{
+    const v=b.dataset.rtb,r=retourAdd(v==="b"?"bredouille":"note",lat,lng,v==="b"?0:+v);if(!r){box.innerHTML="<p class=\"rt-ok\">Notation impossible : les prévisions ne sont plus à jour.</p>";return}
+    box.innerHTML=`<p class="rt-ok">✓ ${v==="b"?"Bredouille":"Note "+RT_STARS(+v)} enregistrée (${fmtCoinDate(r.date)}). <button type="button" data-rtu>Annuler</button></p>`;
+    box.querySelector("[data-rtu]").onclick=()=>{state.retours=state.retours.filter(x=>x.id!==r.id);saveRetours();box.innerHTML="<p class=\"rt-ok\">Retour annulé.</p>"}})})}
+function retourLabel(r){return r.t==="bredouille"?"🚫 Bredouille":"Note "+RT_STARS(r.stars||0)}
+function renderRetours(){
+  const box=$("rt-list");if(!box)return;const L_=state.retours.slice().sort((a,b)=>(b.date||"").localeCompare(a.date||""));
+  const cn=$("rt-count");if(cn)cn.textContent=L_.length?"("+L_.length+")":"";
+  box.innerHTML=L_.length?"":`<p class="small" style="margin:0">Aucun retour pour l'instant.</p>`;
+  L_.forEach(r=>{const d=document.createElement("div");d.className="coin";d.style.gridTemplateColumns="1fr auto";
+    d.innerHTML=`<span style="min-width:0"><a href="#" data-g="${esc(r.id)}">${retourLabel(r)}</a><span class="cm">${esc([r.sp?coinSpName(r.sp):"toutes espèces",r.date?fmtCoinDate(r.date):"",r.pct!=null?"carte : "+r.pct+" %":""].filter(Boolean).join(" · "))}</span></span><button class="ed" data-d="${esc(r.id)}" aria-label="Supprimer ce retour" title="Supprimer">🗑</button>`;
+    d.querySelector("[data-g]").onclick=e=>{e.preventDefault();map.setView([r.lat,r.lng],Math.max(map.getZoom(),COIN_ZOOM-1));if(NARROW.matches)map.getContainer().scrollIntoView({behavior:"smooth",block:"start"})};
+    d.querySelector("[data-d]").onclick=()=>{state.retours=state.retours.filter(x=>x.id!==r.id);saveRetours()};
+    box.appendChild(d)});
+  // points sur la carte (avec « Mes coins »)
+  if(typeof coinLayer!=="undefined"&&coinLayer&&typeof COMM!=="undefined"&&COMM.on&&$("o-coins")&&$("o-coins").checked)
+    state.retours.forEach(r=>{const m=L.marker([r.lat,r.lng],{icon:L.divIcon({className:"coin-hit",html:`<div class="rt-icon" title="${esc(retourLabel(r))}">${r.t==="bredouille"?"🚫":(r.stars||0)+"★"}</div>`,iconSize:[44,44],iconAnchor:[22,22]}),zIndexOffset:900,title:retourLabel(r)});
+      m.on("click",e=>{L.DomEvent.stopPropagation(e);L.popup({offset:[0,-6]}).setLatLng([r.lat,r.lng]).setContent(`<div class="pp"><b>${esc(retourLabel(r))}</b><div class="small">${esc([r.sp?coinSpName(r.sp):"toutes espèces",r.date?fmtCoinDate(r.date):""].filter(Boolean).join(" · "))}</div></div>`).openOn(map)});
+      coinLayer.addLayer(m)})}
+function retoursExport(kind){
+  const R=state.retours;if(!R.length){const e=$("rt-list");if(e)e.insertAdjacentHTML("afterbegin",`<p class="small bk-warn">Rien à exporter.</p>`);return}
+  let data,fn,mime;const d=localToday();
+  if(kind==="csv"){const cols=["id","t","sp","lat","lng","date","stars","zone","reg","mode","cls","pct","now","aff","pts","ver"];
+    data=cols.join(",")+"\n"+R.map(r=>cols.map(c=>{const v=r[c];return v==null?"":/[",\n]/.test(String(v))?'"'+String(v).replace(/"/g,'""')+'"':v}).join(",")).join("\n")+"\n";fn=`retours-champignons-${d}.csv`;mime="text/csv"}
+  else{data=JSON.stringify({app:"champi-retours",v:1,carte:document.title,date:new Date().toISOString(),retours:R},null,1);fn=`retours-champignons-${d}.json`;mime="application/json"}
+  const u=URL.createObjectURL(new Blob([data],{type:mime})),a=document.createElement("a");a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
+// fusion (sauvegarde, copie en ligne) sans doublon d'identifiant
+function retoursMerge(arr){let add=0;if(!Array.isArray(arr))return 0;
+  for(const r of arr){if(!r||!isFinite(r.lat)||!isFinite(r.lng)||(r.t!=="bredouille"&&r.t!=="note"))continue;
+    if(r.id&&state.retours.some(x=>x.id===r.id))continue;
+    const n={id:r.id||rtNew(),t:r.t,lat:+(+r.lat).toFixed(5),lng:+(+r.lng).toFixed(5),date:/^\d{4}-\d{2}-\d{2}$/.test(r.date||"")?r.date:localToday(),sp:SPECIES.some(x=>x.id===r.sp)?r.sp:null};
+    if(r.t==="note")n.stars=Math.max(0,Math.min(3,Math.round(+r.stars||0)));
+    ["zone","reg","mode","ver"].forEach(k=>{if(r[k]!=null&&r[k]!=="")n[k]=String(r[k]).slice(0,30)});
+    ["cls","pct","now","aff","pts"].forEach(k=>{if(isFinite(r[k])&&r[k]!==null)n[k]=+r[k]});
+    state.retours.push(n);add++}
+  if(add)saveRetours();return add}
+function setupRetours(){const j=$("rt-json"),c=$("rt-csv");if(j)j.onclick=()=>retoursExport("json");if(c)c.onclick=()=>retoursExport("csv")}
 /* ---------- sauvegarde des coins dans un fichier de l'appareil (photos comprises) ---------- */
 const BK_KEY="champi-backup-at";
 const bkRoutes=()=>{try{return window.ITIN_SAVED?window.ITIN_SAVED.list():[]}catch(e){return[]}};
-function bkInfo(){let at=null;try{at=localStorage.getItem(BK_KEY)}catch(e){}const n=state.coins.length+bkRoutes().length,el=$("bk-msg");if(!el)return;
+function bkInfo(){let at=null;try{at=localStorage.getItem(BK_KEY)}catch(e){}const n=state.coins.length+state.retours.length+bkRoutes().length,el=$("bk-msg");if(!el)return;
   if(!n){el.className="small";el.textContent="";return}
   let mod=null;try{mod=localStorage.getItem("champi-coins-mod")}catch(e){}
   if(!at){el.className="small bk-warn";el.textContent="Jamais sauvegardés";return}
   const d=new Date(+at);el.className="small"+(mod&&+mod>+at?" bk-warn":"");el.textContent=(mod&&+mod>+at?"Modifiés depuis la sauvegarde du ":"Sauvegardés le ")+d.toLocaleDateString("fr-CH")}
 const blobToData=b=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=()=>rej(r.error);r.readAsDataURL(b)});
-async function bkSave(){const el=$("bk-msg");const parc=bkRoutes();if(!state.coins.length&&!parc.length){el.textContent="Aucun coin ni parcours à sauvegarder.";return}
+async function bkSave(){const el=$("bk-msg");const parc=bkRoutes();if(!state.coins.length&&!parc.length&&!state.retours.length){el.textContent="Aucun coin, retour ni parcours à sauvegarder.";return}
   el.className="small";el.textContent="Préparation…";
   const coins=[];for(const c of state.coins){const o=Object.assign({},c);if(c.photo&&c.id){try{const db=await pdb();const b=await new Promise((res,rej)=>{const q=db.transaction("photos").objectStore("photos").get(c.id);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)});if(b)o.photoData=await blobToData(b)}catch(e){}}coins.push(o)}
-  const doc=JSON.stringify({app:"champi-coins",v:2,carte:document.title,date:new Date().toISOString(),coins,parcours:parc});
+  const doc=JSON.stringify({app:"champi-coins",v:3,carte:document.title,date:new Date().toISOString(),coins,retours:state.retours,parcours:parc});
   const d=new Date(),fn=`coins-champignons-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}.json`;
   let ok=false;
   try{const dl=window.claude&&await window.claude.use("downloads");if(dl){const r=await dl.save({filename:fn,data:new Blob([doc],{type:"application/json"})});ok=!r||r.status!=="cancelled"}}
@@ -3069,7 +3157,7 @@ async function bkSave(){const el=$("bk-msg");const parc=bkRoutes();if(!state.coi
   if(ok){try{localStorage.setItem(BK_KEY,String(Date.now()))}catch(e){}bkInfo()}else el.textContent="Sauvegarde impossible ici : utilisez « Partager mes coins » pour vous les envoyer."}
 async function bkRestore(file){const el=$("bk-msg");el.className="small";
   let o;try{o=JSON.parse(await file.text())}catch(e){el.textContent="Fichier illisible.";return}
-  if(!o||o.app!=="champi-coins"||(!Array.isArray(o.coins)&&!Array.isArray(o.parcours))){el.textContent="Ce n'est pas une sauvegarde de coins.";return}
+  if(!o||o.app!=="champi-coins"||(!Array.isArray(o.coins)&&!Array.isArray(o.parcours)&&!Array.isArray(o.retours))){el.textContent="Ce n'est pas une sauvegarde de coins.";return}
   let add=0,dup=0;
   for(const c of (Array.isArray(o.coins)?o.coins:[])){if(!c||!isFinite(c.lat)||!isFinite(c.lng))continue;
     if(state.coins.some(x=>(c.id&&x.id===c.id)||(Math.abs(x.lat-c.lat)<1e-4&&Math.abs(x.lng-c.lng)<1.5e-4&&x.name===c.name))){dup++;continue}
@@ -3078,8 +3166,9 @@ async function bkRestore(file){const el=$("bk-msg");el.className="small";
     if(typeof c.photoData==="string"&&c.photoData.startsWith("data:image/")){try{const b=await (await fetch(c.photoData)).blob();await photoPut(nc.id,b);nc.photo=1}catch(e){}}
     state.coins.push(nc);add++}
   saveCoins();renderCoins();try{localStorage.setItem(BK_KEY,String(Date.now()))}catch(e){}bkInfo();
+  const rtAdd=retoursMerge(o.retours);
   let pr={add:0,dup:0};try{if(window.ITIN_SAVED&&Array.isArray(o.parcours))pr=window.ITIN_SAVED.merge(o.parcours)}catch(e){}
-  bkInfo();el.textContent=`${add} coin${add>1?"s":""} restauré${add>1?"s":""}${dup?`, ${dup} déjà présent${dup>1?"s":""}`:""}`+(Array.isArray(o.parcours)?` · ${pr.add} parcours restauré${pr.add>1?"s":""}${pr.dup?`, ${pr.dup} déjà présent${pr.dup>1?"s":""}`:""}`:"")+".";}
+  bkInfo();el.textContent=`${add} coin${add>1?"s":""} restauré${add>1?"s":""}${dup?`, ${dup} déjà présent${dup>1?"s":""}`:""}`+(Array.isArray(o.retours)?` · ${rtAdd} retour${rtAdd>1?"s":""} restauré${rtAdd>1?"s":""}`:"")+(Array.isArray(o.parcours)?` · ${pr.add} parcours restauré${pr.add>1?"s":""}${pr.dup?`, ${pr.dup} déjà présent${pr.dup>1?"s":""}`:""}`:"")+".";}
 function setupBackup(){
   $("bk-save").onclick=bkSave;$("bk-file").onchange=e=>{const f=e.target.files&&e.target.files[0];if(f)bkRestore(f);e.target.value=""};
   // demande au navigateur de ne pas effacer de lui-même les données de la carte (sans effet sur un vidage manuel)
@@ -3092,7 +3181,7 @@ function cloudMsg(t,warn){const el=$("cloud-msg");if(!el)return;el.hidden=!t;el.
 const coinsForCloud=()=>state.coins.map(c=>{const o={id:c.id,name:c.name,lat:+c.lat,lng:+c.lng};if(c.sp)o.sp=c.sp;if(c.date)o.date=c.date;return o});
 async function cloudPush(){if(!CLOUD.ref)return;if(CLOUD.busy){CLOUD.again=true;return}CLOUD.busy=true;
   try{state.coins.forEach(c=>{if(!c.id)c.id="c"+Date.now().toString(36)+Math.random().toString(36).slice(2,6)});
-    const at=Date.now();await CLOUD.ref.set({coins:coinsForCloud(),at});try{localStorage.setItem("champi-cloud-at",String(at))}catch(e){}
+    const at=Date.now();await CLOUD.ref.set({coins:coinsForCloud(),retours:state.retours,at});try{localStorage.setItem("champi-cloud-at",String(at))}catch(e){}
     cloudMsg("☁️ Copie privée en ligne à jour")}
   catch(e){cloudMsg("☁️ Copie en ligne non mise à jour ("+(e&&e.code||"erreur")+") ; vos coins restent sur l'appareil.",true)}
   CLOUD.busy=false;if(CLOUD.again){CLOUD.again=false;cloudPush()}}
@@ -3107,6 +3196,7 @@ async function setupCloud(){
   CLOUD.ref=ref;
   const remote=snap&&snap.exists?snap.data():null;
   let mod=0;try{mod=+(localStorage.getItem("champi-coins-mod")||0)}catch(e){}
+  if(remote&&Array.isArray(remote.retours)&&retoursMerge(remote.retours))renderRetours();
   if(remote&&Array.isArray(remote.coins)&&(!state.coins.length||(+remote.at||0)>mod)){
     // la copie en ligne est plus récente (autre appareil) ou l'appareil a été vidé : on la recharge, en gardant les photos locales
     const had=new Set(state.coins.filter(c=>c.photo&&c.id).map(c=>c.id));
@@ -3114,6 +3204,7 @@ async function setupCloud(){
     try{localStorage.setItem("pleiades-coins",JSON.stringify(state.coins));localStorage.setItem("champi-coins-mod",String(+remote.at||Date.now()))}catch(e){}
     renderCoins();bkInfo();cloudMsg(`☁️ ${state.coins.length} coin${state.coins.length>1?"s":""} rechargé${state.coins.length>1?"s":""} depuis votre copie privée en ligne`)}
   else if(state.coins.length&&(!remote||mod>(+remote.at||0)))cloudPush();
+  else if(!state.coins.length&&state.retours.length&&(!remote||mod>(+remote.at||0)))cloudPush();
   else cloudMsg("☁️ Copie privée en ligne à jour");
 }
 /* ---------- alertes e-mail ----------
@@ -3353,15 +3444,18 @@ function seSetup(){
   $("se-send").onclick=async()=>{
     if(!$("se-consent").checked){msg("Cochez d'abord la case d'accord.");return}
     const o=seState();if(!o.secret)o.secret=seHex(crypto.getRandomValues(new Uint8Array(16)));
-    const todo=state.coins.filter(c=>c.sp&&!o.sent[c.id]&&isFinite(c.lat)&&isFinite(c.lng));
-    if(!todo.length){msg("Rien de nouveau à envoyer (seuls les coins avec une espèce partent, une seule fois).");return}
+    const todo=state.coins.filter(c=>c.sp&&!o.sent[c.id]&&isFinite(c.lat)&&isFinite(c.lng)),rtodo=state.retours.filter(r=>!o.sent[r.id]);
+    if(!todo.length&&!rtodo.length){msg("Rien de nouveau à envoyer (seuls les coins avec une espèce et les retours de sortie partent, une seule fois).");return}
     const blur=$("se-prec").value==="blur";
     const coins=todo.map(c=>({sp:c.sp,lat:blur?seBlur(c.lat,.005):+c.lat.toFixed(5),lng:blur?seBlur(c.lng,.0075):+c.lng.toFixed(5),prec:blur?"500m":"exact",...(c.date?{date:c.date.slice(0,7)}:{})}));
+    // retours : position floutée comme les coins, mais jour exact (la météo du jour compte) ; v:2 = enveloppe avec « retours » (docs/retours.md)
+    const retours=rtodo.map(r=>{const q=Object.assign({},r);delete q.id;q.lat=blur?seBlur(r.lat,.005):+(+r.lat).toFixed(5);q.lng=blur?seBlur(r.lng,.0075):+(+r.lng).toFixed(5);q.prec=blur?"500m":"exact";return q});
+    const payload={v:2};if(coins.length)payload.coins=coins;if(retours.length)payload.retours=retours;
     msg("Envoi…");
     try{
-      const env=await seEncrypt(SHARE_CFG.pub,{coins}),dh=seHex(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(o.secret))));
-      const r=await post("/submit",{...env,dh});todo.forEach(c=>o.sent[c.id]=1);o.subs.push({i:r.id,m:new Date().toISOString().slice(0,7)});seSave(o);showCode();
-      msg(`${todo.length} coin${todo.length>1?"s":""} envoyé${todo.length>1?"s":""}, chiffré${todo.length>1?"s":""}. Merci !`);$("se-consent").checked=false}
+      const env=await seEncrypt(SHARE_CFG.pub,payload),dh=seHex(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(o.secret))));
+      const r=await post("/submit",{...env,dh});todo.forEach(c=>o.sent[c.id]=1);rtodo.forEach(r=>o.sent[r.id]=1);o.subs.push({i:r.id,m:new Date().toISOString().slice(0,7)});seSave(o);showCode();
+      {const n=todo.length+rtodo.length;msg(`${n} élément${n>1?"s":""} envoyé${n>1?"s":""}, chiffré${n>1?"s":""}. Merci !`)};$("se-consent").checked=false}
     catch(e){msg("Échec de l'envoi : réessayez plus tard.")}};
   const erase=async(secret,subs,after)=>{
     if(!subs.length){msg("Aucun envoi à effacer.");return}
@@ -3399,7 +3493,7 @@ function showSheet(h,ll,big){
 let POP_FULL="",POP_LL=null;
 function openDetails(){if(!POP_FULL)return;if(!$("sheet").hidden){showSheet(POP_FULL,POP_LL,true);return}
   const p=map._popup;if(p&&map.hasLayer(p)){p.setContent(POP_FULL);p.update();bindPop(p.getElement())}}
-function bindPop(el){if(!el)return;{const az=el.querySelector("[data-alertz]");if(az)az.onclick=()=>{const [a,c,z]=az.dataset.alertz.split(",").map(Number);closeAll();alertForest(a,c,z)}}const bt=el.querySelector("[data-addcoin]");if(bt)bt.onclick=()=>{const [a,c]=bt.dataset.addcoin.split(",").map(Number);addCoin(a,c);closeAll()};
+function bindPop(el){if(!el)return;{const az=el.querySelector("[data-alertz]");if(az)az.onclick=()=>{const [a,c,z]=az.dataset.alertz.split(",").map(Number);closeAll();alertForest(a,c,z)}}retourBind(el);const bt=el.querySelector("[data-addcoin]");if(bt)bt.onclick=()=>{const [a,c]=bt.dataset.addcoin.split(",").map(Number);addCoin(a,c);closeAll()};
   const d=el.querySelector("[data-details]");if(d)d.onclick=openDetails}
 function openPopup(ll){const r=popupHtml(ll),sx=sortAt(ll);
   // appui hors forêt : petit message qui s'efface seul, la fiche ou le panneau ouverts ne changent pas
@@ -4128,7 +4222,7 @@ async function boot(){
      let n=$("sat-note");if(w&&!n){n=document.createElement("div");n.id="sat-note";n.textContent="Vue satellite · zoomez pour voir les zones à champignons";document.getElementById("map").appendChild(n)}if(n)n.hidden=!w};
    map.on("zoomend",syncWide);window.addEventListener("online",syncWide);window.addEventListener("offline",syncWide);syncWide()}
   $("o-sq").onchange=()=>{saveLay();renderSquares()};
-  setupCoinForm();setupPhotoImport();setupShare();try{seSetup()}catch(e){console.warn(e)}setupBackup();setupCloud();setupAlerts();try{setupSorties()}catch(e){console.warn(e)}try{setupComm()}catch(e){console.warn(e)}
+  setupCoinForm();setupRetours();setupPhotoImport();setupShare();try{seSetup()}catch(e){console.warn(e)}setupBackup();setupCloud();setupAlerts();try{setupSorties()}catch(e){console.warn(e)}try{setupComm()}catch(e){console.warn(e)}
   document.querySelectorAll("[data-act=tour]").forEach(b=>b.onclick=tourStart);
   {let seen=null;try{seen=localStorage.getItem("champi-tour2")}catch(e){seen="?"}if(!seen)setTimeout(tourStart,1200)}
   state.view=state.view||"zone";
