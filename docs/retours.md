@@ -18,7 +18,7 @@ Un visiteur peut, depuis la fiche d'un lieu (toucher la carte), signaler **🚫 
 | `sp` | id de l'espèce affichée, `null` en mode « toutes espèces » |
 | `lat`, `lng` | 5 décimales (exact en local) |
 | `date` | jour `AAAA-MM-JJ` de l'enregistrement (la météo du jour compte) |
-| `zone` | id de la zone de forêt (`G.zone`), si disponible ; `reg` = id de la région (`ZID`) |
+| `zone` | id de la zone de forêt (`G.zone`), si disponible ; **absent à l'envoi quand la position est floutée (500 m)**, car il désignerait la forêt exacte ; `reg` = id de la région (`ZID`) |
 | `mode` | `"lieu"` (aptitude) ou `"moment"` (avec météo) |
 | `pct` | aptitude du lieu en % (zone si vue « zone ») ; `cls` = classe statique de la cellule (0-4) |
 | `aff` | classe affichée sur la carte à ce moment ; `now` = idem si mode `moment` |

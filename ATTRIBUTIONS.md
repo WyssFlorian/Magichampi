@@ -5,7 +5,7 @@ Le **code** de ce dépôt est sous PolyForm Noncommercial 1.0.0 (`LICENSE`). Les
 | Donnée | Source | Licence / statut | Où dans le dépôt |
 |---|---|---|---|
 | Observations de champignons | SwissFungi (WSL) via GBIF | CC BY 4.0, coordonnées en mailles de 5 km | `*/data.json` (agrégé) |
-| Essence dominante 10 m | WSL, Koch, Hobi, Morsdorf, Waser 2024, EnviDat 10.16904/envidat.506 | accès sur demande ; **redistribution à clarifier avec le WSL** | couche `wsl` des tuiles `*/grid/` |
+| Essence dominante 10 m | WSL, Koch, Hobi, Morsdorf, Waser 2024, EnviDat 10.16904/envidat.506 | la page EnviDat indique **CC BY-SA** (accès sur demande) ; une couche dérivée est donc à redistribuer sous la même licence avec attribution. **Pas encore confirmé par écrit par le WSL** (brouillon : `docs/mail-wsl.md`) | couche `wsl` des tuiles `*/grid/` |
 | Mélange, hauteur de végétation, bilan hydrique, calcium | OFEV / WSL (IFN, geo.admin.ch) | données ouvertes, citation | tuiles `*/grid/` |
 | Milieux naturels de Suisse v1.2 | OFEV / WSL | données ouvertes, citation | tuiles `*/grid/` (couche `hab`) |
 | Relief, géologie GeoCover, fonds de carte, limites | © swisstopo (swissALTI3D, swissTLM3D, swissBOUNDARIES3D) | données ouvertes OGD, citation | tuiles, `limites/`, `*/tiles/` |
