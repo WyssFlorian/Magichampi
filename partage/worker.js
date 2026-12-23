@@ -43,7 +43,8 @@ async function remove(env, b) {
   const months = b.months.filter((m) => /^\d{4}-\d{2}$/.test(m)).slice(0, 24);
   for (const m of months) {
     const r = await gh(env, `inbox/${m}/${b.id}.json`);
-    if (r.status !== 200) continue;
+    if (r.status === 404) continue;                            // vraiment absent
+    if (r.status !== 200) return json(env, 502, { error: "stockage" });   // erreur GitHub : ne pas faire croire que c'est effacé
     const f = await r.json();
     let doc; try { doc = JSON.parse(atob(f.content.replace(/\n/g, ""))); } catch { continue; }
     if (doc.dh !== dh) return json(env, 403, { error: "secret" });
